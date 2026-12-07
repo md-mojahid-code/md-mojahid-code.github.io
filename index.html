@@ -6,6 +6,10 @@
 <title>Md Mojahid · Finance Automation</title>
 <meta name="description" content="Md Mojahid is a Record to Report professional who builds finance automation in SAP, Excel VBA, Power Query and Google Apps Script.">
 <meta name="claude:search" content="A personal portfolio website for a finance professional who builds automation, in cream and ultramarine with engraved blue illustrations. It has a profile card, a touch-reactive ripple field, automation case studies with collapsible engineering logs, process documentation, experience and contact. It resembles a minimal developer portfolio or personal homepage.">
+<meta name="theme-color" content="#fbf1e1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <meta property="og:title" content="Md Mojahid · Finance Automation">
 <meta property="og:description" content="I close the books, then automate the close.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +22,8 @@
    COLOUR paper cream, ultramarine ink, navy text; night is deep ultramarine with cream
    TYPE   Newsreader for voice, Inter for reading, Doto dot-matrix for chapter labels
    LAYOUT one framed column like a notebook page, 720px max, plates break out to full frame width */
-:root{--paper:#fbf1e1;--paper2:#f5e6cd;--ink:#12204f;--mute:#5a6283;--blue:#1d3fc7;--deep:#0b2b93;--line:#e6d6bb;--card:#fff8ec;--chip:#f3e3c7;--hatch:#ead9bc}
-[data-theme=dark]{--paper:#081a55;--paper2:#0b2066;--ink:#f6ead6;--mute:#b5bedf;--blue:#9fb3ff;--deep:#c9d4ff;--line:#22377e;--card:#0d2269;--chip:#16307f;--hatch:#18307a;color-scheme:dark}
+:root{--glass:rgba(255,249,238,.78);--glassb:rgba(255,255,255,.75);--paper:#fbf1e1;--paper2:#f5e6cd;--ink:#12204f;--mute:#5a6283;--blue:#1d3fc7;--deep:#0b2b93;--line:#e6d6bb;--card:#fff8ec;--chip:#f3e3c7;--hatch:#ead9bc}
+[data-theme=dark]{--glass:rgba(14,36,110,.72);--glassb:rgba(160,180,255,.18);--paper:#081a55;--paper2:#0b2066;--ink:#f6ead6;--mute:#b5bedf;--blue:#9fb3ff;--deep:#c9d4ff;--line:#22377e;--card:#0d2269;--chip:#16307f;--hatch:#18307a;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper2);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .3s,color .3s}
@@ -54,10 +58,10 @@ button{font:inherit;color:inherit}
 .ava.hi{animation:hop .5s}
 @keyframes hop{30%{transform:translateY(-6px) rotate(-3deg)}60%{transform:translateY(0) rotate(2deg)}}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
-.totop{position:fixed;right:16px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(10,20,70,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
+.totop{position:fixed;right:16px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--glassb);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(10,20,70,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
-.pal{position:fixed;inset:0;z-index:60;background:rgba(8,20,70,.35);backdrop-filter:blur(4px);display:grid;place-items:start center;padding:72px 14px 14px}
-.pbox{width:min(560px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -20px rgba(8,20,70,.5);overflow:hidden;animation:pin .18s ease-out}
+.pal{position:fixed;inset:0;z-index:60;background:rgba(8,20,70,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:start center;padding:72px 14px 14px}
+.pbox{width:min(560px,100%);background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);color:var(--ink);border:1px solid var(--glassb);border-radius:20px;box-shadow:0 30px 60px -20px rgba(8,20,70,.5);overflow:hidden;animation:pin .18s ease-out}
 @keyframes pin{from{opacity:0;transform:translateY(-8px) scale(.98)}}
 .pbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:16px Inter,sans-serif;padding:18px 18px;outline:none}
 .pres{list-style:none;margin:0;padding:6px;max-height:min(60vh,420px);overflow:auto}
@@ -67,7 +71,7 @@ button{font:inherit;color:inherit}
 .pres .none{color:var(--mute);cursor:default}
 .pfoot{padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
 kbd{font:500 11px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--paper)}
-.sbtn{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer;font-size:15px}
+.sbtn{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--mute);cursor:pointer;font-size:15px}
 .sbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 @media(max-width:380px){.sbtn span{display:none}}
 .steps li{transition:opacity .3s}
@@ -77,6 +81,48 @@ kbd{font:500 11px Inter,sans-serif;border:1px solid var(--line);border-radius:6p
 .steps li.on b{color:var(--blue)}
 .runbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
 .clock{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+button.mono{background:none;border:1px solid transparent;border-radius:12px;color:inherit;padding:8px 8px}
+button.mono:hover,button.mono[aria-expanded=true]{border-color:var(--line);background:color-mix(in srgb,var(--card) 60%,transparent)}
+.pcard{position:fixed;left:max(10px,calc((100vw - 760px)/2 + 10px));top:64px;width:min(330px,calc(100vw - 20px));padding:16px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--glassb);box-shadow:0 24px 48px -20px rgba(10,20,70,.45),inset 0 1px 0 var(--glassb);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity .18s,transform .18s;z-index:25}
+.pcard.open{opacity:1;transform:none;pointer-events:auto}
+.pc-top{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center}
+.pc-ava{width:60px;height:60px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pc-ava svg{width:100%;height:100%;display:block}
+.pc-top b{display:block;font:500 22px/1.1 Newsreader,Georgia,serif}
+.pc-top span{font-size:13px;color:var(--mute)}
+.pc-greet{margin:14px 0 10px;font:400 18px/1.3 Newsreader,Georgia,serif}
+.pc-meta{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.pc-meta li{display:flex;align-items:center;gap:10px}
+.pc-meta svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--blue)}
+.pc-links{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.pc-links a,.pc-links button{display:grid;place-items:center;height:44px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);cursor:pointer}
+.pc-links svg{width:18px;height:18px}
+.pc-act{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.pc-act .btn{min-height:42px;font-size:14px;padding:0 10px;border-radius:12px}
+.prof{position:relative}
+.bubble{position:absolute;left:84px;top:-16px;padding:8px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 24px -12px rgba(10,20,70,.5);background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.85);transform-origin:0 100%;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);z-index:2}
+@media(min-width:700px){.bubble{left:128px;top:-14px}}
+.bubble.on{opacity:1;transform:none}
+.ava.happy .eyes{animation:none;transform:scaleY(.55)}
+.mfoot{grid-template-columns:auto minmax(0,1fr)!important;align-items:center}
+.mlab{font-size:13px;color:var(--mute);padding-left:4px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--chip) 80%,transparent)}
+.mfoot .seg button{height:34px;border:0;border-radius:9px;background:none;font-size:13px}
+.mfoot .seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(10,20,70,.15);font-weight:600}
+.mfoot .mwide{grid-column:1/-1}
+.play textarea{width:100%;min-height:118px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px 14px}
+.play textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.st-ok{color:#16804a;font-weight:600}.st-dup{color:var(--mute)}.st-bad{color:#b3261e;font-weight:600}
+[data-theme=dark] .st-ok{color:#6fe3a0}[data-theme=dark] .st-bad{color:#ff9b91}
+.jv select,.jv input{font:15px Inter,sans-serif;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:0 10px;width:100%}
+.jv input.amt{text-align:right;font-variant-numeric:tabular-nums}
+.jv td{white-space:nowrap}
+.jv .x{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mute)}
+.exres.bad{background:color-mix(in srgb,#b3261e 12%,transparent)}
+.csvrow{display:flex;justify-content:flex-end;margin-top:8px}
+.item::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--blue) 9%,transparent),transparent 70%)}
+.keys li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
+@media print{.top,.plate,#field,.totop,.toast,.pal,.filters,.cta,.nextp,.swipe,.runbar .btn,.logbar,.links,.label:has(+.links),.code,.play,.csvrow{display:none!important}body,.page{background:#fff!important;color:#000}.page{border:0;max-width:none}.hatch{display:none}.ex .scroll{overflow:visible}}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 @media(min-width:700px){.filters{padding:4px 40px 16px;flex-wrap:wrap}}
@@ -114,12 +160,12 @@ details.ent dl{padding:0 18px 16px}
 <div class="page">
 
 <style>
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 12px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--line)}
 .mono{font:800 24px/1 Doto,monospace;text-decoration:none;margin-right:auto;padding:6px 4px;cursor:pointer}
 .ib{width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer}
 .ib:hover{border-color:var(--line)}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.menu{position:absolute;right:10px;top:calc(100% + 8px);width:min(300px,calc(100vw - 20px));padding:8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 48px -20px rgba(10,20,70,.4);display:grid;gap:2px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s,transform .18s}
+.menu{position:fixed;z-index:26;right:max(10px,calc((100vw - 760px)/2 + 10px));top:64px;width:min(300px,calc(100vw - 20px));padding:8px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--glassb);box-shadow:0 24px 48px -20px rgba(10,20,70,.45),inset 0 1px 0 var(--glassb);display:grid;gap:2px;opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;transition:opacity .18s,transform .18s}
 .menu.open{opacity:1;transform:none;pointer-events:auto}
 .mhead{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 8px;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em}
 .mi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;background:none;border:0;text-align:left;padding:8px 10px;border-radius:12px;cursor:pointer;font-size:16px;font-weight:500}
@@ -139,24 +185,43 @@ details.ent dl{padding:0 18px 16px}
 .sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
 </style>
 <header class="top">
-  <a class="mono" data-go="home" aria-label="Md Mojahid, home">MM</a>
+  <button class="mono" id="mm" aria-label="About Md Mojahid" aria-haspopup="dialog" aria-expanded="false" aria-controls="pcard">MM</button>
   <button class="sbtn" id="sopen" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
   <button class="ib" id="theme" aria-label="Switch light or dark theme">
     <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
   <button class="ib burger" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <span class="prog" id="prog" aria-hidden="true"></span>
+</header>
   <nav class="menu" id="menu" aria-label="Sections">
     <div class="mhead"><span>Navigate</span><span>Esc to close</span></div>
     <button class="mi" data-go="home" data-sec="home"><span class="mic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span><span>Home</span><small>Profile</small></button>
     <button class="mi" data-go="work" data-sec="work"><span class="mic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg></span><span>Automations</span><small>4 projects</small></button>
+    <button class="mi" data-go="play" data-sec="play"><span class="mic"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>Try it</span><small>Live demo</small></button>
     <button class="mi" data-go="process" data-sec="process"><span class="mic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span>Process design</span><small>57 pages</small></button>
     <button class="mi" data-go="experience" data-sec="experience"><span class="mic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg></span><span>Experience</span><small>2 roles</small></button>
     <button class="mi" data-go="contact" data-sec="contact"><span class="mic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Contact</span><small>Say hello</small></button>
-    <div class="mfoot"><button id="mtheme">Switch theme</button><button id="mcopy">Copy email</button></div>
+    <div class="mfoot"><span class="mlab">Theme</span><div class="seg" role="group" aria-label="Theme"><button data-theme-set="auto">Auto</button><button data-theme-set="light">Light</button><button data-theme-set="dark">Dark</button></div><button id="mcopy" class="mwide">Copy email</button></div>
   </nav>
-  <span class="prog" id="prog" aria-hidden="true"></span>
-</header>
+  <div class="pcard" id="pcard" role="dialog" aria-label="About Md Mojahid">
+    <div class="pc-top"><div class="pc-ava" id="pcava"></div><div><b>Md Mojahid</b><span>Senior Associate · Record to Report</span></div></div>
+    <p class="pc-greet" id="greet">Hello from Kolkata</p>
+    <ul class="pc-meta">
+      <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Kolkata, India</span></li>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="pctime">Local time</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M4 12h3l3-7 4 14 3-7h3"/></svg><span>Building something</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span>Open to roles in finance and automation</span></li>
+    </ul>
+    <div class="pc-links">
+      <a href="https://www.linkedin.com/in/md-mojahid-code" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+      <a href="https://github.com/md-mojahid-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+      <button id="pcx" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></button>
+      <button id="pcmail" aria-label="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
+    </div>
+    <div class="pc-act"><button class="btn" id="pcsave">Save contact</button><button class="btn dark" data-go="contact">Say hello</button></div>
+  </div>
+
 
 <main id="home-view">
 
@@ -178,6 +243,7 @@ details.ent dl{padding:0 18px 16px}
     <div class="ava" aria-hidden="true">
       <svg viewBox="0 0 120 120" id="face"><rect width="120" height="120" fill="#e9d6b4"/><path d="M14 120c5-21 24-31 46-31s41 10 46 31z" fill="#1d3fc7"/><path d="M51 78h18v13c-5 5-13 5-18 0z" fill="#c4895c"/><path d="M48 90l12 11 12-11" stroke="#f3e3c7" stroke-width="3" fill="none" stroke-linejoin="round"/><ellipse cx="36.5" cy="60" rx="4.5" ry="7" fill="#cf9367"/><ellipse cx="83.5" cy="60" rx="4.5" ry="7" fill="#cf9367"/><ellipse cx="60" cy="57" rx="24" ry="26.5" fill="#dca97e"/><path d="M35.5 56c-3-21 10-33 26-33 14 0 26 7 25 21 0 4-1 8-2 11-2-8-7-13-13-15-9 5-22 6-31 3-2 4-3 8-5 13z" fill="#1d1b30"/><path d="M52 26c10-7 26-5 32 5-10-3-20-1-27 4z" fill="#2d2b48"/><path d="M43 50q6-3.5 12 0M65 50q6-3.5 12 0" stroke="#1d1b30" stroke-width="2.6" fill="none" stroke-linecap="round"/><g class="eyes"><ellipse cx="49" cy="58.5" rx="5" ry="4.4" fill="#fff"/><ellipse cx="71" cy="58.5" rx="5" ry="4.4" fill="#fff"/><circle id="pl" cx="49" cy="59" r="2.5" fill="#1d1b30"/><circle id="pr" cx="71" cy="59" r="2.5" fill="#1d1b30"/></g><path d="M60 60q-2.5 7 1 8" stroke="#b87b52" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="44" cy="68" r="4" fill="#e88a7a" opacity=".22"/><circle cx="76" cy="68" r="4" fill="#e88a7a" opacity=".22"/><path id="mouth" d="M52 72q8 6.5 16 0" stroke="#7a3b2a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
     </div>
+    <div class="bubble" id="bubble" role="status" aria-live="polite">Hi, how are you?</div>
     <div class="who">
       <h1 class="serif">Md Mojahid</h1>
       <p class="t">Finance automation · Record to Report</p>
@@ -202,12 +268,11 @@ details.ent dl{padding:0 18px 16px}
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="in">
     <h2 class="serif">I close the books, then automate the close.</h2>
-    <p>Senior Associate in <b>Record to Report at Genpact</b>. I turn the manual, error-prone parts of month-end into tools built in <b>SAP, Excel VBA, Power Query and Google Apps Script</b>, and I keep the controls intact while doing it.</p>
+    <p><b>Senior Associate in Record to Report at Genpact.</b> Somewhere between curiosity and frustration, I usually find a question worth following: why does this work the way it does, and what would it look like if it were different?</p><p>I follow that question until the idea becomes something I can actually build.</p>
     <div class="cta">
       <a class="btn dark" href="mailto:syedmojahid523@gmail.com">Say hello</a>
       <button class="btn" id="copy">Copy email</button>
     </div>
-    <p class="hint">Tap or drag here. It moves like water.</p>
   </div>
 </section>
 
@@ -223,7 +288,7 @@ details.ent dl{padding:0 18px 16px}
   <div><b>6–8 h → 30 m</b><span>period-end journal prep</span></div>
   <div><b>1–2 h</b><span>saved per bank account, daily</span></div>
   <div><b>6</b><span>automations built and running</span></div>
-  <div><b>25</b><span>people using my process docs</span></div>
+  <div><b>57</b><span>pages of process reference written</span></div>
 </div>
 
 <style>
@@ -231,6 +296,14 @@ details.ent dl{padding:0 18px 16px}
 @media(min-width:700px){.links{padding:24px 40px}}
 .links .btn{border-radius:14px;padding:0 16px;box-shadow:0 1px 0 var(--line)}
 </style>
+<h2 class="label" style="border-top:1px solid var(--line)">Try it</h2>
+<section class="pad play" id="play" aria-label="Try the statement standardiser">
+  <p class="mute" style="margin:0 0 12px">Paste bank statement lines in different formats. They come out in one standard layout, the same idea as my bank statement standardiser. The samples are invented.</p>
+  <textarea id="pin" spellcheck="false" aria-label="Bank statement lines"></textarea>
+  <div class="cta" style="margin-top:10px"><button class="btn" id="psample">Load samples</button><button class="btn" id="pclear">Clear</button><button class="btn" id="pcsv">Copy as CSV</button></div>
+  <div class="ex" style="margin-top:14px"><div class="scroll"><table><thead><tr><th>Date</th><th>Reference</th><th style="text-align:right">Amount</th><th>Ccy</th><th>Status</th></tr></thead><tbody id="pout"></tbody></table></div></div>
+  <p class="exres" id="psum"></p>
+</section>
 <h2 class="label" style="border-top:1px solid var(--line)">Connect</h2>
 <div class="links">
   <a class="btn" href="https://github.com/md-mojahid-code" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
@@ -282,11 +355,11 @@ details.ent dl{padding:0 18px 16px}
   <h2 class="label">Process</h2>
   <div class="plate" style="background:#fbe8d0"><img src="assets/corniche.jpg" alt="Engraved illustration of a coastal road curving along a bay" width="1800" height="700" loading="lazy" style="object-position:40% 55%"></div>
   <div class="pad">
-    <p class="mute" style="margin:0 0 14px">Before I automate a process, I document it completely. For a global life sciences client's record-to-report transition, I wrote the operational reference the team now works from.</p>
+    <p class="mute" style="margin:0 0 14px">Before I automate a process, I document it completely. For a global life sciences client's record-to-report transition, I prepared the operational reference for the incoming team.</p>
     <div class="big">57 pages</div>
     <p style="margin:8px 0 0">An interactive close and reconciliation reference with a clickable contents page and cross-links between sections.</p>
     <div class="duo">
-      <div><b>Used by a 25-person team</b><span>Written during a live multinational transition, used daily across North America and Europe.</span></div>
+      <div><b>Prepared for a 25-member team</b><span>Written during a live multinational transition, covering North America and Europe.</span></div>
       <div><b>SOP owner for the function</b><span>Reviewing and standardising SOPs across the FA and GA streams before go-live.</span></div>
     </div>
     <ul class="toc" aria-label="What the document covers">
@@ -343,34 +416,32 @@ details.ent dl{padding:0 18px 16px}
   <div class="pad" style="display:grid;gap:16px">
     <div><b style="font-size:15px">Finance</b><div class="chips"><span>Record to Report</span><span>Month-end close</span><span>Bank recs</span><span>Intercompany</span><span>Accruals</span><span>Prepaids</span><span>Flux analysis</span><span>SOX controls</span></div></div>
     <div><b style="font-size:15px">Systems</b><div class="chips"><span>SAP FI</span><span>BlackLine</span><span>Oracle</span><span>Smartsheet</span></div></div>
-    <div><b style="font-size:15px">Automation</b><div class="chips"><span class="toolchip" role="button" tabindex="0" data-tool="vba" title="Show projects using this">Excel VBA</span><span>SAP GUI scripting</span><span class="toolchip" role="button" tabindex="0" data-tool="pq" title="Show projects using this">Power Query</span><span class="toolchip" role="button" tabindex="0" data-tool="gas" title="Show projects using this">Google Apps Script</span><span>Google Sheets</span><span>Building with Claude</span></div><p class="mute" style="font-size:13px;margin:8px 0 0">Tap a dashed chip to see the projects built with it.</p></div>
+    <div><b style="font-size:15px">Automation</b><div class="chips"><span class="toolchip" role="button" tabindex="0" data-tool="vba" title="Show projects using this">Excel VBA</span><span>SAP GUI scripting</span><span class="toolchip" role="button" tabindex="0" data-tool="pq" title="Show projects using this">Power Query</span><span class="toolchip" role="button" tabindex="0" data-tool="gas" title="Show projects using this">Google Apps Script</span><span>Google Sheets</span></div><p class="mute" style="font-size:13px;margin:8px 0 0">Tap a dashed chip to see the projects built with it.</p></div>
   </div>
 </section>
 
 <style>
 .contact{background:#0852bc;color:#f6ead6;border-top:1px solid var(--line)}
-.contact .pad{padding-top:40px;padding-bottom:28px}
-.contact h2{font-size:clamp(32px,8.5vw,48px);line-height:1.06;margin:0;max-width:14ch}
+.contact .pad{padding-top:30px;padding-bottom:22px}
+.contact h2{font-size:clamp(28px,7.5vw,42px);line-height:1.06;margin:0;max-width:14ch}
 .contact p{margin:14px 0 0;max-width:50ch;opacity:.85}
-.contact ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.contact ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
 .contact li span{display:block;font-size:13px;opacity:.7}
 .contact li a,.contact li b{font-size:17px;font-weight:500;overflow-wrap:anywhere}
 .contact .btn{background:#f6ead6;color:#0b2b93;border-color:#f6ead6}
 .contact .btn.g{background:transparent;color:#f6ead6;border-color:rgba(246,234,214,.5)}
-.contact img{width:100%;height:clamp(200px,46vw,340px);object-fit:cover;object-position:52% 60%}
-.foot{background:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:18px 20px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
-@media(min-width:700px){.foot{padding:18px 40px}}
+.contact img{width:100%;height:clamp(150px,36vw,250px);object-fit:cover;object-position:52% 60%}
+.foot{background:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:12px 20px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(min-width:700px){.foot{padding:12px 40px}}
 </style>
 <section class="contact" id="contact" aria-label="Contact">
   <div class="pad">
     <h2 class="serif">Have a close that still runs on copy and paste?</h2>
-    <p>I'm looking for roles in finance and process automation, where knowing the accounting and building the tools are the same job. Based in Kolkata, open to relocation and remote work.</p>
+    <p>I'm not actively looking, but I'm open to roles in finance and automation. Based in Kolkata, open to relocation and remote work.</p>
     <ul>
       <li><span>Email</span><a href="mailto:syedmojahid523@gmail.com">syedmojahid523@gmail.com</a></li>
-      <li><span>Location</span><b>Kolkata, India</b></li>
     </ul>
-    <div class="cta"><a class="btn" href="mailto:syedmojahid523@gmail.com">Say hello</a><a class="btn g" href="https://www.linkedin.com/in/md-mojahid-code" target="_blank" rel="noopener">LinkedIn</a><a class="btn g" href="https://github.com/md-mojahid-code" target="_blank" rel="noopener">GitHub</a></div>
-    <div class="cta" style="margin-top:10px"><button class="btn g" id="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 3v6M16 6h6"/></svg>Save contact</button><button class="btn g" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this site</button></div>
+    <div class="cta" style="margin-top:18px"><a class="btn" href="mailto:syedmojahid523@gmail.com">Say hello</a><button class="btn g" id="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 3v6M16 6h6"/></svg>Save contact</button><button class="btn g" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this site</button></div>
   </div>
   <img src="assets/herald.jpg" alt="Painted illustration of a rider crossing a wheat field by the sea" width="1800" height="607" loading="lazy">
 </section>
@@ -424,16 +495,15 @@ details.ent dl{padding:0 18px 16px}
 </main>
 
 <style>
-.credit{display:block;text-align:center;padding:14px 20px 20px;font-size:12px;color:var(--mute);background:var(--paper)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:color-mix(in srgb,var(--ink) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <footer>
-  <div class="foot"><span>© 2026 Md Mojahid · Updated Dec 2026</span><span>Built with care, spreadsheets and Claude</span></div>
-  <span class="credit">Illustrations by Yasir Noori</span>
+  <div class="foot"><span>© 2026 Md Mojahid · Updated Dec 2026</span><span>Illustrations by Yasir Noori</span></div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="totop" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="pal" id="keys" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><ul class="pres keys"><li><span>Search</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd></span></li><li><span>Switch theme</span><kbd>T</kbd></li><li><span>Next or previous project</span><span><kbd>→</kbd> <kbd>←</kbd></span></li><li><span>Back to all automations</span><kbd>Backspace</kbd></li><li><span>This list</span><kbd>?</kbd></li><li><span>Close any panel</span><kbd>Esc</kbd></li></ul><div class="pfoot">Tap outside to close</div></div></div>
 <div class="pal" id="pal" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Search"><input id="pq" type="text" placeholder="Search projects, sections, actions" autocomplete="off" aria-label="Search"><ul class="pres" id="pres" role="listbox"></ul><div class="pfoot"><kbd>↑</kbd> <kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</div></div></div>
 </div>
 
@@ -444,14 +514,14 @@ const P=[
  where:"Genpact",status:"In use",tools:["Excel VBA","SAP GUI scripting","SAP FI · F-02"],res:"1 click per posting date",
  one:"An Excel macro reads the day's journal lines from a template and enters them in SAP as held documents, so a reviewer approves every one before it posts.",
  stats:[["1 click","per posting date"],["100%","held for review"],["2","templates live"]],
- problem:["Recurring entries such as corporate card withdrawals and bank charges were posted by hand in SAP transaction F-02: open the screen, key the header, then key each line with its posting key, account and amount.","The work is repetitive, but every field matters. One wrong posting key or account means a correcting entry later and a question from the approver."],
+ problem:["Recurring entries such as petty-cash top-ups and bank fees were posted by hand in SAP transaction F-02: open the screen, key the header, then key each line with its posting key, account and amount.","The work is repetitive, but every field matters. One wrong posting key or account means a correcting entry later and a question from the approver."],
  steps:[["Prepare the template","The day's lines go into a structured sheet, with one template per entry type."],["Press Update","A button on the sheet runs the macro for one posting date at a time."],["The macro drives SAP","Through SAP GUI scripting it opens F-02, fills the header, then enters each line with its posting key and screen fields."],["Hold, don't post","Each document is saved as held, so nothing reaches the ledger without review."],["Review and release","The preparer checks the held documents against the template before they are released."]],
  controls:[["Maker and checker kept","The macro only prepares. A person still reviews and releases each held document."],["One date at a time","Small runs are easy to check against the bank statement."],["A template per entry type","Each entry type gets its own layout instead of one fragile do-everything sheet."]],
- log:[["Posting keys change the SAP screen","Lines with posting keys 29 and 50 (special GL) worked first time. Lines with 40 and 50 failed.","SAP shows different fields depending on the posting key, so the script was writing to fields that weren't on that screen.","The macro checks each line's posting key and follows the matching screen path."],["A second template broke the column assumptions","After corporate card withdrawals worked, the bank charges template was added, with bank and cost centre columns in different places.","The first version expected one column layout.","Each template is read according to its own layout, so new entry types can be added without touching the posting logic."],["Knowing what actually happened","After a run, the only way to confirm the result was to look in SAP.","There was no record of what the macro had done.","Next step: a run summary showing the lines held and their date."]]},
+ log:[["Posting keys change the SAP screen","Lines with posting keys 29 and 50 (special GL) worked first time. Lines with 40 and 50 failed.","SAP shows different fields depending on the posting key, so the script was writing to fields that weren't on that screen.","The macro checks each line's posting key and follows the matching screen path."],["A second template broke the column assumptions","After the first template worked, a second entry type was added with extra columns, such as cost centre, in different places.","The first version expected one column layout.","Each template is read according to its own layout, so new entry types can be added without touching the posting logic."],["Knowing what actually happened","After a run, the only way to confirm the result was to look in SAP.","There was no record of what the macro had done.","Next step: a run summary showing the lines held and their date."]]},
 {id:"ic-tracker",title:"Intercompany invoice-chase tracker",short:"Missing intercompany invoices were chased by email and checked by eye.",
- where:"Genpact",status:"In use",tools:["Google Apps Script","Google Sheets","Gmail","Drive"],res:"5 counterparties, one tracker",
+ where:"Genpact",status:"In use",tools:["Google Apps Script","Google Sheets","Gmail","Drive"],res:"Every counterparty, one tracker",
  one:"A Google Sheets tracker with Apps Script that separates new missing invoices from ones already handled, files the PDFs, and drafts the emails that open service tickets.",
- stats:[["5","counterparty tabs"],["20","invoices max per email"],["0","steps you can't do by hand"]],
+ stats:[["1","tab per counterparty"],["20","invoices max per email"],["0","steps you can't do by hand"]],
  problem:["In intercompany reconciliation, some invoices appear in the other company's books but not ours. Each one is requested from the order-to-cash team, then forwarded to purchase-to-pay so a ticket opens.","The daily SAP export mixes invoices already chased with new ones, and the PDFs arrive named only by invoice number. Matching them was done by eye, in the busiest week of the close."],
  steps:[["Paste the SAP export","The daily export goes into one input tab as it is."],["Split new from handled","The script compares invoice numbers with each counterparty's tab and adds only new ones."],["Request and file","Order-to-cash marks what they've sent; incoming PDFs are saved to Drive folders by entity and date."],["Draft the forwarding emails","Emails to purchase-to-pay are created as drafts, up to 20 invoices each, with the required mailboxes copied."],["Track to closure","Each invoice's status stays visible in its counterparty tab until it is booked."]],
  controls:[["Drafts, not sends","Emails are prepared for a person to check and send, never sent automatically."],["Each team edits its own part","Counterparties update only their section."],["Required copies built in","Mailboxes that must be copied on every intercompany email are added automatically."]],
@@ -465,18 +535,18 @@ const P=[
  controls:[["One source of truth","Reconciliations read from the cashbook, so the two can't drift apart."],["Visible open items","AP and AR see their unresolved items without waiting for a list."],["Consistent formatting","Every journal file comes out in the same structure, which cut rework."]],
  log:[["One tool wasn't enough","Fixing the cashbook alone left reconciliations and journals manual.","The three tasks share the same data, so automating one exposed the next bottleneck.","Built as a chain: intake to cashbook to reconciliation to journals."],["Rebuilds were the real cost","Most reconciliation time went on rebuilding the same file each day.","Each day's rec started from a blank template.","Live connections, so a rec is refreshed, not rebuilt."],["Period-end spikes","Daily journals were manageable, but clearing days created a backlog.","Effort grew with the number of entries.","The journal engine processes the full backlog in one refresh."]]},
 {id:"bank-standardiser",title:"Bank statement standardiser",short:"Statements from several banks arrive in different shapes every morning.",
- where:"Genpact",status:"In progress",wip:1,tools:["Google Sheets","Apps Script"],res:"16 bank accounts in scope",
+ where:"Genpact",status:"In progress",wip:1,tools:["Google Sheets","Apps Script"],res:"Every bank, one layout",
  one:"A standalone sheet that reads each day's statements, removes overlaps and lists every transaction in one standard layout before anything touches the shared reconciliation file.",
- stats:[["16","accounts, 2 entities"],["3–4","banks and currencies"],["1","standard layout out"]],
- problem:["Every day, statements from each bank are opened and their transactions copied into a shared cash and deposits file. The files arrive as messy CSVs, some comma-delimited and some space-delimited.","The shared file is edited by several teams and cleared at month end, so writing straight into it is risky."],
+ stats:[["Any","bank format in"],["1","standard layout out"],["0","days counted twice"]],
+ problem:["Every day, statements from each bank are opened and their transactions copied into a shared cash file. The files arrive as messy CSVs, some comma-delimited and some space-delimited.","The shared file is edited by several teams and cleared at month end, so writing straight into it is risky."],
  steps:[["Pick up the day's files","Only banks with a statement in the day's folder are processed."],["Normalise each format","Each bank's layout is converted to date, reference, amount and currency."],["Fix order and overlaps","Newest-first statements are flipped, and days repeated from the previous file are removed."],["Check the balance","Closing balances are matched where the file has one; otherwise opening plus transactions is checked against the statement."],["Hand off","The clean list becomes the single input for the reconciliation file."]],
  controls:[["Clean before touching shared data","Nothing is written to the shared file until it is clean and balanced."],["Balance proof per account","Every account's transactions must tie to its closing balance."],["Skip, don't guess","A bank with no file today is left alone."]],
- log:[["Banks disagree about order","One bank's statement runs newest first, the others oldest first.","Copying rows in file order mixed up the sequence.","Every statement is sorted the same way before anything else happens."],["New files repeat old days","Start dates vary, and a new file can repeat about three days already processed.","Without a check, those transactions would be counted twice.","Transactions already captured are detected and removed."],["History loses the answer","The plan is to learn which team owns each item from past reconciliations.","Once an item is posted, its team label is replaced by the SAP document number.","Still being designed: mapping rules from patterns that survive posting."],["A shared file is a risk","The cash and deposits file is edited by several teams and cleared at month end.","Writing directly into it could overwrite someone's work.","A separate standardiser first; how its output reaches the rec file is decided afterwards."]]}
+ log:[["Banks disagree about order","One bank's statement runs newest first, the others oldest first.","Copying rows in file order mixed up the sequence.","Every statement is sorted the same way before anything else happens."],["New files repeat old days","Start dates vary, and a new file can repeat about three days already processed.","Without a check, those transactions would be counted twice.","Transactions already captured are detected and removed."],["History loses the answer","The plan is to learn which team owns each item from past reconciliations.","Once an item is posted, its team label is replaced by the SAP document number.","Still being designed: mapping rules from patterns that survive posting."],["A shared file is a risk","The shared cash file is edited by several teams and cleared at month end.","Writing directly into it could overwrite someone's work.","A separate standardiser first; how its output reaches the rec file is decided afterwards."]]}
 ];
 const $=s=>document.querySelector(s), esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const EX={
-"sap-journal-poster":{cap:"One day's template, as the macro reads it. Posting key 29 posts to a special GL account (here an employee card account); 40 and 50 are ordinary debit and credit lines.",head:["Date","Co. code","PK","Account","Sp. GL","Amount","Cost ctr","Text"],num:[5],key:[1,2,3],rows:[["03.11.2026","1000","29","EMP-0042","Z","1,250.00","","Card withdrawal · A. Sample"],["03.11.2026","1000","50","110210","","1,250.00","","Operating bank account"],["03.11.2026","1000","40","610150","","45.00","4100","Bank charges, November"],["03.11.2026","1000","50","110210","","45.00","","Operating bank account"]],res:"Result: two documents are held in SAP (for example 1900004521 and 1900004522), balanced and waiting for a reviewer to release them."},
+"sap-journal-poster":{cap:"One day's template, as the macro reads it. Posting key 29 posts to a special GL account (here an advance to a supplier); 40 and 50 are ordinary debit and credit lines.",head:["Date","Co. code","PK","Account","Sp. GL","Amount","Cost ctr","Text"],num:[5],key:[1,2,3],rows:[["03.11.2026","1000","29","V-70031","A","1,250.00","","Advance · Northwind Ltd"],["03.11.2026","1000","50","110210","","1,250.00","","Operating bank account"],["03.11.2026","1000","40","610150","","45.00","4100","Bank fees, November"],["03.11.2026","1000","50","110210","","45.00","","Operating bank account"]],res:"Result: two documents are held in SAP (for example 1900004521 and 1900004522), balanced and waiting for a reviewer to release them."},
 "ic-tracker":{cap:"One counterparty tab mid-close. New invoices from the SAP export are added; ones already handled are skipped.",head:["Invoice","Counterparty","Amount","Requested","PDF filed","To PTP","Status"],num:[2],key:[0],rows:[["9100045871","Entity 2100","EUR 4,820.00","02 Nov","Yes","Draft 1","Ticket open"],["9100045903","Entity 2100","EUR 1,115.40","02 Nov","Yes","Draft 1","Ticket open"],["7700012266","Entity 3200","USD 9,300.00","03 Nov","No","","Waiting for PDF"],["5500087710","Northwind GmbH","EUR 640.00","","","","New today"]],res:"Result: the two filed invoices go out in one draft email to purchase-to-pay; the others stay visible until their PDFs arrive."},
 "close-suite":{cap:"Four raw bank lines and what the suite does with each.",head:["Bank line (raw)","Cashbook entry","Reconciliation","Open item for"],num:[],key:[0],rows:[["03/11 NEFT-ACME TRADERS 52,400.00 CR","Receipt · Acme Traders · 52,400.00","Matched",""],["03/11 CHG SMS ALERT 59.00 DR","Bank charge · 59.00","Matched",""],["04/11 RTGS-SUNRISE LOG 118,000.00 DR","Payment · Sunrise Logistics · 118,000.00","Unmatched","AP team"],["04/11 IMPS-UNKNOWN 7,500.00 CR","Receipt · unidentified · 7,500.00","Unmatched","AR team"]],res:"Result: matched lines need no work, and each unmatched line lands on the right team's tab without anyone compiling a list."},
 "bank-standardiser":{cap:"Three banks, three formats, one output.",head:["Source","Raw line","Date","Reference","Amount","Ccy"],num:[4],key:[1],rows:[["Bank A · comma CSV","2026-11-03,TRF/88213,-1200.50,EUR","03.11.2026","TRF/88213","-1,200.50","EUR"],["Bank B · space CSV","03/11/2026  CHQ 004512  2,500.00 CR  USD","03.11.2026","CHQ 004512","2,500.00","USD"],["Bank C · newest first","04-11-2026;FEE;-12.00;GBP","04.11.2026","FEE","-12.00","GBP"],["Bank B · repeated day","01/11/2026  already captured","","","Skipped",""]],res:"Result: one clean, ordered list in the same layout for every bank, with repeated days removed before the balance check."}};
@@ -493,13 +563,14 @@ const setFilter=k=>{filt=k;renderList()};
 
 const toast=(t)=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
 const words=p=>[...p.problem,...p.steps.flat(),...p.controls.flat(),...p.log.flat()].join(' ').split(/\s+/).length;
-const exTable=x=>`<p class="excap">${esc(x.cap)}</p><div class="ex"><div class="scroll"><table><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${x.num.includes(i)?'n':''} ${x.key.includes(i)?'k':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div><p class="exres">${esc(x.res)}</p><p class="exnote">Sample data. Every code, account, name and amount here is invented for illustration.</p>`;
+const exTable=x=>`<p class="excap">${esc(x.cap)}</p><div class="ex"><div class="scroll"><table><thead><tr>${x.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${x.num.includes(i)?'n':''} ${x.key.includes(i)?'k':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div><div class="csvrow"><button class="btn" data-csv>Copy as CSV</button></div><p class="exres">${esc(x.res)}</p><p class="exnote">Sample data. Every code, account, name and amount here is invented for illustration.</p>`;
 let cur=null;
 const show=p=>{
  cur=p;const i=P.indexOf(p),n=P[(i+1)%P.length],pv=P[(i-1+P.length)%P.length],x=EX[p.id],mins=Math.max(2,Math.round((words(p)+120)/200));
  $('#cs-head').innerHTML=`<button class="back" data-go="work">← All automations</button><div class="m" style="display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mute);margin-top:6px"><span class="tag${p.wip?' o':''}">${esc(p.status)}</span>${esc(p.where)} · ${mins} min read · ${i+1} of ${P.length}</div><h1>${esc(p.title)}</h1><p class="one">${esc(p.one)}</p><div class="chips">${p.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="cta" style="margin-top:18px"><button class="btn" data-share="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</button><button class="btn" data-jump="ex">See an example</button></div>`;
  $('#cs-stats').innerHTML=p.stats.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('');
- $('#cs-body').innerHTML=`<section class="pad sec"><h2>Problem</h2>${p.problem.map(t=>`<p>${esc(t)}</p>`).join('')}</section><div class="hatch"></div><section class="pad sec"><div class="runbar"><h2 style="margin:0">How it works</h2><button class="btn" data-run><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Run the flow</button></div><ol class="steps">${p.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></section><div class="hatch"></div>${x?`<section class="pad sec" id="ex"><h2>Worked example</h2>${exTable(x)}</section><div class="hatch"></div>`:''}<section class="pad sec"><h2>Controls</h2><div class="ctl">${p.controls.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div></section><div class="hatch"></div><section class="pad sec"><details class="log"><summary><span><b>Engineering log</b><small>${p.log.length} problems hit while building it, and the fixes</small></span><i>+</i></summary><div class="logbar"><span>Tap a problem to open it</span><button data-expand>Expand all</button></div>${p.log.map(e=>`<details class="ent"><summary><h3>${esc(e[0])}</h3><em>›</em></summary><dl><dt>What happened</dt><dd>${esc(e[1])}</dd><dt>Why</dt><dd>${esc(e[2])}</dd><dt>Fix</dt><dd>${esc(e[3])}</dd></dl></details>`).join('')}</details><div class="code" style="margin-top:14px"><span><b style="display:block">Source code</b><span class="mute" style="font-size:14px">A cleaned version with sample data is being prepared for GitHub.</span></span><a class="btn" href="https://github.com/md-mojahid-code" target="_blank" rel="noopener">GitHub profile</a></div></section><div class="hatch"></div><div class="pad nextp"><button data-go="${pv.id}">← ${esc(pv.title)}</button><button data-go="${n.id}" style="text-align:right">${esc(n.title)} →</button></div><p class="swipe">Swipe left or right to move between projects</p>`;
+ $('#cs-body').innerHTML=`<section class="pad sec"><h2>Problem</h2>${p.problem.map(t=>`<p>${esc(t)}</p>`).join('')}</section><div class="hatch"></div><section class="pad sec"><div class="runbar"><h2 style="margin:0">How it works</h2><button class="btn" data-run><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Run the flow</button></div><ol class="steps">${p.steps.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol></section><div class="hatch"></div>${x?`<section class="pad sec" id="ex"><h2>Worked example</h2>${exTable(x)}</section><div class="hatch"></div>`:''}${p.id==='sap-journal-poster'?`<section class="pad sec" id="jv"><h2>Try it</h2><p>Change a posting key or an amount. SAP only saves a document when debits equal credits, which is the first thing the macro relies on.</p><div class="ex"><div class="scroll"><table class="jv"><thead><tr><th style="width:150px">Posting key</th><th>Account</th><th style="text-align:right;width:140px">Amount</th><th>Side</th><th style="width:46px"></th></tr></thead><tbody id="jvb"></tbody></table></div></div><div class="cta" style="margin-top:10px"><button class="btn" id="jvadd">Add line</button><button class="btn" id="jvreset">Reset</button></div><p class="exres" id="jvs"></p></section><div class="hatch"></div>`:''}<section class="pad sec"><h2>Controls</h2><div class="ctl">${p.controls.map(c=>`<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div></section><div class="hatch"></div><section class="pad sec"><details class="log"><summary><span><b>Engineering log</b><small>${p.log.length} problems hit while building it, and the fixes</small></span><i>+</i></summary><div class="logbar"><span>Tap a problem to open it</span><button data-expand>Expand all</button></div>${p.log.map(e=>`<details class="ent"><summary><h3>${esc(e[0])}</h3><em>›</em></summary><dl><dt>What happened</dt><dd>${esc(e[1])}</dd><dt>Why</dt><dd>${esc(e[2])}</dd><dt>Fix</dt><dd>${esc(e[3])}</dd></dl></details>`).join('')}</details><div class="code" style="margin-top:14px"><span><b style="display:block">Source code</b><span class="mute" style="font-size:14px">A cleaned version with sample data is being prepared for GitHub.</span></span><a class="btn" href="https://github.com/md-mojahid-code" target="_blank" rel="noopener">GitHub profile</a></div></section><div class="hatch"></div><div class="pad nextp"><button data-go="${pv.id}">← ${esc(pv.title)}</button><button data-go="${n.id}" style="text-align:right">${esc(n.title)} →</button></div><p class="swipe">Swipe left or right to move between projects</p>`;
+ if(p.id==='sap-journal-poster')jvInit();
 };
 const views=['home','work','process','experience','contact'];
 const go=(id,push=true)=>{
@@ -518,18 +589,22 @@ window.addEventListener('popstate',()=>go(location.hash.slice(1)||'home',false))
 const h0=location.hash.slice(1);if(h0)go(h0,false);
 
 const root=document.documentElement;
-try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
-$('#theme').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}});
+const mql=matchMedia('(prefers-color-scheme: dark)');
+let tpref='light';try{tpref=localStorage.getItem('themePref')||localStorage.getItem('theme')||'light'}catch(e){}
+const applyTheme=()=>{root.dataset.theme=(tpref==='dark'||(tpref==='auto'&&mql.matches))?'dark':'light';document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===tpref));const m=document.querySelector('meta[name=theme-color]');m&&m.setAttribute('content',root.dataset.theme==='dark'?'#081a55':'#fbf1e1')};
+const setTheme=t=>{tpref=t;try{localStorage.setItem('themePref',t)}catch(e){}applyTheme()};
+applyTheme();mql.addEventListener&&mql.addEventListener('change',()=>tpref==='auto'&&applyTheme());
+$('#theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(b){setTheme(b.dataset.themeSet);toast(b.dataset.themeSet==='auto'?'Theme follows your device':b.textContent+' theme')}});
 
 const email='syedmojahid523@gmail.com';
 $('#copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(email);ok=true}catch(e){const a=document.createElement('textarea');a.value=email;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}toast(ok?'Email copied':email)});
 $('#resume').addEventListener('click',()=>toast('Updated resume coming soon'));
 $('#xbtn').addEventListener('click',()=>toast('X profile coming soon'));
-$('#mtheme').addEventListener('click',()=>{$('#theme').click();closeMenu()});
 $('#mcopy').addEventListener('click',()=>{$('#copy').click();closeMenu()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();mb.focus()}});
 /* which section is on screen: lights up its menu item */
-const secs=['home','work','process','experience','contact'].map(id=>document.getElementById(id));
+const secs=['home','work','play','process','experience','contact'].map(id=>document.getElementById(id));
 const markAct=id=>document.querySelectorAll('.mi').forEach(b=>b.classList.toggle('act',b.dataset.sec===id));
 const io=new IntersectionObserver(es=>{if(!$('#case-view').hidden)return;es.forEach(en=>{if(en.isIntersecting)markAct(en.target.id)})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(x=>x&&io.observe(x));window.__mark=markAct;markAct($('#case-view').hidden?'home':'work');
 /* filters, and toolkit chips that filter */
@@ -592,11 +667,11 @@ document.addEventListener('click',async e=>{
 const face=$('#face'),pl=$('#pl'),pr=$('#pr'),ava=$('.ava');
 const look=(x,y)=>{const r=face.getBoundingClientRect();if(!r.width)return;const cxp=r.left+r.width/2,cyp=r.top+r.height*.48,a=Math.atan2(y-cyp,x-cxp),m=Math.min(1,Math.hypot(x-cxp,y-cyp)/220)*1.9,dx=Math.cos(a)*m,dy=Math.sin(a)*m;pl.setAttribute('cx',49+dx);pl.setAttribute('cy',59+dy);pr.setAttribute('cx',71+dx);pr.setAttribute('cy',59+dy)};
 addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
-const hellos=['Hey, thanks for stopping by','Yes, the eyes follow you','Try the ripple below','Search is up top'];let hi=0;
-ava.addEventListener('click',()=>{ava.classList.remove('hi');void ava.offsetWidth;ava.classList.add('hi');$('#mouth').setAttribute('d','M51 71q9 9 18 0');setTimeout(()=>$('#mouth').setAttribute('d','M52 72q8 6.5 16 0'),900);toast(hellos[hi++%hellos.length])});
+let hiT=0;
+ava.addEventListener('click',()=>{ava.classList.remove('hi');void ava.offsetWidth;ava.classList.add('hi','happy');$('#mouth').setAttribute('d','M49 70q11 12 22 0');$('#bubble').classList.add('on');clearTimeout(hiT);hiT=setTimeout(()=>{ava.classList.remove('happy');$('#mouth').setAttribute('d','M52 72q8 6.5 16 0');$('#bubble').classList.remove('on')},2600)});
 
 /* local time in Kolkata */
-const clock=()=>{try{$('#clock').textContent='Kolkata · '+new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toUpperCase()+' IST'}catch(e){}};clock();setInterval(clock,30000);
+const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d).toUpperCase(),h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(d);$('#clock').textContent='Kolkata · '+t+' IST';$('#pctime').textContent=t+' in Kolkata right now';$('#greet').textContent=h<5?'Up late in Kolkata, or early':h<12?'Good morning from Kolkata':h<17?'Good afternoon from Kolkata':h<21?'Good evening from Kolkata':'Good night from Kolkata'}catch(e){}};clock();setInterval(clock,30000);
 
 /* scroll: progress line, back-to-top, gentle parallax on the plates */
 const prog=$('#prog'),tt=$('#totop'),plates=[...document.querySelectorAll('.plate img')];
@@ -609,7 +684,7 @@ tt.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}
 /* command palette: Search button, Ctrl/Cmd+K or / */
 const pal=$('#pal'),pq=$('#pq'),pres=$('#pres');
 const items=[
- ...[['home','Home'],['work','Automations'],['process','Process design'],['experience','Experience'],['contact','Contact']].map(([id,t])=>({t,k:'Section',run:()=>go(id)})),
+ ...[['home','Home'],['work','Automations'],['play','Try it: statement standardiser'],['process','Process design'],['experience','Experience'],['contact','Contact']].map(([id,t])=>({t,k:'Section',run:()=>go(id)})),
  ...P.map(p=>({t:p.title,k:'Project',s:p.tools.join(' ')+' '+p.where,run:()=>go(p.id)})),
  ...FILTERS.slice(1).map(([k,t])=>({t:'Show '+t+' projects',k:'Filter',run:()=>{setFilter(k);go('work')}})),
  {t:'Copy email address',k:'Action',run:()=>$('#copy').click()},
@@ -634,6 +709,78 @@ addEventListener('keydown',e=>{
  if(pal.hidden)return;
  if(e.key==='Escape'){closePal()}else if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(found.length-1,sel+1);paint()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);paint()}else if(e.key==='Enter'){e.preventDefault();pick(sel)}
 });
+
+/* profile card behind MM */
+const mm=$('#mm'),pcard=$('#pcard');
+$('#pcava').innerHTML=$('#face').outerHTML.replace(/ id="[^"]*"/g,'');
+const closeCard=()=>{pcard.classList.remove('open');mm.setAttribute('aria-expanded','false')};
+mm.addEventListener('click',e=>{e.stopPropagation();closeMenu();const o=pcard.classList.toggle('open');mm.setAttribute('aria-expanded',o);clock()});
+mb.addEventListener('click',()=>closeCard());
+document.addEventListener('click',e=>{if(!e.target.closest('#pcard,#mm'))closeCard();else if(e.target.closest('#pcard [data-go]'))closeCard()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
+$('#pcx').addEventListener('click',()=>toast('X profile coming soon'));
+$('#pcmail').addEventListener('click',()=>$('#copy').click());
+$('#pcsave').addEventListener('click',()=>$('#vcard').click());
+
+/* playground: messy bank lines in, one standard layout out */
+const SAMPLE=['2026-11-03,TRF/88213,-1200.50,EUR','03/11/2026  CHQ 004512  2,500.00 CR  USD','04-11-2026;FEE;-12.00;GBP','05/11/2026 NEFT ACME TRADERS 52,400.00 CR INR','03/11/2026  CHQ 004512  2,500.00 CR  USD','not a statement line'].join('\n');
+const CCY=/\b(EUR|USD|GBP|INR|JPY|CHF|AUD|CAD|SGD|AED|SEK|NOK|DKK|HUF|PLN|CNY|HKD|ZAR)\b/i;
+const parseLine=t=>{const raw=t.trim();if(!raw)return null;let date='',m,rest=raw;
+ if(m=rest.match(/\b(\d{4})-(\d{2})-(\d{2})\b/)){date=`${m[3]}.${m[2]}.${m[1]}`;rest=rest.replace(m[0],' ')}
+ else if(m=rest.match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})\b/)){date=`${m[1].padStart(2,'0')}.${m[2].padStart(2,'0')}.${m[3]}`;rest=rest.replace(m[0],' ')}
+ const c=rest.match(CCY);const ccy=c?c[1].toUpperCase():'';if(c)rest=rest.replace(c[0],' ');
+ const nums=[...rest.matchAll(/(-?\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})?|-?\d+\.\d{1,2})(\s*(CR|DR)\b)?/gi)];
+ if(!date||!nums.length)return{raw,bad:true};
+ const n=nums[nums.length-1];let amt=parseFloat(n[1].replace(/,/g,''));if(n[3]&&n[3].toUpperCase()==='DR')amt=-Math.abs(amt);if(n[3]&&n[3].toUpperCase()==='CR')amt=Math.abs(amt);
+ rest=rest.replace(n[0],' ');const ref=rest.replace(/[;,|]+/g,' ').replace(/\s+/g,' ').trim()||'(none)';
+ return{raw,date,ref,amt,ccy:ccy||'?'}};
+const fmt=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let parsed=[];
+const runPlay=()=>{const seen=new Set();parsed=$('#pin').value.split('\n').map(parseLine).filter(Boolean).map(r=>{if(r.bad)return{...r,st:'bad'};const k=[r.date,r.ref,r.amt,r.ccy].join('|');const d=seen.has(k);seen.add(k);return{...r,st:d?'dup':'ok'}});
+ $('#pout').innerHTML=parsed.length?parsed.map(r=>r.st==='bad'?`<tr><td colspan="4" class="k">${esc(r.raw)}</td><td class="st-bad">Not recognised</td></tr>`:`<tr><td>${esc(r.date)}</td><td class="k">${esc(r.ref)}</td><td class="n">${esc(fmt(r.amt))}</td><td>${esc(r.ccy)}</td><td class="${r.st==='ok'?'st-ok':'st-dup'}">${r.st==='ok'?'Clean':'Duplicate, skipped'}</td></tr>`).join(''):'<tr><td colspan="5" class="mute">Paste a few lines above to see them standardised.</td></tr>';
+ const ok=parsed.filter(r=>r.st==='ok'),tot={};ok.forEach(r=>tot[r.ccy]=(tot[r.ccy]||0)+r.amt);
+ $('#psum').textContent=parsed.length?`${parsed.length} lines read · ${ok.length} clean · ${parsed.filter(r=>r.st==='dup').length} duplicate · ${parsed.filter(r=>r.st==='bad').length} not recognised. Net by currency: ${Object.entries(tot).map(([k,v])=>k+' '+fmt(v)).join(', ')||'none'}.`:'Nothing to standardise yet.'};
+$('#pin').value=SAMPLE;runPlay();
+$('#pin').addEventListener('input',runPlay);
+$('#psample').addEventListener('click',()=>{$('#pin').value=SAMPLE;runPlay();toast('Samples loaded')});
+$('#pclear').addEventListener('click',()=>{$('#pin').value='';runPlay();$('#pin').focus()});
+const csvCell=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+const copyText=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('Copy is blocked here')}};
+$('#pcsv').addEventListener('click',()=>{const ok=parsed.filter(r=>r.st==='ok');if(!ok.length){toast('Nothing clean to copy');return}copyText(['Date,Reference,Amount,Currency',...ok.map(r=>[r.date,r.ref,r.amt.toFixed(2),r.ccy].map(csvCell).join(','))].join('\n'),`Copied ${ok.length} rows as CSV`)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-csv]');if(!b)return;const t=b.closest('section').querySelector('.ex table');const rows=[...t.rows].map(r=>[...r.cells].map(c=>csvCell(c.textContent.trim())).join(','));copyText(rows.join('\n'),`Copied ${rows.length-1} rows as CSV`)});
+
+/* journal balance checker for the SAP case study */
+const PK={'29':['Debit','Special GL, debit'],'39':['Credit','Special GL, credit'],'40':['Debit','GL, debit'],'50':['Credit','GL, credit']};
+const JV0=[['29','V-70031',1250],['50','110210',1250],['40','610150',45],['50','110210',45]];
+let jv=[];
+function jvInit(){jv=JV0.map(r=>[...r]);jvDraw()}
+function jvDraw(){const b=$('#jvb');if(!b)return;b.innerHTML=jv.map((r,i)=>`<tr><td><select data-jv="${i}" data-f="0" aria-label="Posting key">${Object.entries(PK).map(([k,v])=>`<option value="${k}" ${k===r[0]?'selected':''}>${k} · ${v[1]}</option>`).join('')}</select></td><td><input data-jv="${i}" data-f="1" value="${esc(r[1])}" aria-label="Account"></td><td><input class="amt" data-jv="${i}" data-f="2" inputmode="decimal" value="${r[2]}" aria-label="Amount"></td><td>${PK[r[0]][0]}</td><td><button class="x" data-jvdel="${i}" aria-label="Remove line">×</button></td></tr>`).join('');jvSum()}
+function jvSum(){let dr=0,cr=0;jv.forEach(r=>{const a=Math.abs(parseFloat(String(r[2]).replace(/,/g,''))||0);PK[r[0]][0]==='Debit'?dr+=a:cr+=a});const d=Math.round((dr-cr)*100)/100,el=$('#jvs');if(!el)return;el.classList.toggle('bad',d!==0);el.textContent=d===0&&dr>0?`Balanced: debits ${fmt(dr)} = credits ${fmt(cr)}. The macro would hold this document for review.`:dr===0&&cr===0?'Add some amounts to check the balance.':`Out of balance by ${fmt(Math.abs(d))} (${d>0?'more debits':'more credits'}). SAP would refuse to save this document.`}
+$('#case-view').addEventListener('input',e=>{const t=e.target.closest('[data-jv]');if(!t)return;jv[+t.dataset.jv][+t.dataset.f]=t.value;if(t.dataset.f==='0')jvDraw();else jvSum()});
+$('#case-view').addEventListener('change',e=>{const t=e.target.closest('select[data-jv]');if(t){jv[+t.dataset.jv][0]=t.value;jvDraw()}});
+$('#case-view').addEventListener('click',e=>{if(e.target.closest('#jvadd')){jv.push(['40','',0]);jvDraw();return}if(e.target.closest('#jvreset')){jvInit();toast('Example restored');return}const x=e.target.closest('[data-jvdel]');if(x){jv.splice(+x.dataset.jvdel,1);jvDraw()}});
+
+/* keyboard: ? shortcuts, T theme, arrows between projects, Backspace back */
+const keys=$('#keys');
+keys.addEventListener('click',e=>{if(e.target===keys)keys.hidden=true});
+addEventListener('keydown',e=>{const typing=/input|textarea|select/i.test(document.activeElement.tagName);
+ if(e.key==='Escape'&&!keys.hidden){keys.hidden=true;return}
+ if(typing||e.metaKey||e.ctrlKey||e.altKey||!pal.hidden)return;
+ if(e.key==='?'){keys.hidden=!keys.hidden;return}
+ if(e.key==='t'||e.key==='T'){$('#theme').click();return}
+ if(!$('#case-view').hidden&&cur){const i=P.indexOf(cur);if(e.key==='ArrowRight')go(P[(i+1)%P.length].id);else if(e.key==='ArrowLeft')go(P[(i-1+P.length)%P.length].id);else if(e.key==='Backspace'){e.preventDefault();go('work')}}});
+
+/* print or save as PDF: open every collapsible first */
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.dataset.was=d.open?'1':'';d.open=true}));
+addEventListener('afterprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=!!d.dataset.was}));
+
+/* spotlight that follows the pointer over project rows */
+$('#list').addEventListener('pointermove',e=>{const it=e.target.closest('.item');if(!it)return;const r=it.getBoundingClientRect();it.style.setProperty('--mx',(e.clientX-r.left)+'px');it.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+/* install as an app, and offline support once hosted */
+let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+items.push({t:'Install this site as an app',k:'Action',run:async()=>{if(deferred){deferred.prompt();deferred=null}else toast('Use your browser menu: Add to Home screen')}},{t:'Keyboard shortcuts',k:'Help',run:()=>{keys.hidden=false}});
+try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>
 </body>
