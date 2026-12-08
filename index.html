@@ -746,7 +746,6 @@ zone.addEventListener('pointermove',e=>{const[x,y]=at(e);const str=e.pointerType
 zone.addEventListener('pointerleave',()=>lastP=null);zone.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')lastP=null});
 const ro=new ResizeObserver(size);ro.observe(zone);
 new MutationObserver(paintTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
-if(!reduce)afterLoad(()=>{setTimeout(()=>drop(W*.78,H*.32,16,3.6),300);setTimeout(()=>drop(W*.3,H*.72,10,3),1100)});
 
 /* button ink: a ripple from the exact point of each tap */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.item,.ib,.menu button,.pres li,.sbtn,button.mono,.fchip,.pc-links a,.pc-links button,.seg button,.mfoot button');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');s.className='ink';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
