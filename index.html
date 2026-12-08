@@ -14,7 +14,7 @@
 <meta property="og:description" content="I close the books, then automate the close.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"><link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE  calm, exact, a little playful: a builder's notebook, not a brochure
    IDEA   an engraved field guide: cream paper, ultramarine ink, plates between chapters
@@ -57,7 +57,8 @@ button{font:inherit;color:inherit}
 .ink{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:ink .6s ease-out forwards;pointer-events:none}
 @keyframes ink{to{transform:scale(1);opacity:0}}
 .plate picture{display:block}
-.plate img{transform:scale(1.12);will-change:transform}
+.plate img{transform:scale(1.12)}
+.plate.on img{will-change:transform}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
 .totop{position:fixed;right:16px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--glassb);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(10,20,70,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
@@ -74,6 +75,9 @@ button{font:inherit;color:inherit}
 kbd{font:500 11px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--paper)}
 .wave::view-transition-old(root),.wave::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .wave::view-transition-new(root){z-index:2}
+.wave #theme{view-transition-name:themebtn}
+::view-transition-group(themebtn){z-index:5}
+::view-transition-old(themebtn),::view-transition-new(themebtn){animation-duration:.35s}
 #theme{position:relative}
 [data-theme=dark] #theme::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle,rgba(255,199,80,.45),rgba(255,199,80,0) 68%);animation:glow 2.8s ease-in-out infinite;will-change:opacity,transform;pointer-events:none}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}}
@@ -298,7 +302,7 @@ details.ent dl{padding:0 18px 16px}
 @keyframes pulse{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(2.8);opacity:0}}
 </style>
 <section id="home" aria-label="Introduction">
-  <div class="plate plate-top"><picture><source type="image/webp" srcset="assets/parley-1200.webp 1200w, assets/parley-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></picture></div>
+  <div class="plate plate-top"><picture><source type="image/avif" srcset="assets/parley-1200.avif 1200w, assets/parley-1800.avif 1800w" sizes="(max-width:760px) 100vw, 760px"><source type="image/webp" srcset="assets/parley-1200.webp 1200w, assets/parley-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></picture></div>
   <div class="prof">
     <div class="avaw" id="avaw"><div class="ava">
       <div class="clip"><video id="av" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback role="img" aria-label="Avatar of Md Mojahid" width="264" height="264" poster="assets/av-intro-first.webp" src="assets/av-intro.mp4?v=3"></video></div><i class="mask" aria-hidden="true"></i>
@@ -384,7 +388,7 @@ details.ent dl{padding:0 18px 16px}
 </style>
 <section id="work" aria-label="Automations">
   <h2 class="label">Automations</h2>
-  <div class="plate"><picture><source type="image/webp" srcset="assets/caravan-1200.webp 1200w, assets/caravan-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/caravan.jpg" alt="Engraved illustration of a camel caravan crossing a desert" width="1800" height="397" loading="lazy" style="object-position:50% 60%"></picture></div>
+  <div class="plate"><picture><source type="image/avif" srcset="assets/caravan-1200.avif 1200w, assets/caravan-1800.avif 1800w" sizes="(max-width:760px) 100vw, 760px"><source type="image/webp" srcset="assets/caravan-1200.webp 1200w, assets/caravan-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/caravan.jpg" alt="Engraved illustration of a camel caravan crossing a desert" width="1800" height="397" loading="lazy" style="object-position:50% 60%"></picture></div>
   <p class="pad mute" style="margin:0;padding-bottom:6px">Each one started as something I did by hand. Tap a project for the full case study, including what broke along the way.</p>
   <div class="filters" id="filters" role="group" aria-label="Filter automations"></div>
   <p class="fcount" id="fcount" aria-live="polite"></p>
@@ -405,7 +409,7 @@ details.ent dl{padding:0 18px 16px}
 </style>
 <section id="process" aria-label="Process design">
   <h2 class="label">Process</h2>
-  <div class="plate" style="background:#fbe8d0"><picture><source type="image/webp" srcset="assets/corniche-1200.webp 1200w, assets/corniche-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/corniche.jpg" alt="Engraved illustration of a coastal road curving along a bay" width="1800" height="700" loading="lazy" style="object-position:40% 55%"></picture></div>
+  <div class="plate" style="background:#fbe8d0"><picture><source type="image/avif" srcset="assets/corniche-1200.avif 1200w, assets/corniche-1800.avif 1800w" sizes="(max-width:760px) 100vw, 760px"><source type="image/webp" srcset="assets/corniche-1200.webp 1200w, assets/corniche-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/corniche.jpg" alt="Engraved illustration of a coastal road curving along a bay" width="1800" height="700" loading="lazy" style="object-position:40% 55%"></picture></div>
   <div class="pad">
     <p class="mute" style="margin:0 0 14px">Before I automate a process, I learn how it really works, then I document it so others can follow it too. For the record-to-report transition of a global life sciences client, I prepared the team's operational reference.</p>
     <div class="big">49 pages</div>
@@ -487,7 +491,7 @@ details.ent dl{padding:0 18px 16px}
     </ul>
     <div class="cta" style="margin-top:16px"><button class="btn g" id="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 3v6M16 6h6"/></svg>Save contact</button><button class="btn g" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this site</button></div>
   </div>
-  <picture><source type="image/webp" srcset="assets/herald-1200.webp 1200w, assets/herald-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/herald.jpg" alt="Painted illustration of a rider crossing a wheat field by the sea" width="1800" height="607" loading="lazy"></picture>
+  <picture><source type="image/avif" srcset="assets/herald-1200.avif 1200w, assets/herald-1800.avif 1800w" sizes="(max-width:760px) 100vw, 760px"><source type="image/webp" srcset="assets/herald-1200.webp 1200w, assets/herald-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/herald.jpg" alt="Painted illustration of a rider crossing a wheat field by the sea" width="1800" height="607" loading="lazy"></picture>
 </section>
 </main>
 
@@ -670,23 +674,20 @@ let waveOrig=null;
 const setAttrTheme=t=>{root.classList.add('notrans');root.dataset.theme=t;requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('notrans')))};
 const waveDemo=async()=>{
  if(reduceM||!document.startViewTransition||waveBusy||waveCancel||document.hidden)return;
- if(scrollY>160||location.hash.length>1||!$('#pal').hidden||menu.classList.contains('open')||$('#pcard').classList.contains('open'))return;
  const orig=root.dataset.theme,other=orig==='dark'?'light':'dark',b=$('#theme').getBoundingClientRect();
  const cx=(b.left+b.width/2).toFixed(1),cy=(b.top+b.height/2).toFixed(1),r=Math.round(Math.max(innerWidth*.72,Math.min(innerHeight*.5,520)));
- const c=x=>`circle(${x}px at ${cx}px ${cy}px)`;
+ const c=x=>`circle(${x}px at ${cx}px ${cy}px)`,r0=Math.round(b.width*.42);
  waveBusy=true;waveOrig=orig;root.classList.add('wave');
  const t=document.startViewTransition(()=>setAttrTheme(other));
  const stop=()=>{if(!waveBusy)return;setAttrTheme(orig);try{t.skipTransition()}catch(e){}};
- for(const ev of['pointerdown','wheel','touchstart','keydown','scroll'])addEventListener(ev,stop,{passive:true,once:true});
+ for(const ev of['wheel','scroll'])addEventListener(ev,stop,{passive:true,once:true});
  try{await t.ready;
-  const a=root.animate([{clipPath:c(0),easing:'cubic-bezier(.22,.8,.24,1)'},{clipPath:c(r),offset:.42},{clipPath:c(r),offset:.6,easing:'cubic-bezier(.55,0,.75,.2)'},{clipPath:c(0)}],{duration:2600,fill:'both',pseudoElement:'::view-transition-new(root)'});
+  const a=root.animate([{clipPath:c(r0),easing:'cubic-bezier(.22,.8,.24,1)'},{clipPath:c(r),offset:.42},{clipPath:c(r),offset:.6,easing:'cubic-bezier(.55,0,.75,.2)'},{clipPath:c(r0),offset:.97},{clipPath:c(0)}],{duration:2600,fill:'both',pseudoElement:'::view-transition-new(root)'});
   root.animate({opacity:[1,1]},{duration:2750,pseudoElement:'::view-transition-old(root)'});
   a.finished.then(()=>{if(!waveCancel)setAttrTheme(orig)},()=>{})}catch(e){}
  await t.finished.catch(()=>{});
  root.classList.remove('wave');waveBusy=false;waveOrig=null};
-let acted=false;for(const ev of['pointerdown','wheel','keydown','touchstart'])addEventListener(ev,()=>{acted=true},{passive:true,once:true});
-addEventListener('scroll',()=>{if(scrollY>40)acted=true},{passive:true});
-afterLoad(()=>setTimeout(()=>{if(!acted)waveDemo()},3200));
+afterLoad(()=>setTimeout(waveDemo,450));
 
 const email='syedmojahid523@gmail.com';
 $('#copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(email);ok=true}catch(e){const a=document.createElement('textarea');a.value=email;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}toast(ok?'Email copied':email)});
@@ -774,7 +775,7 @@ if(reduce){av.preload='none';av.poster='assets/av-loop-first.webp';av.removeAttr
 else{
  av.addEventListener('ended',avToLoop);
  /* fetch the loop while the intro plays, so the switch at the end is instant */
- av.addEventListener('playing',()=>{fetch(AV_LOOP).then(r=>r.ok?r.blob():null).then(b=>{if(b&&avPhase==='intro')avLoopURL=URL.createObjectURL(b)}).catch(()=>{})},{once:true});
+ av.addEventListener('playing',()=>setTimeout(()=>{fetch(AV_LOOP).then(r=>r.ok?r.blob():null).then(b=>{if(b&&avPhase==='intro')avLoopURL=URL.createObjectURL(b)}).catch(()=>{})},2500),{once:true});
  const poke=e=>{avLast=Date.now();if(avBlocked&&/pointerdown|touchstart|keydown/.test(e.type)){avBlocked=false;avGo()}if(avResting){avResting=false;avGo()}};
  for(const t of['scroll','wheel','pointerdown','pointermove','touchstart','keydown'])addEventListener(t,poke,{passive:true});
  /* rest during the calm part of the loop, never mid-gesture */
@@ -791,7 +792,7 @@ const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:
 /* scroll: progress line, back-to-top, gentle parallax on the plates */
 const prog=$('#prog'),tt=$('#totop'),plates=[...document.querySelectorAll('.plate img')];
 let tick=false;
-const plOn=new Set();if('IntersectionObserver'in window){const po=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?plOn.add(e.target.firstElementChild&&e.target.querySelector('img')):plOn.delete(e.target.querySelector('img'))});plates.forEach(im=>po.observe(im.closest('.plate')||im.parentElement));new IntersectionObserver(es=>root.classList.toggle('away',!es[0].isIntersecting)).observe($('.prof'))}else plates.forEach(im=>plOn.add(im));
+const plOn=new Set();if('IntersectionObserver'in window){const po=new IntersectionObserver(es=>{for(const e of es){const im=e.target.querySelector('img');e.target.classList.toggle('on',e.isIntersecting);e.isIntersecting?plOn.add(im):plOn.delete(im)}},{rootMargin:'120px 0px'});plates.forEach(im=>po.observe(im.closest('.plate')||im.parentElement));new IntersectionObserver(es=>root.classList.toggle('away',!es[0].isIntersecting)).observe($('.prof'))}else plates.forEach(im=>plOn.add(im));
 const onScroll=()=>{tick=false;const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;tt.classList.toggle('on',scrollY>900);
  if(!reduce&&plOn.size){const ih=innerHeight,w=[];for(const im of plOn){if(!im)continue;const r=im.parentElement.getBoundingClientRect();w.push([im,(r.top+r.height/2-ih/2)/ih])}for(const[im,t]of w)im.style.transform=`translateY(${(t*-18).toFixed(1)}px) scale(1.12)`}};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
