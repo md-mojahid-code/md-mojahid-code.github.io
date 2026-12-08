@@ -1,6 +1,6 @@
 // Offline support: serve the site from cache, refresh it in the background.
-const CACHE = 'mm-v2';
-const CORE = ['./', 'index.html', 'assets/parley.jpg', 'assets/caravan.jpg', 'assets/corniche.jpg', 'assets/herald.jpg', 'assets/icon-192.png', 'assets/avatar.webp'];
+const CACHE = 'mm-v3';
+const CORE = ['./', 'index.html', 'assets/parley.jpg', 'assets/caravan.jpg', 'assets/corniche.jpg', 'assets/herald.jpg', 'assets/icon-192.png', 'assets/avatar-poster.webp', 'assets/avatar-loop.mp4', 'assets/avatar-hello.mp4'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
