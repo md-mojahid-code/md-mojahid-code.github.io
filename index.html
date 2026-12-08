@@ -58,7 +58,6 @@ button{font:inherit;color:inherit}
 @keyframes ink{to{transform:scale(1);opacity:0}}
 .plate picture{display:block}
 .plate img{transform:scale(1.12);will-change:transform}
-.ava{transition:transform .25s}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
 .totop{position:fixed;right:16px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--glassb);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(10,20,70,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
@@ -105,14 +104,11 @@ button.mono:hover,button.mono[aria-expanded=true]{border-color:var(--line);backg
 .bubble{position:absolute;left:70px;top:-18px;padding:8px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 24px -12px rgba(10,20,70,.5);background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.85);transform-origin:0 100%;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);z-index:2}
 @media(min-width:700px){.bubble{left:128px;top:-14px}}
 .bubble.on{opacity:1;transform:none}
-.ava{position:relative;overflow:visible!important;transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
-.ava .clip video,.ava .clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#efe9d6}
-video.vl{opacity:0;transition:opacity .09s linear;will-change:opacity}
-video.vl.on{opacity:1}
-.ava .clip video{transform:translateZ(0)}
-#vhi{opacity:0;transition:opacity .3s ease}
-.ava.hello #vhi{opacity:1}
-.ava .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;clip-path:inset(0 round 18px);transition:clip-path .6s cubic-bezier(.2,.9,.3,1)}
+.ava{position:relative;overflow:hidden;background:#efe9d6}
+.ava .clip{position:absolute;inset:0}
+.ava video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#efe9d6}
+.ava .mask{position:absolute;inset:0;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 0 20px var(--paper);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.ava{transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}}
 .nameRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .views{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .views svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 50%;animation:eyeblink 5.2s infinite}
@@ -251,7 +247,7 @@ details.ent dl{padding:0 18px 16px}
 <style>
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px 12px 14px;border-bottom:1px solid var(--line)}
 @media(min-width:700px){.prof{padding:18px 40px;gap:20px}}
-.ava{width:86px;height:86px;border-radius:18px;border:1px solid var(--line);background:#efe9d6}
+.ava{width:86px;height:86px}
 @media(min-width:700px){.ava{width:120px;height:120px}}
 .who h1{font-size:clamp(26px,6.8vw,38px);line-height:1.05;margin:0}
 .who .t{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.4}
@@ -263,9 +259,9 @@ details.ent dl{padding:0 18px 16px}
   <div class="plate plate-top"><picture><source type="image/webp" srcset="assets/parley-1200.webp 1200w, assets/parley-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></picture></div>
   <div class="prof">
     <div class="avaw" id="avaw"><div class="ava">
-      <div class="clip"><img id="face" src="assets/avatar-poster.webp" alt="Avatar of Md Mojahid" width="400" height="400"><video class="vl on" id="vloop" muted playsinline preload="auto" poster="assets/avatar-poster.webp" disablepictureinpicture aria-hidden="true" src="assets/avatar-loop.mp4"></video><video class="vl" id="vloop2" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-src="assets/avatar-loop.mp4"></video><video id="vhi" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/avatar-intro.mp4"></video></div>
+      <div class="clip"><video id="av" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback role="img" aria-label="Avatar of Md Mojahid" width="264" height="264" poster="assets/av-intro-first.webp" src="assets/av-intro.mp4"></video></div><i class="mask" aria-hidden="true"></i>
     </div></div>
-    <div class="bubble" id="bubble" role="status" aria-live="polite">Hi, how are you?</div>
+    <div class="bubble" id="bubble" role="status" aria-live="polite">Hey, welcome in.</div>
     <div class="who">
       <div class="nameRow"><h1 class="serif">Md Mojahid</h1><span class="views" id="views" hidden title="Site views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="vcount">0</b></span></div>
       <p class="t">Finance automation · <span style="white-space:nowrap">Record to Report</span></p>
@@ -670,31 +666,32 @@ document.addEventListener('click',async e=>{
   setTimeout(()=>{ol.classList.remove('run');li.forEach(l=>l.classList.remove('on'));delete ol.dataset.busy;rb.disabled=false},900);toast('Flow complete')}
 });
 
-/* avatar: eyes follow you, a tap says hello */
-const face=$('#face'),ava=$('.ava');
-let tq=null;const tilt=(x,y)=>{if(tq){tq=[x,y];return}tq=[x,y];requestAnimationFrame(()=>{const[qx,qy]=tq;tq=null;const r=ava.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const dx=Math.max(-1,Math.min(1,(qx-(r.left+r.width/2))/260)),dy=Math.max(-1,Math.min(1,(qy-(r.top+r.height/2))/260));ava.style.setProperty('--ry',(dx*10).toFixed(2)+'deg');ava.style.setProperty('--rx',(-dy*10).toFixed(2)+'deg')})};
-if(!reduce)addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e.clientX,e.clientY)},{passive:true});
-/* the living avatar: a gapless loop made of two players that hand over at the seam,
-   and a one-time greeting on a visitor's very first visit */
-const v1=$('#vloop'),v2=$('#vloop2'),vh=$('#vhi'),bb=$('#bubble');
-let vCur=v1,vNxt=v2,greeting=false,avLive=true,handing=false;
-const vplay=v=>{const p=v.play();if(p)p.catch(()=>{})};
-const handOver=()=>{if(!vNxt.currentSrc&&vNxt.dataset.src){vNxt.src=vNxt.dataset.src;delete vNxt.dataset.src}handing=true;vNxt.currentTime=0;vplay(vNxt);
- const show=()=>{vNxt.classList.add('on');vCur.classList.remove('on');const old=vCur;setTimeout(()=>{old.pause();try{old.currentTime=0}catch(e){}handing=false},140);[vCur,vNxt]=[vNxt,vCur]};
- if(vNxt.requestVideoFrameCallback)vNxt.requestVideoFrameCallback(show);else setTimeout(show,30)};
-const watch=()=>{if(!avLive||greeting)return;const d=vCur.duration;if(d&&!handing&&d-vCur.currentTime<0.1)handOver();
- if(vCur.requestVideoFrameCallback)vCur.requestVideoFrameCallback(watch);else requestAnimationFrame(watch)};
-const startLoop=()=>{greeting=false;ava.classList.remove('hello');bb.classList.remove('on');if(!avLive)return;vplay(vCur);watch()};
-vh.addEventListener('ended',startLoop);
-{const arm=()=>{if(v2.dataset.src){v2.src=v2.dataset.src;delete v2.dataset.src;v2.preload='auto';v2.load()}};
- v1.addEventListener('playing',()=>setTimeout(arm,1500),{once:true});
- /* every visit: wave and "Hey, welcome in." (the note shows only while he speaks), sunglasses on and off, then the loop */
- vh.addEventListener('timeupdate',()=>{const t=vh.currentTime;bb.classList.toggle('on',t>1.1&&t<3.5)});
- if(reduce){avLive=false}
- else{greeting=true;ava.classList.add('hello');bb.textContent='Hey, welcome in.';const p=vh.play();if(p)p.catch(e=>{if(!(e&&e.name==='AbortError'))startLoop()})}
- /* safety net: if the intro hasn't moved after a few seconds, retry once, then go straight to the loop */
- {let last=-1,still=0;const dog=setInterval(()=>{if(!greeting){clearInterval(dog);return}if(document.hidden)return;const t=vh.currentTime;if(t===last){still++;if(still===2){const p=vh.play();if(p)p.catch(()=>{})}if(still>=4){clearInterval(dog);vh.pause();startLoop()}}else{still=0}last=t},1000)}
- new IntersectionObserver(es=>{if(reduce)return;avLive=es[0].isIntersecting;if(avLive){if(greeting){const p=vh.play();if(p)p.catch(()=>{})}else{vplay(vCur);watch()}}else{vCur.pause();if(greeting)vh.pause()}},{rootMargin:'60px'}).observe(ava)}
+/* avatar: a gentle tilt toward the mouse, on desktop only */
+const ava=$('.ava');
+if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let tq=null;const tilt=(x,y)=>{if(tq){tq=[x,y];return}tq=[x,y];requestAnimationFrame(()=>{const[qx,qy]=tq;tq=null;const r=ava.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const dx=Math.max(-1,Math.min(1,(qx-(r.left+r.width/2))/260)),dy=Math.max(-1,Math.min(1,(qy-(r.top+r.height/2))/260));ava.style.setProperty('--ry',(dx*10).toFixed(2)+'deg');ava.style.setProperty('--rx',(-dy*10).toFixed(2)+'deg')})};
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e.clientX,e.clientY)},{passive:true})}
+/* the living avatar: one light player. Every visit: wave and "Hey, welcome in." (the note shows only while he speaks),
+   sunglasses on and off, then a calm loop. He plays while someone is watching, and rests when he is off screen,
+   the tab is hidden, or nobody has scrolled or touched for 30 seconds */
+const av=$('#av'),bb=$('#bubble'),AV_LOOP='assets/av-loop.mp4';
+let avPhase='intro',avLive=true,avResting=false,avBlocked=false,avLoopURL='',avLast=Date.now();
+const avGo=()=>{if(reduce||!avLive||avResting||document.hidden)return;const p=av.play();if(p)p.then(()=>{avBlocked=false},e=>{if(e&&e.name==='NotAllowedError')avBlocked=true})};
+const avToLoop=()=>{if(avPhase==='loop')return;avPhase='loop';bb.classList.remove('on');av.poster='assets/av-loop-first.webp';av.loop=true;av.src=avLoopURL||AV_LOOP;avGo()};
+if(reduce){av.preload='none';av.poster='assets/av-loop-first.webp';av.removeAttribute('src');av.load()}
+else{
+ av.addEventListener('ended',avToLoop);
+ av.addEventListener('timeupdate',()=>{if(avPhase==='intro'){const t=av.currentTime;bb.classList.toggle('on',t>1.1&&t<3.5)}});
+ /* fetch the loop while the intro plays, so the switch at the end is instant */
+ av.addEventListener('playing',()=>{fetch(AV_LOOP).then(r=>r.ok?r.blob():null).then(b=>{if(b&&avPhase==='intro')avLoopURL=URL.createObjectURL(b)}).catch(()=>{})},{once:true});
+ const poke=e=>{avLast=Date.now();if(avBlocked&&/pointerdown|touchstart|keydown/.test(e.type)){avBlocked=false;avGo()}if(avResting){avResting=false;avGo()}};
+ for(const t of['scroll','wheel','pointerdown','pointermove','touchstart','keydown'])addEventListener(t,poke,{passive:true});
+ /* rest during the calm part of the loop, never mid-gesture */
+ setInterval(()=>{if(avPhase!=='loop'||avResting||av.paused)return;if(Date.now()-avLast>30000&&av.currentTime<9.5){avResting=true;av.pause()}},1000);
+ /* safety net: if the intro stalls, nudge it once, then go straight to the loop */
+ {let lt=-1,still=0;const dog=setInterval(()=>{if(avPhase!=='intro'){clearInterval(dog);return}if(document.hidden||!avLive||avBlocked)return;const t=av.currentTime;if(t===lt){still++;if(still===2)avGo();if(still>=5){clearInterval(dog);avToLoop()}}else still=0;lt=t},1000)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)av.pause();else avGo()});
+ new IntersectionObserver(es=>{avLive=es[0].isIntersecting;if(avLive)avGo();else av.pause()},{rootMargin:'60px'}).observe(ava);
+ avGo()}
 
 /* local time in Kolkata */
 const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d).toUpperCase(),h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(d);$('#clock').textContent='Kolkata · '+t+' IST';$('#pctime').textContent=t+' in Kolkata right now';$('#greet').textContent=h<5?'Up late in Kolkata, or early':h<12?'Good morning from Kolkata':h<17?'Good afternoon from Kolkata':h<21?'Good evening from Kolkata':'Good night from Kolkata'}catch(e){}};clock();setInterval(clock,30000);
@@ -740,7 +737,7 @@ addEventListener('keydown',e=>{
 
 /* profile card behind MM */
 const mm=$('#mm'),pcard=$('#pcard');
-$('#pcava').innerHTML='<img src="assets/avatar-poster.webp" alt="" width="120" height="120">';
+$('#pcava').innerHTML='<img src="assets/av-loop-first.webp" alt="" width="120" height="120">';
 const closeCard=()=>{pcard.classList.remove('open');mm.setAttribute('aria-expanded','false')};
 mm.addEventListener('click',e=>{e.stopPropagation();closeMenu();const o=pcard.classList.toggle('open');mm.setAttribute('aria-expanded',o);clock()});
 mb.addEventListener('click',()=>closeCard());
