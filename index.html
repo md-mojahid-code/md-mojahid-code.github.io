@@ -259,7 +259,7 @@ details.ent dl{padding:0 18px 16px}
   <div class="plate plate-top"><picture><source type="image/webp" srcset="assets/parley-1200.webp 1200w, assets/parley-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></picture></div>
   <div class="prof">
     <div class="avaw" id="avaw"><div class="ava">
-      <div class="clip"><video id="av" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback role="img" aria-label="Avatar of Md Mojahid" width="264" height="264" poster="assets/av-intro-first.webp" src="assets/av-intro.mp4"></video></div><i class="mask" aria-hidden="true"></i>
+      <div class="clip"><video id="av" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback role="img" aria-label="Avatar of Md Mojahid" width="264" height="264" poster="assets/av-intro-first.webp" src="assets/av-intro.mp4?v=2"></video></div><i class="mask" aria-hidden="true"></i>
     </div></div>
     <div class="bubble" id="bubble" role="status" aria-live="polite">Hey, welcome in.</div>
     <div class="who">
@@ -673,7 +673,7 @@ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){let tq=null;
 /* the living avatar: one light player. Every visit: wave and "Hey, welcome in." (the note shows only while he speaks),
    sunglasses on and off, then a calm loop. He plays while someone is watching, and rests when he is off screen,
    the tab is hidden, or nobody has scrolled or touched for 30 seconds */
-const av=$('#av'),bb=$('#bubble'),AV_LOOP='assets/av-loop.mp4';
+const av=$('#av'),bb=$('#bubble'),AV_LOOP='assets/av-loop.mp4?v=2';
 let avPhase='intro',avLive=true,avResting=false,avBlocked=false,avLoopURL='',avLast=Date.now();
 const avGo=()=>{if(reduce||!avLive||avResting||document.hidden)return;const p=av.play();if(p)p.then(()=>{avBlocked=false},e=>{if(e&&e.name==='NotAllowedError')avBlocked=true})};
 const avToLoop=()=>{if(avPhase==='loop')return;avPhase='loop';bb.classList.remove('on');av.poster='assets/av-loop-first.webp';av.loop=true;av.src=avLoopURL||AV_LOOP;avGo()};
