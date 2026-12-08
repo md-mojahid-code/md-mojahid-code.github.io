@@ -1,6 +1,6 @@
 // Offline support: pages are fetched fresh first and fall back to the saved copy only when offline.
 // Video and other range requests are never intercepted, so playback and looping stay native.
-const CACHE = 'mm-v8';
+const CACHE = 'mm-v9';
 const CORE = ['./', 'index.html', 'assets/parley-1200.webp', 'assets/caravan-1200.webp', 'assets/corniche-1200.webp', 'assets/herald-1200.webp', 'assets/icon-192.png', 'assets/av-intro-first.webp', 'assets/av-loop-first.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -74,21 +74,16 @@ button{font:inherit;color:inherit}
 kbd{font:500 11px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--paper)}
 .wave::view-transition-old(root),.wave::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .wave::view-transition-new(root){z-index:2}
-.wave.back::view-transition-old(root){z-index:3}
 #theme{position:relative}
-#theme::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle,rgba(59,104,255,.5),rgba(59,104,255,0) 68%);animation:glow 2.8s ease-in-out infinite;will-change:opacity,transform;pointer-events:none}
-[data-theme=dark] #theme::before{background:radial-gradient(circle,rgba(255,199,80,.45),rgba(255,199,80,0) 68%)}
+[data-theme=dark] #theme::before{content:"";position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle,rgba(255,199,80,.45),rgba(255,199,80,0) 68%);animation:glow 2.8s ease-in-out infinite;will-change:opacity,transform;pointer-events:none}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.86)}50%{opacity:1;transform:scale(1.12)}}
 #theme svg{position:relative}
-#theme .moon{color:#2f5cff;filter:drop-shadow(0 0 3px rgba(47,92,255,.85)) drop-shadow(0 0 9px rgba(47,92,255,.5))}
 #theme .sun{color:#ffc94d;filter:drop-shadow(0 0 3px rgba(255,201,77,.85)) drop-shadow(0 0 9px rgba(255,201,77,.45))}
 @media (prefers-reduced-motion:reduce){#theme::before{animation:none;opacity:.8}}
-#theme.hint{animation:hint 1.1s ease-out 2}
-@keyframes hint{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
 /* search: layered glass */
 #pal{background:linear-gradient(180deg,rgba(8,20,70,.42),rgba(8,20,70,.26));padding-top:64px;animation:pfade .18s ease-out}
 @keyframes pfade{from{opacity:0}}
-#pal .pbox{position:relative;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 34%),color-mix(in srgb,var(--paper) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--glassb);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px rgba(255,255,255,.1),0 36px 70px -26px rgba(8,20,70,.6),0 10px 24px -12px rgba(8,20,70,.35);animation:pop .22s cubic-bezier(.2,1.1,.3,1);contain:layout paint}
+#pal .pbox{outline:none;position:relative;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 34%),color-mix(in srgb,var(--paper) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--glassb);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px rgba(255,255,255,.1),0 36px 70px -26px rgba(8,20,70,.6),0 10px 24px -12px rgba(8,20,70,.35);animation:pop .22s cubic-bezier(.2,1.1,.3,1);contain:layout paint}
 [data-theme=dark] #pal .pbox{background:linear-gradient(180deg,rgba(160,180,255,.18),rgba(160,180,255,0) 36%),color-mix(in srgb,var(--paper) 78%,transparent);box-shadow:inset 0 1px 0 rgba(200,215,255,.3),inset 0 0 0 1px rgba(160,180,255,.08),0 44px 80px -26px rgba(0,0,0,.7)}
 @keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.97)}}
 .psearch{display:flex;align-items:center;gap:10px;padding:0 12px 0 18px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
@@ -251,7 +246,7 @@ details.ent dl{padding:0 18px 16px}
 .sun{display:none}[data-theme=dark] .sun{display:block}[data-theme=dark] .moon{display:none}
 </style>
 <header class="top">
-  <button class="mono" id="mm" aria-label="About Md Mojahid" aria-haspopup="dialog" aria-expanded="false" aria-controls="pcard">MM</button>
+  <button class="mono me" id="mm" aria-label="About Md Mojahid" aria-haspopup="dialog" aria-expanded="false" aria-controls="pcard"><img src="assets/av-loop-first.webp" alt="" width="36" height="36"><i aria-hidden="true"></i></button>
   <button class="sbtn" id="sopen" aria-label="Search the site"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
   <button class="ib" id="theme" aria-label="Switch light or dark theme">
     <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -298,8 +293,9 @@ details.ent dl{padding:0 18px 16px}
 .who h1{font-size:clamp(26px,6.8vw,38px);line-height:1.05;margin:0}
 .who .t{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.4}
 .now{display:inline-flex;align-items:center;gap:8px;margin-top:5px;font-size:14px;color:var(--mute)}
-.now i{width:9px;height:9px;border-radius:50%;background:#1fae5b;box-shadow:0 0 0 0 rgba(31,174,91,.5);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,174,91,0)}100%{box-shadow:0 0 0 0 rgba(31,174,91,0)}}
+.now i{position:relative;width:9px;height:9px;border-radius:50%;background:#1fae5b}
+.now i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(31,174,91,.45);animation:pulse 2.4s ease-out infinite;will-change:transform,opacity}
+@keyframes pulse{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(2.8);opacity:0}}
 </style>
 <section id="home" aria-label="Introduction">
   <div class="plate plate-top"><picture><source type="image/webp" srcset="assets/parley-1200.webp 1200w, assets/parley-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></picture></div>
@@ -551,9 +547,23 @@ details.ent dl{padding:0 18px 16px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="totop" id="totop" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div class="pal" id="keys" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><ul class="pres keys"><li><span>Search</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd></span></li><li><span>Switch theme</span><kbd>T</kbd></li><li><span>Next or previous project</span><span><kbd>→</kbd> <kbd>←</kbd></span></li><li><span>Back to all automations</span><kbd>Backspace</kbd></li><li><span>This list</span><kbd>?</kbd></li><li><span>Close any panel</span><kbd>Esc</kbd></li></ul><div class="pfoot">Tap outside to close</div></div></div>
-<div class="pal" id="pal" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Search"><div class="psearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="pq" type="text" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="pres" aria-label="Search"><button type="button" class="pclose" id="pclose" aria-label="Close search">Close</button></div><div class="pchips" id="pchips" role="group" aria-label="Filter results"></div><ul class="pres" id="pres" role="listbox"></ul><div class="pfoot"><span id="pcount"></span><span><span class="kk"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span><span class="tt">Tap a result to open it</span></span></div></div></div>
+<div class="pal" id="pal" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Search" tabindex="-1"><div class="psearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="pq" type="text" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="pres" aria-label="Search"><button type="button" class="pclose" id="pclose" aria-label="Close search">Close</button></div><div class="pchips" id="pchips" role="group" aria-label="Filter results"></div><ul class="pres" id="pres" role="listbox"></ul><div class="pfoot"><span id="pcount"></span><span><span class="kk"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span><span class="tt">Tap a result to open it</span></span></div></div></div>
 </div>
 
+<style>
+/* panels that are closed take no work from the browser */
+.menu,.pcard{visibility:hidden;transition:opacity .18s,transform .18s,visibility 0s linear .18s}
+.menu.open,.pcard.open{visibility:visible;transition-delay:0s}
+.totop,.toast{visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s linear .25s}
+.totop.on,.toast.on{visibility:visible;transition-delay:0s}
+.away .now i::after,.away .views svg{animation-play-state:paused}
+/* the profile button */
+.mono.me{overflow:visible;width:42px;height:42px;padding:0;border-radius:50%;border:0;display:grid;place-items:center;position:relative}
+.mono.me img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#efe9d6;box-shadow:0 0 0 1.5px var(--paper),0 0 0 2.5px var(--ink)}
+.mono.me i{position:absolute;right:2px;bottom:3px;width:10px;height:10px;border-radius:50%;background:#1fae5b;border:2px solid var(--paper)}
+.mono.me:hover,.mono.me[aria-expanded=true]{background:none}
+.mono.me[aria-expanded=true] img{box-shadow:0 0 0 1.5px var(--paper),0 0 0 3px var(--blue)}
+</style>
 <script>
 {
 const P=[
@@ -648,30 +658,28 @@ const applyTheme=(anim)=>{const next=(tpref==='dark'||(tpref==='auto'&&mql.match
 let waveCancel=false,waveBusy=false;
 const setTheme=t=>{waveCancel=true;tpref=t;try{localStorage.setItem('themePref',t)}catch(e){}applyTheme(true)};
 applyTheme();mql.addEventListener&&mql.addEventListener('change',()=>tpref==='auto'&&applyTheme(true));
-$('#theme').addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+$('#theme').addEventListener('click',()=>{const cur=waveOrig||root.dataset.theme;setTheme(cur==='dark'?'light':'dark')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(b){setTheme(b.dataset.themeSet);toast(b.dataset.themeSet==='auto'?'Theme follows your device':b.textContent+' theme')}});
 /* a hint that the theme switches: on arrival a wave turns the page to the other theme, then a wave brings it back.
    It never touches the saved choice, and any tap on a theme control cancels it. */
-const ripplePoly=(r,ph,amp,cx,cy)=>{const N=72,p=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2,rr=Math.max(0,r+amp*(Math.sin(a*7+ph)*.6+Math.sin(a*4-ph*1.3)*.4));p.push((cx+rr*Math.cos(a)).toFixed(1)+'px '+(cy+rr*Math.sin(a)).toFixed(1)+'px')}return 'polygon('+p.join(',')+')'};
-/* the new theme grows out of the theme button as a ring of water (out), or the other theme drains back into it (back) */
-const waveTo=(theme,out)=>new Promise(done=>{
- const b=$('#theme').getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,W=innerWidth,H=innerHeight;
- const R=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+40;
- const swap=()=>{root.classList.add('notrans');root.dataset.theme=theme;requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('notrans')))};
- root.classList.add('wave');root.classList.toggle('back',!out);
- const t=document.startViewTransition(swap);
- t.ready.then(()=>{const K=36,fr=[];for(let i=0;i<=K;i++){const x=i/K,e=out?1-Math.pow(1-x,3):Math.pow(x,2.2),k=out?e:1-e,amp=Math.min(26,R*.04)*Math.sin(Math.PI*Math.min(1,k*1.15));fr.push({clipPath:ripplePoly(k*R,x*9,amp,cx,cy)})}
-  root.animate(fr,{duration:out?1500:1250,easing:'linear',fill:'both',pseudoElement:out?'::view-transition-new(root)':'::view-transition-old(root)'})}).catch(()=>{});
- t.finished.catch(()=>{}).then(()=>{root.classList.remove('wave','back');done()})});
+/* a hint that the theme switches: the other theme opens as a circle out of the theme button, about halfway
+   across the screen, then closes back into it. One view transition, nothing saved, the page ends as it began. */
+let waveOrig=null;
+const setAttrTheme=t=>{root.classList.add('notrans');root.dataset.theme=t;requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('notrans')))};
 const waveDemo=async()=>{
  if(reduceM||!document.startViewTransition||waveBusy||waveCancel||document.hidden)return;
  if(scrollY>160||location.hash.length>1||!$('#pal').hidden||menu.classList.contains('open')||$('#pcard').classList.contains('open'))return;
- const orig=root.dataset.theme,other=orig==='dark'?'light':'dark',tb=$('#theme');
- waveBusy=true;tb.classList.add('hint');
- await waveTo(other,true);
- await new Promise(r=>setTimeout(r,1700));
- if(!waveCancel&&root.dataset.theme===other)await waveTo(orig,false);
- tb.classList.remove('hint');waveBusy=false};
+ const orig=root.dataset.theme,other=orig==='dark'?'light':'dark',b=$('#theme').getBoundingClientRect();
+ const cx=(b.left+b.width/2).toFixed(1),cy=(b.top+b.height/2).toFixed(1),r=Math.round(Math.max(innerWidth*.72,Math.min(innerHeight*.5,520)));
+ const c=x=>`circle(${x}px at ${cx}px ${cy}px)`;
+ waveBusy=true;waveOrig=orig;root.classList.add('wave');
+ const t=document.startViewTransition(()=>setAttrTheme(other));
+ try{await t.ready;
+  const a=root.animate([{clipPath:c(0),easing:'cubic-bezier(.22,.8,.24,1)'},{clipPath:c(r),offset:.42},{clipPath:c(r),offset:.6,easing:'cubic-bezier(.55,0,.75,.2)'},{clipPath:c(0)}],{duration:2600,fill:'both',pseudoElement:'::view-transition-new(root)'});
+  root.animate({opacity:[1,1]},{duration:2750,pseudoElement:'::view-transition-old(root)'});
+  a.finished.then(()=>{if(!waveCancel)setAttrTheme(orig)},()=>{})}catch(e){}
+ await t.finished.catch(()=>{});
+ root.classList.remove('wave');waveBusy=false;waveOrig=null};
 setTimeout(waveDemo,2800);
 
 const email='syedmojahid523@gmail.com';
@@ -771,8 +779,9 @@ const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:
 /* scroll: progress line, back-to-top, gentle parallax on the plates */
 const prog=$('#prog'),tt=$('#totop'),plates=[...document.querySelectorAll('.plate img')];
 let tick=false;
+const plOn=new Set();if('IntersectionObserver'in window){const po=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?plOn.add(e.target.firstElementChild&&e.target.querySelector('img')):plOn.delete(e.target.querySelector('img'))});plates.forEach(im=>po.observe(im.closest('.plate')||im.parentElement));new IntersectionObserver(es=>root.classList.toggle('away',!es[0].isIntersecting)).observe($('.prof'))}else plates.forEach(im=>plOn.add(im));
 const onScroll=()=>{tick=false;const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;tt.classList.toggle('on',scrollY>900);
- if(!reduce)for(const im of plates){const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const t=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${(t*-18).toFixed(1)}px) scale(1.12)`}};
+ if(!reduce&&plOn.size){const ih=innerHeight,w=[];for(const im of plOn){if(!im)continue;const r=im.parentElement.getBoundingClientRect();w.push([im,(r.top+r.height/2-ih/2)/ih])}for(const[im,t]of w)im.style.transform=`translateY(${(t*-18).toFixed(1)}px) scale(1.12)`}};
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 tt.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 
@@ -810,7 +819,7 @@ let fq=0;
 const filter=()=>{fq=0;qNow=pq.value.trim();const w=qNow.toLowerCase().split(/\s+/).filter(Boolean);let pool=cat==='all'?items:items.filter(it=>it.g===cat);
  found=w.length?pool.map(it=>[it,score(it,w)]).filter(x=>x[1]>=0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):pool;paint()};
 const fineP=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const openPal=()=>{if(!pal.hidden)return;lastFocus=document.activeElement;closeMenu();closeCard();pal.hidden=false;layerOpen('pal');pq.value='';cat='all';painted='';paintChips();filter();try{av.pause()}catch(e){}setTimeout(()=>pq.focus(),20)};
+const openPal=()=>{if(!pal.hidden)return;lastFocus=document.activeElement;closeMenu();closeCard();pal.hidden=false;layerOpen('pal');pq.value='';cat='all';painted='';paintChips();filter();try{av.pause()}catch(e){}setTimeout(()=>{fineP?pq.focus():$('#pal .pbox').focus({preventScroll:true})},20)};
 const closePal=fp=>{if(pal.hidden)return;pal.hidden=true;pq.blur();layerClose('pal',fp===true);try{avGo()}catch(e){}if(fineP&&lastFocus&&lastFocus.focus)lastFocus.focus()};
 const pick=i=>{const it=found[i];if(!it)return;layers.delete('pal');pal.hidden=true;pq.blur();try{avGo()}catch(e){}it.run();if(!layers.size&&history.state&&history.state.layer){skipPop=true;setTimeout(()=>{skipPop=false},600);history.back()}};
 $('#sopen').addEventListener('click',openPal);
