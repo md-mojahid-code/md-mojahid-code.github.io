@@ -14,7 +14,7 @@
 <meta property="og:description" content="I close the books, then automate the close.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE  calm, exact, a little playful: a builder's notebook, not a brochure
    IDEA   an engraved field guide: cream paper, ultramarine ink, plates between chapters
@@ -182,7 +182,7 @@ main.enter{animation:enter .32s ease-out}
 .csvrow{display:flex;justify-content:flex-end;margin-top:8px}
 .item::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--blue) 9%,transparent),transparent 70%)}
 .keys li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
-@media print{.top,.plate,#field,.totop,.toast,.pal,.filters,.cta,.nextp,.swipe,.runbar .btn,.logbar,.links,.label:has(+.links),.code,.play,.csvrow{display:none!important}body,.page{background:#fff!important;color:#000}.page{border:0;max-width:none}.hatch{display:none}.ex .scroll{overflow:visible}}
+@media print{.top,.plate,#field,#shade,.totop,.toast,.pal,.filters,.cta,.nextp,.swipe,.runbar .btn,.logbar,.links,.label:has(+.links),.code,.play,.csvrow{display:none!important}body,.page{background:#fff!important;color:#000}.page{border:0;max-width:none}.hatch{display:none}.ex .scroll{overflow:visible}}
 .filters{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 @media(min-width:700px){.filters{padding:4px 40px 16px;flex-wrap:wrap}}
@@ -315,6 +315,7 @@ details.ent dl{padding:0 18px 16px}
 <style>
 .hero{position:relative;overflow:hidden;touch-action:pan-y}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero #shade{inset:auto;image-rendering:auto}
 .hero .in{position:relative;padding:22px 20px 26px;-webkit-user-select:none;user-select:none}
 @media(min-width:700px){.hero .in{padding:52px 40px 46px}}
 .hero h2{font-size:clamp(30px,8.2vw,52px);line-height:1.04;margin:0;max-width:15ch;text-wrap:balance}
@@ -601,6 +602,7 @@ const P=[
  log:[["Banks disagree about order","One bank's statement runs newest first, the others oldest first.","Copying rows in file order mixed up the sequence.","Every statement is sorted the same way before anything else happens."],["New files repeat old days","Start dates vary, and a new file can repeat about three days already processed.","Without a check, those transactions would be counted twice.","Transactions already captured are detected and removed."],["History loses the answer","The plan is to learn which team owns each item from past reconciliations.","Once an item is posted, its team label is replaced by the SAP document number.","Still being designed: mapping rules from patterns that survive posting."],["A shared file is a risk","The shared cash file is edited by several teams and cleared at month end.","Writing directly into it could overwrite someone's work.","A separate standardiser first; how its output reaches the rec file is decided afterwards."]]}
 ];
 const $=s=>document.querySelector(s), esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const afterLoad=f=>document.readyState==='complete'?f():addEventListener('load',f,{once:true});
 const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const EX={
 "sap-journal-poster":{cap:"One day's template, as the macro reads it. Posting key 29 posts to a special GL account (here an advance to a supplier); 40 and 50 are ordinary debit and credit lines.",head:["Date","Co. code","PK","Account","Sp. GL","Amount","Cost ctr","Text"],num:[5],key:[1,2,3],rows:[["03.11.2026","1000","29","V-70031","A","1,250.00","","Advance · Northwind Ltd"],["03.11.2026","1000","50","110210","","1,250.00","","Operating bank account"],["03.11.2026","1000","40","610150","","45.00","4100","Bank fees, November"],["03.11.2026","1000","50","110210","","45.00","","Operating bank account"]],res:"Result: two documents are held in SAP (for example 1900004521 and 1900004522), balanced and waiting for a reviewer to release them."},
@@ -674,13 +676,17 @@ const waveDemo=async()=>{
  const c=x=>`circle(${x}px at ${cx}px ${cy}px)`;
  waveBusy=true;waveOrig=orig;root.classList.add('wave');
  const t=document.startViewTransition(()=>setAttrTheme(other));
+ const stop=()=>{if(!waveBusy)return;setAttrTheme(orig);try{t.skipTransition()}catch(e){}};
+ for(const ev of['pointerdown','wheel','touchstart','keydown','scroll'])addEventListener(ev,stop,{passive:true,once:true});
  try{await t.ready;
   const a=root.animate([{clipPath:c(0),easing:'cubic-bezier(.22,.8,.24,1)'},{clipPath:c(r),offset:.42},{clipPath:c(r),offset:.6,easing:'cubic-bezier(.55,0,.75,.2)'},{clipPath:c(0)}],{duration:2600,fill:'both',pseudoElement:'::view-transition-new(root)'});
   root.animate({opacity:[1,1]},{duration:2750,pseudoElement:'::view-transition-old(root)'});
   a.finished.then(()=>{if(!waveCancel)setAttrTheme(orig)},()=>{})}catch(e){}
  await t.finished.catch(()=>{});
  root.classList.remove('wave');waveBusy=false;waveOrig=null};
-setTimeout(waveDemo,2800);
+let acted=false;for(const ev of['pointerdown','wheel','keydown','touchstart'])addEventListener(ev,()=>{acted=true},{passive:true,once:true});
+addEventListener('scroll',()=>{if(scrollY>40)acted=true},{passive:true});
+afterLoad(()=>setTimeout(()=>{if(!acted)waveDemo()},3200));
 
 const email='syedmojahid523@gmail.com';
 $('#copy').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(email);ok=true}catch(e){const a=document.createElement('textarea');a.value=email;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}toast(ok?'Email copied':email)});
@@ -713,27 +719,33 @@ const zone=$('#ripple-zone'),cv=$('#field'),cx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S=6;let W=0,H=0,dpr=1,gw=0,gh=0,A=null,B=null,off=null,oc=null,img=null,raf=0,live=0,gap=16,ink=[29,63,199],dark=false,D=null;
 const hex=c=>{const m=/#([0-9a-f]{6})/i.exec(c||'');if(!m)return[29,63,199];const n=parseInt(m[1],16);return[n>>16,n>>8&255,n&255]};
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=zone.clientWidth;H=zone.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);gw=Math.ceil(W/S)+3;gh=Math.ceil(H/S)+3;A=new Float32Array(gw*gh);B=new Float32Array(gw*gh);off=document.createElement('canvas');off.width=gw;off.height=gh;oc=off.getContext('2d');img=oc.createImageData(gw,gh);D=new Float32Array(gw*gh);const E=9;for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const d=Math.min(x,y,gw-1-x,gh-1-y);D[y*gw+x]=d>=E?1:.8+.2*Math.sin(Math.PI/2*d/E)};gap=W<500?15:18;paintTheme()};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=zone.clientWidth;H=zone.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);gw=Math.ceil(W/S)+3;gh=Math.ceil(H/S)+3;A=new Float32Array(gw*gh);B=new Float32Array(gw*gh);if(!off){off=document.createElement('canvas');off.id='shade';off.setAttribute('aria-hidden','true');cv.before(off)}off.width=gw;off.height=gh;off.style.cssText=`left:${-S*1.5}px;top:${-S*1.5}px;width:${gw*S}px;height:${gh*S}px`;oc=off.getContext('2d');img=oc.createImageData(gw,gh);D=new Float32Array(gw*gh);const E=9;for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const d=Math.min(x,y,gw-1-x,gh-1-y);D[y*gw+x]=d>=E?1:.8+.2*Math.sin(Math.PI/2*d/E)};gap=W<500?15:18;paintTheme()};
 const paintTheme=()=>{ink=hex(getComputedStyle(root).getPropertyValue('--blue'));dark=root.dataset.theme==='dark';render()};
 const step=()=>{let e=0;for(let y=1;y<gh-1;y++){let i=y*gw+1;for(let x=1;x<gw-1;x++,i++){let v=(A[i-1]+A[i+1]+A[i-gw]+A[i+gw])*.5-B[i];v*=.972*D[i];B[i]=v;e+=v<0?-v:v}}const t=A;A=B;B=t;return e/(gw*gh)};
 const render=()=>{if(!A)return;cx.clearRect(0,0,W,H);const d=img.data,[r,g,b]=ink;
  for(let y=1;y<gh-1;y++){for(let x=1;x<gw-1;x++){const i=y*gw+x,k=i*4,sl=(A[i+1]-A[i-1])+(A[i+gw]-A[i-gw]);
   if(sl>0){d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=Math.min(dark?120:150,sl*26)}else{d[k]=255;d[k+1]=255;d[k+2]=255;d[k+3]=Math.min(dark?90:230,-sl*(dark?16:34))}}}
- oc.putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(off,-S*1.5,-S*1.5,gw*S,gh*S);
+ oc.putImageData(img,0,0);
  cx.strokeStyle=`rgb(${r},${g},${b})`;cx.lineCap='round';
  for(let j=0;j*gap<H+gap;j++){const y0=j*gap+gap/2;for(let q=0;q*gap<W+gap;q++){const x0=q*gap+(j%2?gap/2:0),gx=Math.min(gw-2,Math.max(1,Math.round(x0/S+1.5))),gy=Math.min(gh-2,Math.max(1,Math.round(y0/S+1.5))),i=gy*gw+gx,h=A[i],sx=A[i+1]-A[i-1],sy=A[i+gw]-A[i-gw],m=Math.min(1,Math.abs(h)*.09+Math.hypot(sx,sy)*.07),x=x0+sx*2.4,y=y0+sy*2.4,len=3+m*6;
   cx.globalAlpha=.1+m*.5;cx.lineWidth=1.2+m*1.1;cx.beginPath();cx.moveTo(x,y-len/2);cx.lineTo(x+sx*.5,y+len/2);cx.stroke()}}
  cx.globalAlpha=1};
-const loop=()=>{const e=step();render();if(e>.004||performance.now()-live<250)raf=requestAnimationFrame(loop);else{A.fill(0);B.fill(0);render();raf=0}};
-const drop=(px,py,str,rad)=>{if(!A)return;const cgx=px/S+1.5,cgy=py/S+1.5,R=Math.ceil(rad);for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const dd=Math.hypot(x,y);if(dd>rad)continue;const gx=Math.round(cgx+x),gy=Math.round(cgy+y);if(gx<1||gy<1||gx>=gw-1||gy>=gh-1)continue;A[gy*gw+gx]+=str*(.5+.5*Math.cos(Math.PI*dd/rad))}live=performance.now();if(!raf&&!reduce)raf=requestAnimationFrame(loop)};
+/* the simulation advances in fixed 60 Hz steps, so 90 and 120 Hz phones do the same work as 60 Hz ones */
+let acc=0,lastT=0,zoneOn=true;
+const settle=()=>{A.fill(0);B.fill(0);render();raf=0};
+const loop=t=>{if(!zoneOn){settle();return}acc+=Math.min(50,lastT?t-lastT:16.7);lastT=t;let e=1,n=0;while(acc>=16.6&&n<3){e=step();acc-=16.6;n++}if(n)render();
+ if(e>.004||performance.now()-live<250)raf=requestAnimationFrame(loop);else{settle();lastT=0;acc=0}};
+const drop=(px,py,str,rad)=>{if(!A||!zoneOn)return;const cgx=px/S+1.5,cgy=py/S+1.5,R=Math.ceil(rad);for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const dd=Math.hypot(x,y);if(dd>rad)continue;const gx=Math.round(cgx+x),gy=Math.round(cgy+y);if(gx<1||gy<1||gx>=gw-1||gy>=gh-1)continue;A[gy*gw+gx]+=str*(.5+.5*Math.cos(Math.PI*dd/rad))}live=performance.now();if(!raf&&!reduce){lastT=0;acc=16.6;raf=requestAnimationFrame(loop)}};
+new IntersectionObserver(es=>{zoneOn=es[0].isIntersecting}).observe(zone);
 let lastP=null;
-const at=e=>{const b=zone.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+let zr=null;addEventListener('scroll',()=>{zr=null},{passive:true});addEventListener('resize',()=>{zr=null});
+const at=e=>{const b=zr||(zr=zone.getBoundingClientRect());return[e.clientX-b.left,e.clientY-b.top]};
 zone.addEventListener('pointerdown',e=>{const[x,y]=at(e);drop(x,y,14,3.4);lastP=[x,y]});
 zone.addEventListener('pointermove',e=>{const[x,y]=at(e);const str=e.pointerType==='mouse'?2.2:3.2;if(lastP){const dd=Math.hypot(x-lastP[0],y-lastP[1]),n=Math.min(6,Math.floor(dd/10));for(let k=1;k<=n;k++)drop(lastP[0]+(x-lastP[0])*k/n,lastP[1]+(y-lastP[1])*k/n,str,2.2)}else drop(x,y,str,2.2);lastP=[x,y]});
 zone.addEventListener('pointerleave',()=>lastP=null);zone.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')lastP=null});
 const ro=new ResizeObserver(size);ro.observe(zone);
 new MutationObserver(paintTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
-if(!reduce){setTimeout(()=>drop(W*.78,H*.32,16,3.6),700);setTimeout(()=>drop(W*.3,H*.72,10,3),1500)}
+if(!reduce)afterLoad(()=>{setTimeout(()=>drop(W*.78,H*.32,16,3.6),300);setTimeout(()=>drop(W*.3,H*.72,10,3),1100)});
 
 /* button ink: a ripple from the exact point of each tap */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.item,.ib,.menu button,.pres li,.sbtn,button.mono,.fchip,.pc-links a,.pc-links button,.seg button,.mfoot button');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');s.className='ink';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
@@ -904,7 +916,7 @@ $('#list').addEventListener('pointermove',e=>{const it=e.target.closest('.item')
 /* install as an app, and offline support once hosted */
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 items.push({t:'Install this site as an app',k:'Action',run:async()=>{if(deferred){deferred.prompt();deferred=null}else toast('Use your browser menu: Add to Home screen')}},{t:'Keyboard shortcuts',k:'Help',run:()=>{keys.hidden=false}});
-try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))afterLoad(()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),4000))}catch(e){}
 
 /* status line that rewrites itself, letter by letter */
 const ROT=['Building something','Trying to do better','On it','Learning something new','Thinking it through'];
