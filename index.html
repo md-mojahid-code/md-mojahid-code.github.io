@@ -28,7 +28,6 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper2);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 .notrans,.notrans *{transition:none!important}
-.wet .top{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--paper) 96%,transparent)!important}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -58,7 +57,7 @@ button{font:inherit;color:inherit}
 .ink{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:ink .6s ease-out forwards;pointer-events:none}
 @keyframes ink{to{transform:scale(1);opacity:0}}
 .plate img{transform:scale(1.12);will-change:transform}
-.ava{cursor:pointer;transition:transform .25s}
+.ava{transition:transform .25s}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
 .totop{position:fixed;right:16px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--glassb);background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -12px rgba(10,20,70,.4);opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
@@ -107,8 +106,9 @@ button.mono:hover,button.mono[aria-expanded=true]{border-color:var(--line);backg
 .bubble.on{opacity:1;transform:none}
 .ava{position:relative;overflow:visible!important;transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
 .ava .clip video,.ava .clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#efe9d6}
-#vloop{transition:opacity .14s ease}
-#vloop.jump{opacity:.25}
+video.vl{opacity:0;transition:opacity .09s linear;will-change:opacity}
+video.vl.on{opacity:1}
+.ava .clip video{transform:translateZ(0)}
 #vhi{opacity:0;transition:opacity .3s ease}
 .ava.hello #vhi{opacity:1}
 .ava .clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;clip-path:inset(0 round 18px);transition:clip-path .6s cubic-bezier(.2,.9,.3,1)}
@@ -183,7 +183,7 @@ details.ent dl{padding:0 18px 16px}
 <div class="page">
 
 <style>
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 12px;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
 .mono{font:800 24px/1 Doto,monospace;text-decoration:none;margin-right:auto;padding:6px 4px;cursor:pointer}
 .ib{width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer}
 .ib:hover{border-color:var(--line)}
@@ -261,8 +261,8 @@ details.ent dl{padding:0 18px 16px}
 <section id="home" aria-label="Introduction">
   <div class="plate plate-top"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></div>
   <div class="prof">
-    <div class="avaw" id="avaw"><div class="ava" role="button" tabindex="0" aria-label="Tap the avatar">
-      <div class="clip"><img id="face" src="assets/avatar-poster.webp" alt="Avatar of Md Mojahid" width="400" height="400"><video id="vloop" muted playsinline loop preload="auto" poster="assets/avatar-poster.webp" disablepictureinpicture aria-hidden="true"><source src="assets/avatar-loop.mp4" type="video/mp4"></video><video id="vhi" playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="assets/avatar-hello.mp4" type="video/mp4"></video></div>
+    <div class="avaw" id="avaw"><div class="ava">
+      <div class="clip"><img id="face" src="assets/avatar-poster.webp" alt="Avatar of Md Mojahid" width="400" height="400"><video class="vl on" id="vloop" muted playsinline preload="auto" poster="assets/avatar-poster.webp" disablepictureinpicture aria-hidden="true" src="assets/avatar-loop.mp4"></video><video class="vl" id="vloop2" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/avatar-loop.mp4"></video><video id="vhi" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/avatar-hello.mp4"></video></div>
     </div></div>
     <div class="bubble" id="bubble" role="status" aria-live="polite">Hi, how are you?</div>
     <div class="who">
@@ -629,41 +629,34 @@ let sx0=null,sy0=null;
 $('#case-view').addEventListener('touchstart',e=>{const t=e.touches[0];sx0=t.clientX;sy0=t.clientY},{passive:true});
 $('#case-view').addEventListener('touchend',e=>{if(sx0===null||!cur)return;const t=e.changedTouches[0],dx=t.clientX-sx0,dy=t.clientY-sy0;sx0=null;if(Math.abs(dx)>70&&Math.abs(dy)<45&&!e.target.closest('.scroll')){const i=P.indexOf(cur),n=P[(i+(dx<0?1:-1)+P.length)%P.length];go(n.id)}},{passive:true});
 
-/* water: a small wave simulation. Taps drop stones, drags leave a wake; the ink marks refract through it.
-   Performance: strokes are grouped into a few batched paths, the wave grid is coarse but shaded smoothly,
-   rendering pauses while the page scrolls, and waves decay to nothing instead of stopping abruptly. */
-const zone=$('#ripple-zone'),cv=$('#field'),cx=cv.getContext('2d',{alpha:true,desynchronized:true});
+/* water: a small wave simulation. Taps drop stones, drags leave a wake; the ink marks refract through it */
+const zone=$('#ripple-zone'),cv=$('#field'),cx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S=7,LV=8;let W=0,H=0,dpr=1,gw=0,gh=0,A=null,B=null,off=null,oc=null,img=null,raf=0,live=0,gap=16,ink=[29,63,199],dark=false,inkCss='rgb(29,63,199)',dots=null,scrolling=0,onScreen=true;
+const S=6;let W=0,H=0,dpr=1,gw=0,gh=0,A=null,B=null,off=null,oc=null,img=null,raf=0,live=0,gap=16,ink=[29,63,199],dark=false,dots=new Float32Array(0);const LV=8,paths=new Array(LV);
 const hex=c=>{const m=/#([0-9a-f]{6})/i.exec(c||'');if(!m)return[29,63,199];const n=parseInt(m[1],16);return[n>>16,n>>8&255,n&255]};
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=zone.clientWidth;H=zone.clientHeight;if(!W||!H)return;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);gw=Math.ceil(W/S)+3;gh=Math.ceil(H/S)+3;A=new Float32Array(gw*gh);B=new Float32Array(gw*gh);off=document.createElement('canvas');off.width=gw;off.height=gh;oc=off.getContext('2d');img=oc.createImageData(gw,gh);gap=W<500?15:18;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=zone.clientWidth;H=zone.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);gw=Math.ceil(W/S)+3;gh=Math.ceil(H/S)+3;A=new Float32Array(gw*gh);B=new Float32Array(gw*gh);off=document.createElement('canvas');off.width=gw;off.height=gh;oc=off.getContext('2d');img=oc.createImageData(gw,gh);gap=W<500?15:18;
  const list=[];for(let j=0;j*gap<H+gap;j++){const y0=j*gap+gap/2;for(let q=0;q*gap<W+gap;q++){const x0=q*gap+(j%2?gap/2:0),gx=Math.min(gw-2,Math.max(1,Math.round(x0/S+1.5))),gy=Math.min(gh-2,Math.max(1,Math.round(y0/S+1.5)));list.push(x0,y0,gy*gw+gx)}}dots=new Float32Array(list);paintTheme()};
-const paintTheme=()=>{ink=hex(getComputedStyle(root).getPropertyValue('--blue'));inkCss=`rgb(${ink[0]},${ink[1]},${ink[2]})`;dark=root.dataset.theme==='dark';render()};
+const paintTheme=()=>{ink=hex(getComputedStyle(root).getPropertyValue('--blue'));dark=root.dataset.theme==='dark';render()};
 const step=()=>{let e=0;for(let y=1;y<gh-1;y++){let i=y*gw+1;for(let x=1;x<gw-1;x++,i++){let v=(A[i-1]+A[i+1]+A[i-gw]+A[i+gw])*.5-B[i];v*=.972;B[i]=v;e+=v<0?-v:v}}const t=A;A=B;B=t;return e/(gw*gh)};
-const paths=new Array(LV);
-const render=()=>{if(!A)return;cx.clearRect(0,0,W,H);const d=img.data,[r,g,b]=ink,cap1=dark?120:150,cap2=dark?90:230,k2=dark?16:34;
- for(let y=1;y<gh-1;y++){let i=y*gw+1,k=i*4;for(let x=1;x<gw-1;x++,i++,k+=4){const sl=(A[i+1]-A[i-1])+(A[i+gw]-A[i-gw]);
-  if(sl>0){d[k]=r;d[k+1]=g;d[k+2]=b;const v=sl*26;d[k+3]=v>cap1?cap1:v}else{d[k]=255;d[k+1]=255;d[k+2]=255;const v=-sl*k2;d[k+3]=v>cap2?cap2:v}}}
+const render=()=>{if(!A)return;cx.clearRect(0,0,W,H);const d=img.data,[r,g,b]=ink;
+ for(let y=1;y<gh-1;y++){for(let x=1;x<gw-1;x++){const i=y*gw+x,k=i*4,sl=(A[i+1]-A[i-1])+(A[i+gw]-A[i-gw]);
+  if(sl>0){d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=Math.min(dark?120:150,sl*26)}else{d[k]=255;d[k+1]=255;d[k+2]=255;d[k+3]=Math.min(dark?90:230,-sl*(dark?16:34))}}}
  oc.putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(off,-S*1.5,-S*1.5,gw*S,gh*S);
  for(let l=0;l<LV;l++)paths[l]=new Path2D();
- for(let n=0;n<dots.length;n+=3){const x0=dots[n],y0=dots[n+1],i=dots[n+2],h=A[i],sx=A[i+1]-A[i-1],sy=A[i+gw]-A[i-gw];let m=(h<0?-h:h)*.09+Math.sqrt(sx*sx+sy*sy)*.07;if(m>1)m=1;const l=Math.min(LV-1,(m*LV)|0),len=3+m*6,x=x0+sx*2.4,y=y0+sy*2.4,p=paths[l];p.moveTo(x,y-len/2);p.lineTo(x+sx*.5,y+len/2)}
- cx.strokeStyle=inkCss;cx.lineCap='round';
+ for(let n=0;n<dots.length;n+=3){const x0=dots[n],y0=dots[n+1],i=dots[n+2],h=A[i],sx=A[i+1]-A[i-1],sy=A[i+gw]-A[i-gw];let m=(h<0?-h:h)*.09+Math.sqrt(sx*sx+sy*sy)*.07;if(m>1)m=1;const len=3+m*6,x=x0+sx*2.4,y=y0+sy*2.4,p=paths[Math.min(LV-1,(m*LV)|0)];p.moveTo(x,y-len/2);p.lineTo(x+sx*.5,y+len/2)}
+ cx.strokeStyle=`rgb(${r},${g},${b})`;cx.lineCap='round';
  for(let l=0;l<LV;l++){const m=(l+.5)/LV;cx.globalAlpha=.1+m*.5;cx.lineWidth=1.2+m*1.1;cx.stroke(paths[l])}
  cx.globalAlpha=1};
-const setWet=on=>root.classList.toggle('wet',on);
-const loop=()=>{const e=step();if(!scrolling&&onScreen)render();if(e>.0007||performance.now()-live<250){raf=requestAnimationFrame(loop)}else{A.fill(0);B.fill(0);render();raf=0;setWet(false)}};
-const kick=()=>{if(!raf&&!reduce){setWet(true);raf=requestAnimationFrame(loop)}};
-const drop=(px,py,str,rad)=>{if(!A)return;const cgx=px/S+1.5,cgy=py/S+1.5,R=Math.ceil(rad);for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const dd=Math.hypot(x,y);if(dd>rad)continue;const gx=Math.round(cgx+x),gy=Math.round(cgy+y);if(gx<1||gy<1||gx>=gw-1||gy>=gh-1)continue;A[gy*gw+gx]+=str*(.5+.5*Math.cos(Math.PI*dd/rad))}live=performance.now();kick()};
+const loop=()=>{const e=step();render();if(e>.004||performance.now()-live<250)raf=requestAnimationFrame(loop);else{A.fill(0);B.fill(0);render();raf=0}};
+const drop=(px,py,str,rad)=>{if(!A)return;const cgx=px/S+1.5,cgy=py/S+1.5,R=Math.ceil(rad);for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const dd=Math.hypot(x,y);if(dd>rad)continue;const gx=Math.round(cgx+x),gy=Math.round(cgy+y);if(gx<1||gy<1||gx>=gw-1||gy>=gh-1)continue;A[gy*gw+gx]+=str*(.5+.5*Math.cos(Math.PI*dd/rad))}live=performance.now();if(!raf&&!reduce)raf=requestAnimationFrame(loop)};
 let lastP=null;
 const at=e=>{const b=zone.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-zone.addEventListener('pointerdown',e=>{const[x,y]=at(e);drop(x,y,14,2.9);lastP=[x,y]});
-zone.addEventListener('pointermove',e=>{const[x,y]=at(e);const str=e.pointerType==='mouse'?2.2:3.2;if(lastP){const dd=Math.hypot(x-lastP[0],y-lastP[1]),n=Math.min(5,Math.floor(dd/12));for(let k=1;k<=n;k++)drop(lastP[0]+(x-lastP[0])*k/n,lastP[1]+(y-lastP[1])*k/n,str,1.9)}else drop(x,y,str,1.9);lastP=[x,y]},{passive:true});
+zone.addEventListener('pointerdown',e=>{const[x,y]=at(e);drop(x,y,14,3.4);lastP=[x,y]});
+zone.addEventListener('pointermove',e=>{const[x,y]=at(e);const str=e.pointerType==='mouse'?2.2:3.2;if(lastP){const dd=Math.hypot(x-lastP[0],y-lastP[1]),n=Math.min(6,Math.floor(dd/10));for(let k=1;k<=n;k++)drop(lastP[0]+(x-lastP[0])*k/n,lastP[1]+(y-lastP[1])*k/n,str,2.2)}else drop(x,y,str,2.2);lastP=[x,y]});
 zone.addEventListener('pointerleave',()=>lastP=null);zone.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')lastP=null});
-let scrollT=0;addEventListener('scroll',()=>{scrolling=1;clearTimeout(scrollT);scrollT=setTimeout(()=>{scrolling=0},120)},{passive:true});
-new IntersectionObserver(es=>{onScreen=es[0].isIntersecting},{rootMargin:'40px'}).observe(zone);
 const ro=new ResizeObserver(size);ro.observe(zone);
 new MutationObserver(paintTheme).observe(root,{attributes:true,attributeFilter:['data-theme']});
-if(!reduce){setTimeout(()=>drop(W*.78,H*.32,16,3.1),700);setTimeout(()=>drop(W*.3,H*.72,10,2.6),1500)}
+if(!reduce){setTimeout(()=>drop(W*.78,H*.32,16,3.6),700);setTimeout(()=>drop(W*.3,H*.72,10,3),1500)}
 
 /* button ink: a ripple from the exact point of each tap */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.item,.ib,.menu button,.pres li,.sbtn,button.mono,.fchip,.pc-links a,.pc-links button,.seg button,.mfoot button');if(!b||reduce)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');s.className='ink';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
@@ -682,27 +675,23 @@ document.addEventListener('click',async e=>{
 const face=$('#face'),ava=$('.ava');
 let tq=null;const tilt=(x,y)=>{if(tq){tq=[x,y];return}tq=[x,y];requestAnimationFrame(()=>{const[qx,qy]=tq;tq=null;const r=ava.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const dx=Math.max(-1,Math.min(1,(qx-(r.left+r.width/2))/260)),dy=Math.max(-1,Math.min(1,(qy-(r.top+r.height/2))/260));ava.style.setProperty('--ry',(dx*10).toFixed(2)+'deg');ava.style.setProperty('--rx',(-dy*10).toFixed(2)+'deg')})};
 if(!reduce)addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e.clientX,e.clientY)},{passive:true});
-ava.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ava.click()}});
-/* the living avatar: a calm loop, a one-time greeting on the first visit, and taps that change his expression */
-const vl=$('#vloop'),vh=$('#vhi'),bb=$('#bubble');
-let tapped=false,hiT=0,lastVoice=-1e9,mi=0,greeting=false;
-const MOMENTS=[[8.1,'Thanks for stopping by.'],[12.1,'Okay. Now I look like a developer.'],[3.8,'Go on, take a look around.'],[13.3,'Most things here do something.'],[0.6,'I like turning questions into tools.']];
-const say=t=>{bb.textContent=t;bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');clearTimeout(hiT);hiT=setTimeout(()=>bb.classList.remove('on'),2600)};
-const backToLoop=()=>{ava.classList.remove('hello');greeting=false;vl.play().catch(()=>{})};
-vh.addEventListener('ended',backToLoop);
-const playHello=(withVoice,from)=>{greeting=true;vh.currentTime=from;vh.muted=!withVoice;ava.classList.add('hello');const pr=vh.play();if(pr)pr.catch(()=>{if(withVoice){vh.muted=true;vh.play().catch(backToLoop)}else backToLoop()})};
-const jump=t=>{vl.classList.add('jump');setTimeout(()=>{try{vl.currentTime=t}catch(e){}vl.play().catch(()=>{});setTimeout(()=>vl.classList.remove('jump'),60)},140)};
-ava.addEventListener('click',()=>{tapped=true;if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
- const now=performance.now();
- if(now-lastVoice>10000){lastVoice=now;playHello(true,0.9);say('Hey, welcome in.');return}
- if(greeting){vh.pause();backToLoop()}
- const[t,msg]=MOMENTS[mi++%MOMENTS.length];jump(t);say(msg)});
-/* first visit ever: he greets once, silently. Later visits start straight in the loop. Off-screen, he rests. */
+/* the living avatar: a gapless loop made of two players that hand over at the seam,
+   and a one-time greeting on a visitor's very first visit */
+const v1=$('#vloop'),v2=$('#vloop2'),vh=$('#vhi'),bb=$('#bubble');
+let vCur=v1,vNxt=v2,greeting=false,avLive=true,handing=false;
+const vplay=v=>{const p=v.play();if(p)p.catch(()=>{})};
+const handOver=()=>{handing=true;vNxt.currentTime=0;vplay(vNxt);
+ const show=()=>{vNxt.classList.add('on');vCur.classList.remove('on');const old=vCur;setTimeout(()=>{old.pause();try{old.currentTime=0}catch(e){}handing=false},140);[vCur,vNxt]=[vNxt,vCur]};
+ if(vNxt.requestVideoFrameCallback)vNxt.requestVideoFrameCallback(show);else setTimeout(show,30)};
+const watch=()=>{if(!avLive||greeting)return;const d=vCur.duration;if(d&&!handing&&d-vCur.currentTime<0.1)handOver();
+ if(vCur.requestVideoFrameCallback)vCur.requestVideoFrameCallback(watch);else requestAnimationFrame(watch)};
+const startLoop=()=>{greeting=false;ava.classList.remove('hello');bb.classList.remove('on');if(!avLive)return;vplay(vCur);watch()};
+vh.addEventListener('ended',startLoop);
 {let n=0;try{n=+(localStorage.getItem('visits')||0);localStorage.setItem('visits',n+1)}catch(e){}
- if(reduce){vl.removeAttribute('loop')}
- else if(n===0){setTimeout(()=>{if(!tapped)playHello(false,0)},500);vl.play().catch(()=>{})}
- else vl.play().catch(()=>{});
- new IntersectionObserver(es=>{if(reduce)return;if(es[0].isIntersecting){if(!greeting)vl.play().catch(()=>{})}else{vl.pause()}}).observe(ava)}
+ if(reduce){avLive=false}
+ else if(n===0){greeting=true;ava.classList.add('hello');bb.textContent='Hey, welcome in.';setTimeout(()=>bb.classList.add('on'),400);vh.currentTime=0;const p=vh.play();if(p)p.catch(startLoop)}
+ else startLoop();
+ new IntersectionObserver(es=>{if(reduce)return;avLive=es[0].isIntersecting;if(avLive){if(!greeting){vplay(vCur);watch()}}else{vCur.pause();if(greeting){vh.pause()}}},{rootMargin:'60px'}).observe(ava)}
 
 /* local time in Kolkata */
 const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d).toUpperCase(),h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(d);$('#clock').textContent='Kolkata · '+t+' IST';$('#pctime').textContent=t+' in Kolkata right now';$('#greet').textContent=h<5?'Up late in Kolkata, or early':h<12?'Good morning from Kolkata':h<17?'Good afternoon from Kolkata':h<21?'Good evening from Kolkata':'Good night from Kolkata'}catch(e){}};clock();setInterval(clock,30000);
