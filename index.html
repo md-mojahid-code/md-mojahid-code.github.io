@@ -92,7 +92,7 @@ button.mono:hover,button.mono[aria-expanded=true]{border-color:var(--line);backg
 .pcard.open{opacity:1;transform:none;pointer-events:auto}
 .pc-top{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:center}
 .pc-ava{width:60px;height:60px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.pc-ava svg{width:100%;height:100%;display:block}
+.pc-ava img{width:100%;height:100%;display:block;object-fit:cover;background:var(--chip)}
 .pc-top b{display:block;font:500 22px/1.1 Newsreader,Georgia,serif}
 .pc-top span{font-size:13px;color:var(--mute)}
 .pc-greet{margin:14px 0 10px;font:400 18px/1.3 Newsreader,Georgia,serif}
@@ -108,7 +108,24 @@ button.mono:hover,button.mono[aria-expanded=true]{border-color:var(--line);backg
 .bubble{position:absolute;left:70px;top:-18px;padding:8px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 24px -12px rgba(10,20,70,.5);background:var(--ink);color:var(--paper);font-size:15px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.85);transform-origin:0 100%;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);z-index:2}
 @media(min-width:700px){.bubble{left:128px;top:-14px}}
 .bubble.on{opacity:1;transform:none}
-.ava svg{transform-origin:50% 50%}
+.ava{position:relative;overflow:visible!important;transform:perspective(500px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.ava .clip{position:absolute;inset:0;border-radius:inherit;clip-path:inset(0 round 18px);transition:clip-path .6s cubic-bezier(.2,.9,.3,1)}
+.ava .clip img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;transition:transform .65s cubic-bezier(.25,1.5,.4,1),filter .4s}
+.ava.pop .clip,.ava.lean .clip{clip-path:inset(-60% -30% 0 -30% round 18px)}
+.ava.pop .clip img{transform:translateY(-22%) scale(1.18) rotate(-3deg);filter:drop-shadow(0 8px 10px rgba(10,20,70,.28))}
+.ava.lean .clip img{transform:translate(6%,-11%) scale(1.12) rotate(5deg);filter:drop-shadow(0 8px 10px rgba(10,20,70,.28))}
+.ava.r-spin .clip img{animation:spin .8s cubic-bezier(.5,0,.25,1)}
+#shades{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transform:translateY(-34px);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.ava.r-shades #shades{opacity:1;transform:none}
+.nameRow{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.views{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.views svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rot{display:inline-block;white-space:nowrap}
+.rot .ch{display:inline-block;white-space:pre}
+.rot.out .ch{animation:chout .32s ease-in forwards;animation-delay:calc(var(--i)*18ms)}
+.rot.in .ch{animation:chin .45s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*26ms)}
+@keyframes chout{to{opacity:0;filter:blur(4px);transform:translateY(-5px)}}
+@keyframes chin{from{opacity:0;filter:blur(5px);transform:translateY(5px)}}
 #pl,#pr,#hl,#hr{transform:translate(var(--ex,0),var(--ey,0))}
 #heyes,#wink,#mopen,#shades,#hand{opacity:0;transition:opacity .15s}
 #shades{transform:translateY(-34px);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .15s}
@@ -257,7 +274,7 @@ details.ent dl{padding:0 18px 16px}
 <style>
 .prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px 12px 14px;border-bottom:1px solid var(--line)}
 @media(min-width:700px){.prof{padding:18px 40px;gap:20px}}
-.ava{width:86px;height:86px;border-radius:22px;border:1px solid var(--line);background:var(--chip);overflow:hidden}
+.ava{width:86px;height:86px;border-radius:18px;border:1px solid var(--line);background:var(--chip)}
 @media(min-width:700px){.ava{width:120px;height:120px}}
 .ava svg{width:100%;height:100%}
 .who h1{font-size:clamp(26px,6.8vw,38px);line-height:1.05;margin:0}
@@ -269,14 +286,14 @@ details.ent dl{padding:0 18px 16px}
 <section id="home" aria-label="Introduction">
   <div class="plate plate-top"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></div>
   <div class="prof">
-    <div class="avaw" id="avaw"><svg class="hand" viewBox="0 0 60 84" aria-hidden="true"><path d="M17 84l3-26h20l3 26z" fill="#f7f2e8" stroke="#d9cdb8" stroke-width="1"/><rect x="21.5" y="48" width="17" height="12" rx="4" fill="#c98f66"/><rect x="16" y="26" width="28" height="28" rx="12" fill="#d39a72"/><path d="M21 30V14M27.5 27V9M34 27V9.5M40.5 30V16" stroke="#d39a72" stroke-width="6.4" stroke-linecap="round"/><path d="M18 45l-9-9" stroke="#d39a72" stroke-width="6.4" stroke-linecap="round"/><path d="M24 40q6 4 12 0" stroke="#b47c56" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><div class="ava" role="button" tabindex="0" aria-label="Tap the avatar">
-      <svg viewBox="0 0 120 120" id="face"><rect width="120" height="120" fill="#e9d6b4"/><circle cx="60" cy="60" r="46" fill="#f1e2c6"/><path d="M12 120c4-19 22-29 48-29s44 10 48 29z" fill="#f7f2e8"/><path d="M30 104c3 6 5 11 6 16M90 104c-3 6-5 11-6 16M40 100c2 4 3 9 3 14" stroke="#ddd2bf" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M52 74h16v15c-4 4-12 4-16 0z" fill="#c48b62"/><path d="M51 89h18l-9 16z" fill="#c98f66"/><path d="M49 87l-9 4 8 14 6-10zM71 87l9 4-8 14-6-10z" fill="#fffaf1" stroke="#d9cdb8" stroke-width=".9" stroke-linejoin="round"/><ellipse cx="37.5" cy="57" rx="3.4" ry="6" fill="#c98f66"/><ellipse cx="82.5" cy="57" rx="3.4" ry="6" fill="#c98f66"/><path d="M38.5 50c0-15 9-25 21.5-25s21.5 10 21.5 25c0 11-2 18-7 23-4 4-9 6.5-14.5 6.5s-10.5-2.5-14.5-6.5c-5-5-7-12-7-23z" fill="#d39a72"/><path d="M40 59c1 9 4 14 8 17 4 3 8 4 12 4s8-1 12-4c4-3 7-8 8-17-2 7-5 10-8 11-3-2.5-7-3.5-12-3.5s-9 1-12 3.5c-3-1-6-4-8-11z" fill="#3a2a24" opacity=".14"/><path d="M53.5 66.2q6.5-2.4 13 0q-6.5 1.3-13 0z" fill="#2a1d19" opacity=".32"/><path d="M35.5 53c-4-21 6-35 25-36 20-1 30 13 27 33-.6 3.5-1.6 6.5-2.8 8.5-1-9-4-14-8-16 1 4 0 7-2 9-2-5-6-8-11-9-2 4-6 6-10 6 1-3 1-5 0-7-4 4-9 7-14 8-2 2-3 5-4.2 8.5z" fill="#141218"/><path d="M41 25c4-7 11-10 18-9M58 15c7-3 15-1 20 4M75 20c6 1 10 6 12 11M37 34c1-4 3-7 6-9" stroke="#141218" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M45 41c4-4 9-6 14-6M52 43c3-5 8-7 13-7M67 37c3 1 6 3 7 6" stroke="#2c2834" stroke-width="1.4" fill="none" stroke-linecap="round"/><g id="brows"><path d="M44 48.6q5.5-2.3 11-.6M65 48q5.5-1.7 11 .6" stroke="#141218" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="eyes"><g id="leye"><ellipse cx="50" cy="55.6" rx="4.4" ry="2.5" fill="#fbf5ec"/><circle id="pl" cx="50" cy="55.7" r="2.1" fill="#2b1d17"/><circle id="hl" cx="50.8" cy="55" r=".7" fill="#fff"/><path d="M45.3 55q4.7-3.2 9.4 0" stroke="#141218" stroke-width="1.7" fill="none" stroke-linecap="round"/></g><g id="reye"><ellipse cx="70" cy="55.6" rx="4.4" ry="2.5" fill="#fbf5ec"/><circle id="pr" cx="70" cy="55.7" r="2.1" fill="#2b1d17"/><circle id="hr" cx="70.8" cy="55" r=".7" fill="#fff"/><path d="M65.3 55q4.7-3.2 9.4 0" stroke="#141218" stroke-width="1.7" fill="none" stroke-linecap="round"/></g></g><g id="heyes" fill="none" stroke="#141218" stroke-width="2.3" stroke-linecap="round"><path d="M46 56.5q4-3.8 8 0M66 56.5q4-3.8 8 0"/></g><path id="wink" d="M66 56q4 2.6 8 0" fill="none" stroke="#141218" stroke-width="2.3" stroke-linecap="round"/><path d="M60 56.5q-2.6 7-.4 9.6h3" stroke="#a86f4c" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="mouth" d="M54.5 70.3q5.5 2.6 11 0" stroke="#8a4a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path id="mopen" d="M54 69h12q-.6 6-6 6t-6-6z" fill="#6e2f22"/><g id="shades"><rect x="42" y="50.5" width="16" height="10" rx="3.5" fill="#15132a"/><rect x="62" y="50.5" width="16" height="10" rx="3.5" fill="#15132a"/><path d="M58 54.5h4M38 52.5l4 .8M82 52.5l-4 .8" stroke="#15132a" stroke-width="2"/><path d="M45 53.5l4.5-1.3" stroke="#fff" stroke-width="1.3" opacity=".7" stroke-linecap="round"/></g></svg>
+    <div class="avaw" id="avaw"><svg class="hand" viewBox="0 0 60 84" aria-hidden="true"><path d="M15 84l4-28h22l4 28z" fill="#1b2440"/><rect x="19" y="50" width="22" height="7" rx="3" fill="#a9bcd6"/><rect x="21.5" y="44" width="17" height="10" rx="4" fill="#c58d68"/><rect x="16" y="26" width="28" height="28" rx="12" fill="#d9a07a"/><path d="M21 30V14M27.5 27V9M34 27V9.5M40.5 30V16" stroke="#d9a07a" stroke-width="6.4" stroke-linecap="round"/><path d="M18 45l-9-9" stroke="#d9a07a" stroke-width="6.4" stroke-linecap="round"/><path d="M24 40q6 4 12 0" stroke="#b47c56" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><div class="ava" role="button" tabindex="0" aria-label="Tap the avatar">
+      <div class="clip"><img id="face" src="assets/avatar.webp" alt="Illustrated avatar of Md Mojahid" width="420" height="420" decoding="async"></div><svg id="shades" viewBox="0 0 420 420" aria-hidden="true"><rect x="120" y="170" width="86" height="46" rx="16" fill="#111"/><rect x="214" y="170" width="86" height="46" rx="16" fill="#111"/><path d="M204 186h12M100 180l22 4M320 180l-22 4" stroke="#111" stroke-width="8" stroke-linecap="round"/><path d="M134 182l28-6" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/></svg>
     </div></div>
     <div class="bubble" id="bubble" role="status" aria-live="polite">Hi, how are you?</div>
     <div class="who">
-      <h1 class="serif">Md Mojahid</h1>
+      <div class="nameRow"><h1 class="serif">Md Mojahid</h1><span class="views" id="views" hidden title="Site views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="vcount">0</b></span></div>
       <p class="t">Finance automation · <span style="white-space:nowrap">Record to Report</span></p>
-      <span class="now"><i></i>Now · Building something</span>
+      <span class="now"><i></i><span>Now · <span class="rot" id="rot" aria-live="off">Building something</span></span></span>
       <span class="clock" id="clock">Kolkata, India</span>
     </div>
   </div>
@@ -678,21 +695,20 @@ document.addEventListener('click',async e=>{
 });
 
 /* avatar: eyes follow you, a tap says hello */
-const face=$('#face'),pl=$('#pl'),pr=$('#pr'),ava=$('.ava');
-const hl=$('#hl'),hr=$('#hr');
-let lookQ=null;const look=(x,y)=>{if(lookQ){lookQ=[x,y];return}lookQ=[x,y];requestAnimationFrame(()=>{const[qx,qy]=lookQ;lookQ=null;const r=face.getBoundingClientRect();if(!r.width||r.bottom<0)return;const cxp=r.left+r.width/2,cyp=r.top+r.height*.46,a=Math.atan2(qy-cyp,qx-cxp),m=Math.min(1,Math.hypot(qx-cxp,qy-cyp)/220)*1.4,dx=(Math.cos(a)*m).toFixed(2),dy=(Math.sin(a)*m).toFixed(2);face.style.setProperty('--ex',dx+'px');face.style.setProperty('--ey',dy+'px')})};
-addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
+const face=$('#face'),ava=$('.ava');
+let tq=null;const tilt=(x,y)=>{if(tq){tq=[x,y];return}tq=[x,y];requestAnimationFrame(()=>{const[qx,qy]=tq;tq=null;const r=ava.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const dx=Math.max(-1,Math.min(1,(qx-(r.left+r.width/2))/260)),dy=Math.max(-1,Math.min(1,(qy-(r.top+r.height/2))/260));ava.style.setProperty('--ry',(dx*10).toFixed(2)+'deg');ava.style.setProperty('--rx',(-dy*10).toFixed(2)+'deg')})};
+if(!reduce)addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e.clientX,e.clientY)},{passive:true});
 ava.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ava.click()}});
 /* the avatar has a few tricks; each tap plays the next one */
-const TRICKS=[['r-wave happy','Oh, hey! You found me.'],['r-wink','Psst. Most things here do something.'],['r-shades','Okay. Now I look like a developer.'],['r-spin happy','Whoa. Do that again?'],['happy burst','That was my last trick. For now.']];
+const TRICKS=[['pop wave','Oh, hey! You found me.'],['r-shades','Okay. Now I look like a developer.'],['lean','Psst. Most things here do something.'],['r-spin','Whoa. Do that again?'],['burst','That was my last trick. For now.']];
 let hiT=0,trick=0,tapped=false;
 const burst=()=>{const prof=ava.parentElement,r=ava.getBoundingClientRect(),pr0=prof.getBoundingClientRect(),cx0=r.left-pr0.left+r.width/2,cy0=r.top-pr0.top+r.height/2,cols=['#1d3fc7','#12204f','#1fae5b','#e9a23b','#ef8b7b'];for(let k=0;k<18;k++){const b=document.createElement('span'),a=Math.random()*Math.PI*2,d=50+Math.random()*60;b.className='bit';b.style.cssText=`left:${cx0}px;top:${cy0}px;background:${cols[k%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;--r:${Math.random()*540-270}deg`;prof.appendChild(b);setTimeout(()=>b.remove(),950)}};
 const avaw=$('#avaw');const waveHand=on=>{avaw.classList.remove('r-wave');if(on){void avaw.offsetWidth;avaw.classList.add('r-wave')}};
-ava.addEventListener('click',()=>{tapped=true;const[cls,msg]=TRICKS[trick++%TRICKS.length];ava.className='ava';void ava.offsetWidth;ava.classList.add('hi',...cls.split(' ').filter(c=>c!=='burst'&&c!=='r-wave'));waveHand(cls.includes('r-wave'));if(cls.includes('burst')&&!reduce)burst();const bb=$('#bubble');bb.textContent=msg;bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');if(navigator.vibrate)try{navigator.vibrate([8,40,8])}catch(_){}clearTimeout(hiT);hiT=setTimeout(()=>{ava.className='ava';avaw.classList.remove('r-wave');bb.classList.remove('on')},2600)});
+ava.addEventListener('click',()=>{tapped=true;const[cls,msg]=TRICKS[trick++%TRICKS.length];const list=cls.split(' ');ava.className='ava';void ava.offsetWidth;ava.classList.add(...list.filter(c=>c!=='burst'&&c!=='wave'));waveHand(list.includes('wave'));if(list.includes('burst')&&!reduce)burst();const bb=$('#bubble');bb.textContent=msg;bb.classList.remove('on');void bb.offsetWidth;bb.classList.add('on');if(navigator.vibrate)try{navigator.vibrate([8,40,8])}catch(_){}clearTimeout(hiT);hiT=setTimeout(()=>{ava.className='ava';avaw.classList.remove('r-wave');bb.classList.remove('on')},2600)});
 /* an unprompted little wave, once, for whoever lingers */
 {let n=0;try{n=+(localStorage.getItem('visits')||0);localStorage.setItem('visits',n+1)}catch(e){}
  const msg=n===0?'Hey, welcome in.':n<4?'Welcome back.':'Back again? Nice.';
- setTimeout(()=>{if(tapped||scrollY>300)return;const bb=$('#bubble');bb.textContent=msg;bb.classList.add('on');if(!reduce){ava.classList.add('happy');waveHand(true)}setTimeout(()=>{if(!tapped){ava.className='ava';avaw.classList.remove('r-wave');bb.classList.remove('on')}},2400)},900)}
+ setTimeout(()=>{if(tapped||scrollY>300)return;const bb=$('#bubble');bb.textContent=msg;bb.classList.add('on');if(!reduce){ava.classList.add('pop');waveHand(true)}setTimeout(()=>{if(!tapped){ava.className='ava';avaw.classList.remove('r-wave');bb.classList.remove('on')}},2400)},900)}
 
 /* local time in Kolkata */
 const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d).toUpperCase(),h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(d);$('#clock').textContent='Kolkata · '+t+' IST';$('#pctime').textContent=t+' in Kolkata right now';$('#greet').textContent=h<5?'Up late in Kolkata, or early':h<12?'Good morning from Kolkata':h<17?'Good afternoon from Kolkata':h<21?'Good evening from Kolkata':'Good night from Kolkata'}catch(e){}};clock();setInterval(clock,30000);
@@ -738,7 +754,7 @@ addEventListener('keydown',e=>{
 
 /* profile card behind MM */
 const mm=$('#mm'),pcard=$('#pcard');
-$('#pcava').innerHTML=$('#face').outerHTML.replace(/ id="[^"]*"/g,'');
+$('#pcava').innerHTML='<img src="assets/avatar.webp" alt="" width="120" height="120">';
 const closeCard=()=>{pcard.classList.remove('open');mm.setAttribute('aria-expanded','false')};
 mm.addEventListener('click',e=>{e.stopPropagation();closeMenu();const o=pcard.classList.toggle('open');mm.setAttribute('aria-expanded',o);clock()});
 mb.addEventListener('click',()=>closeCard());
@@ -806,6 +822,18 @@ $('#list').addEventListener('pointermove',e=>{const it=e.target.closest('.item')
 let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
 items.push({t:'Install this site as an app',k:'Action',run:async()=>{if(deferred){deferred.prompt();deferred=null}else toast('Use your browser menu: Add to Home screen')}},{t:'Keyboard shortcuts',k:'Help',run:()=>{keys.hidden=false}});
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+/* status line that rewrites itself, letter by letter */
+const ROT=['Building something','Trying to do better','On it','Learning something new','Thinking it through'];
+const rot=$('#rot');let ri=0;
+const paintRot=(t,cls)=>{rot.innerHTML=[...t].map((c,i)=>`<span class="ch" style="--i:${i}">${c===' '?' ':esc(c)}</span>`).join('');rot.className='rot '+cls};
+if(!reduce)setInterval(()=>{if(document.hidden)return;const cur=rot.textContent;paintRot(cur,'out');const n=cur.length;setTimeout(()=>{ri=(ri+1)%ROT.length;paintRot(ROT[ri],'in')},320+n*18)},3600);
+else setInterval(()=>{ri=(ri+1)%ROT.length;rot.textContent=ROT[ri]},3600);
+
+/* site views: counted once per visit with the free Abacus counter, shown beside the name */
+(async()=>{const box=$('#views'),out=$('#vcount');let counted=false;try{counted=!!sessionStorage.getItem('mmCounted')}catch(e){}
+ try{const r=await fetch(`https://abacus.jasoncameron.dev/${counted?'get':'hit'}/md-mojahid-code/site-views`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();const v=+j.value;if(!isFinite(v))throw 0;try{sessionStorage.setItem('mmCounted','1')}catch(e){}
+  box.hidden=false;if(reduce){out.textContent=v.toLocaleString('en-US');return}const t0=performance.now(),D=900;const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);out.textContent=Math.round(v*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){box.hidden=true}})();
 }
 </script>
 </body>
