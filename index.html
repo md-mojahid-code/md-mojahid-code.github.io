@@ -56,6 +56,7 @@ button{font:inherit;color:inherit}
 .btn:hover{transform:translateY(-1px)}
 .ink{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:ink .6s ease-out forwards;pointer-events:none}
 @keyframes ink{to{transform:scale(1);opacity:0}}
+.plate picture{display:block}
 .plate img{transform:scale(1.12);will-change:transform}
 .ava{transition:transform .25s}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
@@ -183,7 +184,7 @@ details.ent dl{padding:0 18px 16px}
 <div class="page">
 
 <style>
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 12px;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);border-bottom:1px solid var(--line)}
 .mono{font:800 24px/1 Doto,monospace;text-decoration:none;margin-right:auto;padding:6px 4px;cursor:pointer}
 .ib{width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer}
 .ib:hover{border-color:var(--line)}
@@ -259,10 +260,10 @@ details.ent dl{padding:0 18px 16px}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(31,174,91,0)}100%{box-shadow:0 0 0 0 rgba(31,174,91,0)}}
 </style>
 <section id="home" aria-label="Introduction">
-  <div class="plate plate-top"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></div>
+  <div class="plate plate-top"><picture><source type="image/webp" srcset="assets/parley-1200.webp 1200w, assets/parley-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/parley.jpg" alt="Engraved blue illustration of penguins on ice above a cold sea" width="1800" height="556" fetchpriority="high" style="object-position:22% 70%"></picture></div>
   <div class="prof">
     <div class="avaw" id="avaw"><div class="ava">
-      <div class="clip"><img id="face" src="assets/avatar-poster.webp" alt="Avatar of Md Mojahid" width="400" height="400"><video class="vl on" id="vloop" muted playsinline preload="auto" poster="assets/avatar-poster.webp" disablepictureinpicture aria-hidden="true" src="assets/avatar-loop.mp4"></video><video class="vl" id="vloop2" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/avatar-loop.mp4"></video><video id="vhi" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/avatar-hello.mp4"></video></div>
+      <div class="clip"><img id="face" src="assets/avatar-poster.webp" alt="Avatar of Md Mojahid" width="400" height="400"><video class="vl on" id="vloop" muted playsinline preload="auto" poster="assets/avatar-poster.webp" disablepictureinpicture aria-hidden="true" src="assets/avatar-loop.mp4"></video><video class="vl" id="vloop2" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" data-src="assets/avatar-loop.mp4"></video><video id="vhi" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" src="assets/avatar-intro.mp4"></video></div>
     </div></div>
     <div class="bubble" id="bubble" role="status" aria-live="polite">Hi, how are you?</div>
     <div class="who">
@@ -345,7 +346,7 @@ details.ent dl{padding:0 18px 16px}
 </style>
 <section id="work" aria-label="Automations">
   <h2 class="label">Automations</h2>
-  <div class="plate"><img decoding="async" src="assets/caravan.jpg" alt="Engraved illustration of a camel caravan crossing a desert" width="1800" height="397" loading="lazy" style="object-position:50% 60%"></div>
+  <div class="plate"><picture><source type="image/webp" srcset="assets/caravan-1200.webp 1200w, assets/caravan-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/caravan.jpg" alt="Engraved illustration of a camel caravan crossing a desert" width="1800" height="397" loading="lazy" style="object-position:50% 60%"></picture></div>
   <p class="pad mute" style="margin:0;padding-bottom:6px">Each one started as something I did by hand. Tap a project for the full case study, including what broke along the way.</p>
   <div class="filters" id="filters" role="group" aria-label="Filter automations"></div>
   <p class="fcount" id="fcount" aria-live="polite"></p>
@@ -366,7 +367,7 @@ details.ent dl{padding:0 18px 16px}
 </style>
 <section id="process" aria-label="Process design">
   <h2 class="label">Process</h2>
-  <div class="plate" style="background:#fbe8d0"><img decoding="async" src="assets/corniche.jpg" alt="Engraved illustration of a coastal road curving along a bay" width="1800" height="700" loading="lazy" style="object-position:40% 55%"></div>
+  <div class="plate" style="background:#fbe8d0"><picture><source type="image/webp" srcset="assets/corniche-1200.webp 1200w, assets/corniche-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/corniche.jpg" alt="Engraved illustration of a coastal road curving along a bay" width="1800" height="700" loading="lazy" style="object-position:40% 55%"></picture></div>
   <div class="pad">
     <p class="mute" style="margin:0 0 14px">Before I automate a process, I learn how it really works, then I document it so others can follow it too. For the record-to-report transition of a global life sciences client, I prepared the team's operational reference.</p>
     <div class="big">49 pages</div>
@@ -448,7 +449,7 @@ details.ent dl{padding:0 18px 16px}
     </ul>
     <div class="cta" style="margin-top:16px"><button class="btn g" id="vcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 3v6M16 6h6"/></svg>Save contact</button><button class="btn g" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this site</button></div>
   </div>
-  <img decoding="async" src="assets/herald.jpg" alt="Painted illustration of a rider crossing a wheat field by the sea" width="1800" height="607" loading="lazy">
+  <picture><source type="image/webp" srcset="assets/herald-1200.webp 1200w, assets/herald-1800.webp 1800w" sizes="(max-width:760px) 100vw, 760px"><img decoding="async" src="assets/herald.jpg" alt="Painted illustration of a rider crossing a wheat field by the sea" width="1800" height="607" loading="lazy"></picture>
 </section>
 </main>
 
@@ -632,20 +633,18 @@ $('#case-view').addEventListener('touchend',e=>{if(sx0===null||!cur)return;const
 /* water: a small wave simulation. Taps drop stones, drags leave a wake; the ink marks refract through it */
 const zone=$('#ripple-zone'),cv=$('#field'),cx=cv.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S=6;let W=0,H=0,dpr=1,gw=0,gh=0,A=null,B=null,off=null,oc=null,img=null,raf=0,live=0,gap=16,ink=[29,63,199],dark=false,dots=new Float32Array(0);const LV=8,paths=new Array(LV);
+const S=6;let W=0,H=0,dpr=1,gw=0,gh=0,A=null,B=null,off=null,oc=null,img=null,raf=0,live=0,gap=16,ink=[29,63,199],dark=false,D=null;
 const hex=c=>{const m=/#([0-9a-f]{6})/i.exec(c||'');if(!m)return[29,63,199];const n=parseInt(m[1],16);return[n>>16,n>>8&255,n&255]};
-const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=zone.clientWidth;H=zone.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);gw=Math.ceil(W/S)+3;gh=Math.ceil(H/S)+3;A=new Float32Array(gw*gh);B=new Float32Array(gw*gh);off=document.createElement('canvas');off.width=gw;off.height=gh;oc=off.getContext('2d');img=oc.createImageData(gw,gh);gap=W<500?15:18;
- const list=[];for(let j=0;j*gap<H+gap;j++){const y0=j*gap+gap/2;for(let q=0;q*gap<W+gap;q++){const x0=q*gap+(j%2?gap/2:0),gx=Math.min(gw-2,Math.max(1,Math.round(x0/S+1.5))),gy=Math.min(gh-2,Math.max(1,Math.round(y0/S+1.5)));list.push(x0,y0,gy*gw+gx)}}dots=new Float32Array(list);paintTheme()};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=zone.clientWidth;H=zone.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);gw=Math.ceil(W/S)+3;gh=Math.ceil(H/S)+3;A=new Float32Array(gw*gh);B=new Float32Array(gw*gh);off=document.createElement('canvas');off.width=gw;off.height=gh;oc=off.getContext('2d');img=oc.createImageData(gw,gh);D=new Float32Array(gw*gh);const E=9;for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const d=Math.min(x,y,gw-1-x,gh-1-y);D[y*gw+x]=d>=E?1:.8+.2*Math.sin(Math.PI/2*d/E)};gap=W<500?15:18;paintTheme()};
 const paintTheme=()=>{ink=hex(getComputedStyle(root).getPropertyValue('--blue'));dark=root.dataset.theme==='dark';render()};
-const step=()=>{let e=0;for(let y=1;y<gh-1;y++){let i=y*gw+1;for(let x=1;x<gw-1;x++,i++){let v=(A[i-1]+A[i+1]+A[i-gw]+A[i+gw])*.5-B[i];v*=.972;B[i]=v;e+=v<0?-v:v}}const t=A;A=B;B=t;return e/(gw*gh)};
+const step=()=>{let e=0;for(let y=1;y<gh-1;y++){let i=y*gw+1;for(let x=1;x<gw-1;x++,i++){let v=(A[i-1]+A[i+1]+A[i-gw]+A[i+gw])*.5-B[i];v*=.972*D[i];B[i]=v;e+=v<0?-v:v}}const t=A;A=B;B=t;return e/(gw*gh)};
 const render=()=>{if(!A)return;cx.clearRect(0,0,W,H);const d=img.data,[r,g,b]=ink;
  for(let y=1;y<gh-1;y++){for(let x=1;x<gw-1;x++){const i=y*gw+x,k=i*4,sl=(A[i+1]-A[i-1])+(A[i+gw]-A[i-gw]);
   if(sl>0){d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=Math.min(dark?120:150,sl*26)}else{d[k]=255;d[k+1]=255;d[k+2]=255;d[k+3]=Math.min(dark?90:230,-sl*(dark?16:34))}}}
  oc.putImageData(img,0,0);cx.imageSmoothingEnabled=true;cx.drawImage(off,-S*1.5,-S*1.5,gw*S,gh*S);
- for(let l=0;l<LV;l++)paths[l]=new Path2D();
- for(let n=0;n<dots.length;n+=3){const x0=dots[n],y0=dots[n+1],i=dots[n+2],h=A[i],sx=A[i+1]-A[i-1],sy=A[i+gw]-A[i-gw];let m=(h<0?-h:h)*.09+Math.sqrt(sx*sx+sy*sy)*.07;if(m>1)m=1;const len=3+m*6,x=x0+sx*2.4,y=y0+sy*2.4,p=paths[Math.min(LV-1,(m*LV)|0)];p.moveTo(x,y-len/2);p.lineTo(x+sx*.5,y+len/2)}
  cx.strokeStyle=`rgb(${r},${g},${b})`;cx.lineCap='round';
- for(let l=0;l<LV;l++){const m=(l+.5)/LV;cx.globalAlpha=.1+m*.5;cx.lineWidth=1.2+m*1.1;cx.stroke(paths[l])}
+ for(let j=0;j*gap<H+gap;j++){const y0=j*gap+gap/2;for(let q=0;q*gap<W+gap;q++){const x0=q*gap+(j%2?gap/2:0),gx=Math.min(gw-2,Math.max(1,Math.round(x0/S+1.5))),gy=Math.min(gh-2,Math.max(1,Math.round(y0/S+1.5))),i=gy*gw+gx,h=A[i],sx=A[i+1]-A[i-1],sy=A[i+gw]-A[i-gw],m=Math.min(1,Math.abs(h)*.09+Math.hypot(sx,sy)*.07),x=x0+sx*2.4,y=y0+sy*2.4,len=3+m*6;
+  cx.globalAlpha=.1+m*.5;cx.lineWidth=1.2+m*1.1;cx.beginPath();cx.moveTo(x,y-len/2);cx.lineTo(x+sx*.5,y+len/2);cx.stroke()}}
  cx.globalAlpha=1};
 const loop=()=>{const e=step();render();if(e>.004||performance.now()-live<250)raf=requestAnimationFrame(loop);else{A.fill(0);B.fill(0);render();raf=0}};
 const drop=(px,py,str,rad)=>{if(!A)return;const cgx=px/S+1.5,cgy=py/S+1.5,R=Math.ceil(rad);for(let y=-R;y<=R;y++)for(let x=-R;x<=R;x++){const dd=Math.hypot(x,y);if(dd>rad)continue;const gx=Math.round(cgx+x),gy=Math.round(cgy+y);if(gx<1||gy<1||gx>=gw-1||gy>=gh-1)continue;A[gy*gw+gx]+=str*(.5+.5*Math.cos(Math.PI*dd/rad))}live=performance.now();if(!raf&&!reduce)raf=requestAnimationFrame(loop)};
@@ -680,18 +679,22 @@ if(!reduce)addEventListener('pointermove',e=>{if(e.pointerType==='mouse')tilt(e.
 const v1=$('#vloop'),v2=$('#vloop2'),vh=$('#vhi'),bb=$('#bubble');
 let vCur=v1,vNxt=v2,greeting=false,avLive=true,handing=false;
 const vplay=v=>{const p=v.play();if(p)p.catch(()=>{})};
-const handOver=()=>{handing=true;vNxt.currentTime=0;vplay(vNxt);
+const handOver=()=>{if(!vNxt.currentSrc&&vNxt.dataset.src){vNxt.src=vNxt.dataset.src;delete vNxt.dataset.src}handing=true;vNxt.currentTime=0;vplay(vNxt);
  const show=()=>{vNxt.classList.add('on');vCur.classList.remove('on');const old=vCur;setTimeout(()=>{old.pause();try{old.currentTime=0}catch(e){}handing=false},140);[vCur,vNxt]=[vNxt,vCur]};
  if(vNxt.requestVideoFrameCallback)vNxt.requestVideoFrameCallback(show);else setTimeout(show,30)};
 const watch=()=>{if(!avLive||greeting)return;const d=vCur.duration;if(d&&!handing&&d-vCur.currentTime<0.1)handOver();
  if(vCur.requestVideoFrameCallback)vCur.requestVideoFrameCallback(watch);else requestAnimationFrame(watch)};
 const startLoop=()=>{greeting=false;ava.classList.remove('hello');bb.classList.remove('on');if(!avLive)return;vplay(vCur);watch()};
 vh.addEventListener('ended',startLoop);
-{let n=0;try{n=+(localStorage.getItem('visits')||0);localStorage.setItem('visits',n+1)}catch(e){}
+{const arm=()=>{if(v2.dataset.src){v2.src=v2.dataset.src;delete v2.dataset.src;v2.preload='auto';v2.load()}};
+ v1.addEventListener('playing',()=>setTimeout(arm,1500),{once:true});
+ /* every visit: wave and "Hey, welcome in." (the note shows only while he speaks), sunglasses on and off, then the loop */
+ vh.addEventListener('timeupdate',()=>{const t=vh.currentTime;bb.classList.toggle('on',t>1.1&&t<3.5)});
  if(reduce){avLive=false}
- else if(n===0){greeting=true;ava.classList.add('hello');bb.textContent='Hey, welcome in.';setTimeout(()=>bb.classList.add('on'),400);vh.currentTime=0;const p=vh.play();if(p)p.catch(startLoop)}
- else startLoop();
- new IntersectionObserver(es=>{if(reduce)return;avLive=es[0].isIntersecting;if(avLive){if(!greeting){vplay(vCur);watch()}}else{vCur.pause();if(greeting){vh.pause()}}},{rootMargin:'60px'}).observe(ava)}
+ else{greeting=true;ava.classList.add('hello');bb.textContent='Hey, welcome in.';const p=vh.play();if(p)p.catch(e=>{if(!(e&&e.name==='AbortError'))startLoop()})}
+ /* safety net: if the intro hasn't moved after a few seconds, retry once, then go straight to the loop */
+ {let last=-1,still=0;const dog=setInterval(()=>{if(!greeting){clearInterval(dog);return}if(document.hidden)return;const t=vh.currentTime;if(t===last){still++;if(still===2){const p=vh.play();if(p)p.catch(()=>{})}if(still>=4){clearInterval(dog);vh.pause();startLoop()}}else{still=0}last=t},1000)}
+ new IntersectionObserver(es=>{if(reduce)return;avLive=es[0].isIntersecting;if(avLive){if(greeting){const p=vh.play();if(p)p.catch(()=>{})}else{vplay(vCur);watch()}}else{vCur.pause();if(greeting)vh.pause()}},{rootMargin:'60px'}).observe(ava)}
 
 /* local time in Kolkata */
 const clock=()=>{try{const d=new Date(),t=new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(d).toUpperCase(),h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:'Asia/Kolkata'}).format(d);$('#clock').textContent='Kolkata · '+t+' IST';$('#pctime').textContent=t+' in Kolkata right now';$('#greet').textContent=h<5?'Up late in Kolkata, or early':h<12?'Good morning from Kolkata':h<17?'Good afternoon from Kolkata':h<21?'Good evening from Kolkata':'Good night from Kolkata'}catch(e){}};clock();setInterval(clock,30000);
@@ -814,9 +817,9 @@ if(!reduce)setInterval(()=>{if(document.hidden)return;const cur=rot.textContent;
 else setInterval(()=>{ri=(ri+1)%ROT.length;rot.textContent=ROT[ri]},3600);
 
 /* site views: counted once per visit with the free Abacus counter, shown beside the name */
-(async()=>{const box=$('#views'),out=$('#vcount');let counted=false;try{counted=!!sessionStorage.getItem('mmCounted')}catch(e){}
+(window.requestIdleCallback||(f=>setTimeout(f,1200)))(async()=>{const box=$('#views'),out=$('#vcount');let counted=false;try{counted=!!sessionStorage.getItem('mmCounted')}catch(e){}
  try{const r=await fetch(`https://abacus.jasoncameron.dev/${counted?'get':'hit'}/md-mojahid-code/site-views`,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();const v=+j.value;if(!isFinite(v))throw 0;try{sessionStorage.setItem('mmCounted','1')}catch(e){}
-  box.hidden=false;if(reduce){out.textContent=v.toLocaleString('en-US');return}const t0=performance.now(),D=900;const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);out.textContent=Math.round(v*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){box.hidden=true}})();
+  box.hidden=false;if(reduce){out.textContent=v.toLocaleString('en-US');return}const t0=performance.now(),D=900;const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);out.textContent=Math.round(v*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}catch(e){box.hidden=true}},{timeout:3000});
 }
 </script>
 </body>
