@@ -27,8 +27,9 @@ const popover = (name, box, button) => {
 
 /* ---------- going places ---------- */
 export const go = (url) => hide(() => {
-  const u = new URL(url, location.href), here = u.pathname === location.pathname, el = here && u.hash && document.getElementById(u.hash.slice(1));
-  if (el) { history.replaceState(history.state, '', u.hash === '#home' ? u.pathname : u.hash); if (u.hash === '#home') scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } else location.href = u.href;
+  // DATA.away: a one-page copy hosted elsewhere, where the other pages are opened on the real site
+  const u = new URL(DATA.away ? url.replace(/^\/(?=#)/, '') : url, location.href), here = u.pathname === location.pathname, el = here && u.hash && document.getElementById(u.hash.slice(1));
+  if (el) { history.replaceState(history.state, '', u.hash === '#home' ? u.pathname : u.hash); if (u.hash === '#home') scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); } else if (DATA.away) window.open(DATA.site + u.pathname + u.hash, '_blank', 'noopener'); else location.href = u.href;
 });
 
 const vcard = () => {
@@ -168,7 +169,7 @@ export const chrome = () => {
 
 /*
  * Slow phones get a lighter page. While somebody scrolls, the time between frames is measured; if most of them come late,
- * glass turns solid and the pictures stop drifting. The answer is kept, so the next visit starts light.
+ * glass turns solid and the pictures stop drifting. The answer is kept for a week, so the next visit starts light.
  */
 export const watchSpeed = () => {
   if (root.classList.contains('lite')) return;
@@ -176,7 +177,7 @@ export const watchSpeed = () => {
   const tick = (t) => {
     if (t0) { const d = t - t0; if (d < 200) { n++; if (d > 25) late++; } }
     t0 = t;
-    if (n >= 90) { if (late / n > 0.4) { root.classList.add('lite'); store.set('lite', '1'); removeEventListener('scroll', go2); } n = late = 0; }
+    if (n >= 90) { if (late / n > 0.4) { root.classList.add('lite'); store.set('lite', Date.now()); removeEventListener('scroll', go2); } n = late = 0; }
     if (t < end && !root.classList.contains('lite')) requestAnimationFrame(tick); else { on = false; t0 = 0; }
   };
   const go2 = () => { end = performance.now() + 120; if (!on) { on = true; requestAnimationFrame(tick); } };

@@ -403,7 +403,7 @@ kbd{font:500 11px var(--sans);border:1px solid var(--line);border-radius:6px;pad
   .sbtn kbd{display:block;margin-left:auto;color:var(--mute)}
   .menu{display:none}
 
-  .plate.first img{height:clamp(120px,21vh,260px);object-position:22% 46%!important}
+  .plate.first img{height:clamp(108px,19.5vh,260px);object-position:22% 46%!important}
   .plate img{height:clamp(190px,17vw,270px)}
   .intro{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);grid-template-areas:"plate plate" "side hero" "figs figs"}
   .plate.first{grid-area:plate}
@@ -420,10 +420,10 @@ kbd{font:500 11px var(--sans);border:1px solid var(--line);border-radius:6px;pad
   .links{display:grid;grid-template-columns:1fr 1fr;padding:1.1rem 1.5rem 1.3rem var(--px);gap:8px}
   .links .btn{min-height:42px;padding:0 13px;font-size:.96rem;justify-content:flex-start}
   .hero .in{height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.8rem,5vh,3.4rem) var(--px) clamp(1.8rem,5vh,3.4rem) 3.4rem}
-  .hero h2{font-size:clamp(2.9rem,min(5.1vw,9.2vh),4.9rem);line-height:.99;letter-spacing:-.022em;max-width:12.5ch}
-  .hero p{font-size:1.1rem;line-height:1.6;margin-top:1.3rem}
+  .hero h2{font-size:clamp(2.9rem,min(5.1vw,8.8vh),4.9rem);line-height:.99;letter-spacing:-.022em;max-width:12.5ch}
+  .hero p{font-size:1.1rem;line-height:1.6;margin-top:clamp(.9rem,2.6vh,1.3rem);max-width:61ch}
   .hero p+p{margin-top:.7rem}
-  .hero .cta{margin-top:1.8rem}
+  .hero .cta{margin-top:clamp(1.2rem,3.6vh,1.8rem)}
   .figs div,.figs div:nth-child(odd){padding:1.7rem 1.5rem 1.6rem 2rem}
   .figs div:first-child{padding-left:var(--px)}
   .figs dt{font-size:clamp(1.5rem,2.5vw,2.5rem)}
@@ -438,8 +438,8 @@ kbd{font:500 11px var(--sans);border:1px solid var(--line);border-radius:6px;pad
   .feat p{font-size:1.06rem}
   .feat .r{font-size:1.25rem;margin-top:1rem}
   .feat-p{padding:3rem 0 0 1.5rem}
-  .feat-p img{box-shadow:0 30px 60px -30px rgba(8,26,85,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .feat:hover .feat-p img{transform:translate(-8px,-6px)}
+  .feat-p img{box-shadow:0 30px 60px -30px rgba(8,26,85,.5);transform-origin:100% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .feat:hover .feat-p img{transform:scale(1.018)}
   .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .item{grid-template-columns:minmax(0,1fr);align-content:start;padding:0 0 1.8rem;border-right:1px solid var(--line)}
   .item:last-child{border-right:0}

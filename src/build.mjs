@@ -73,7 +73,7 @@ const url = (p) => `/work/${p.id}/`;
 /* ---------- the frame of every page ---------- */
 const NAV = [['home', 'Home', 'Profile', 'home'], ['work', 'Automations', PROJECTS.length + ' projects', 'work'], ['process', 'Process', '49 pages', 'doc'], ['experience', 'Experience', ROLES.length + ' roles', 'bag'], ['contact', 'Contact', 'Say hello', 'mail']];
 const data = JSON.stringify({ site: SITE, email: EMAIL, linkedin: LINKEDIN, github: GITHUB, projects: PROJECTS.map((p) => ({ id: p.id, title: p.title, short: p.short, repo: p.repo || '', words: [...p.tools, p.where, p.status, p.lead, ...p.steps.map((s) => s[0]), ...p.log.map((l) => l[0])].join(' ') })) }).replace(/</g, '\\u003c');
-const early = "try{var t=localStorage.getItem('themePref')||'light',r=document.documentElement;if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';var c=navigator.connection;if((navigator.deviceMemory||8)<=2||localStorage.getItem('lite')==='1'||(c&&c.saveData))r.classList.add('lite')}catch(e){}";
+const early = "try{var t=localStorage.getItem('themePref')||'light',r=document.documentElement;if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}";
 
 const sizes = {};
 const page = ({ file, title, desc, image, main, kind = 'website', extra = '', preload = '', robots = '', at = '' }) => {
