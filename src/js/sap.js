@@ -19,7 +19,7 @@ export const sapDemo = (box) => {
   const field = (n) => $(`[data-in="${n}"]`, form);
   const clear = () => { $$('output', form).forEach((o) => { o.textContent = ''; }); form.classList.remove('on', 'done'); $$('tr', body).forEach((r) => r.classList.remove('at', 'ok', 'no')); };
   const tell = (t, kind = '') => { say.textContent = t; say.className = 'say ' + kind; };
-  const paint = () => { body.innerHTML = rows.map((r, i) => `<tr><td>${r.k}</td><td>${r.a}</td><td class="wd">${r.t}</td><td class="n">${r.d || r.k !== '50' ? `<input inputmode="decimal" aria-label="Debit, row ${i + 1}" data-i="${i}" data-f="d" value="${money(r.d)}">` : ''}</td><td class="n">${r.k === '50' ? `<input inputmode="decimal" aria-label="Credit, row ${i + 1}" data-i="${i}" data-f="c" value="${money(r.c)}">` : ''}</td><td class="dt">${r.dt}</td></tr>`).join(''); };
+  const paint = () => { body.innerHTML = rows.map((r, i) => `<tr><td>${r.k}</td><td>${r.a}</td><td class="wd">${r.t}</td><td class="n">${r.d || r.k !== '50' ? `<input inputmode="decimal" aria-label="Debit, row ${i + 1}" data-i="${i}" data-f="d" value="${money(r.d)}">` : ''}</td><td class="n">${r.k === '50' ? `<input inputmode="decimal" aria-label="Credit, row ${i + 1}" data-i="${i}" data-f="c" value="${money(r.c)}">` : ''}</td><td class="dt">${r.dt.slice(0, 5)}<span class="yr">${r.dt.slice(5)}</span></td></tr>`).join(''); };
   const reset = () => { run++; rows = START.rows.map((r) => ({ ...r })); period.value = START.period; swapB.setAttribute('aria-pressed', 'false'); paint(); clear(); tell('Change an amount or the period, then run it.'); runB.disabled = false; };
 
   // the date the macro would use, or what is wrong with it

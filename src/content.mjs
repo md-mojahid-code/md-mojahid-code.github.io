@@ -5,24 +5,15 @@ export const EMAIL = 'syedmojahid523@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/md-mojahid-code';
 export const GITHUB = 'https://github.com/md-mojahid-code';
 
-export const FIGURES = [
-  ['30 → 2 min', 'a day, typing journals into SAP'],
-  ['6–8 h → 30 min', 'period-end journal prep'],
-  ['5 built', 'automations, with a sixth on the way'],
-  ['49 pages', 'of process reference written']
-];
-
 export const PROJECTS = [
   {
     id: 'ic-invoice-desk', old: ['ic-tracker'], menu: 'IC Invoice Desk',
     title: 'IC Invoice Desk',
     lead: 'It chases missing intercompany invoices, so I only decide what a script should not.',
     short: 'Missing intercompany invoices were chased by email and checked by eye, in the busiest week of the close.',
-    where: 'Genpact', status: 'In testing', tools: ['Google Apps Script', 'Google Sheets', 'Gmail', 'Drive'], tags: ['gas'],
+    where: 'Genpact', made: 'A web app in Google Apps Script, in testing at Genpact.', tools: ['Google Apps Script', 'Google Sheets', 'Gmail', 'Drive'], status: 'In testing',
     result: 'One paste a day, the rest runs itself',
-    stats: [['1 paste', 'a day is what is left to do by hand'], ['8 steps', 'each with its own on and off switch'], ['0 emails', 'sent twice, even if a run is cut off']],
     repo: 'ic-invoice-desk', demo: '/demo/ic-invoice-desk/',
-    shot: { name: 'ic-invoice-desk', alt: 'The overview of IC Invoice Desk: what needs a decision, where every invoice is, and four companies with their open invoices' },
     problem: [
       'Companies of one group invoice each other. Now and then an invoice is in the other company’s books but not in ours. Someone has to ask for the PDF, send it to accounts payable, follow the ticket, and notice when SAP finally shows it as booked.',
       'The daily SAP list mixes new invoices with the ones already chased, and the PDFs arrive named by a number. I matched them by eye, in the last week of the month, when there is no time for it.'
@@ -54,9 +45,9 @@ export const PROJECTS = [
     title: 'SAP journal poster',
     lead: 'Journals go from an Excel sheet into SAP in one click, and stop on the screen for a person to approve.',
     short: 'Recurring journals were typed into SAP line by line, about seven a day.',
-    where: 'Genpact', status: 'In use', tools: ['Excel VBA', 'SAP GUI scripting', 'SAP F-02'], tags: ['vba'],
+    where: 'Genpact', made: 'An Excel macro, in use at Genpact.', tools: ['Excel VBA', 'SAP GUI scripting', 'SAP F-02'], status: 'In use',
+    time: { rows: [['By hand', '30 minutes a day', 1], ['Now', '2 minutes', 1 / 15]], note: 'Drawn to scale, by my own estimate.' },
     result: '30 minutes of typing became two',
-    stats: [['30 → 2 min', 'of typing a day, by my own estimate'], ['1 click', 'for each document'], ['0 posted', 'without a person looking']],
     repo: 'sap-journal-poster',
     problem: [
       'Card settlements, bank fees and other recurring entries were posted by hand in SAP transaction F-02: open the screen, fill in the header, then type each line with its posting key, account and amount.',
@@ -86,9 +77,8 @@ export const PROJECTS = [
     title: 'Bank statement standardiser',
     lead: 'Statements of every bank become one list, without repeats, and the balance has to be right.',
     short: 'Statements from several banks arrive in different shapes every morning.',
-    where: 'Genpact', status: 'In progress', wip: true, tools: ['Google Sheets', 'Google Apps Script'], tags: ['gas'],
+    where: 'Genpact', made: 'A Google Sheet with Apps Script, in progress at Genpact.', tools: ['Google Sheets', 'Google Apps Script'], status: 'In progress',
     result: 'Any bank in, one list out',
-    stats: [['Any bank', 'described in one row of settings'], ['0 repeats', 'when a file overlaps the last one'], ['To the cent', 'or the bank waits']],
     repo: 'bank-statement-standardiser',
     problem: [
       'Every morning the statement of each bank is opened and copied into a shared cash file. One bank uses commas, another spaces. One starts with today, another with the first of the month.',
@@ -118,9 +108,9 @@ export const PROJECTS = [
     title: 'Three-part close suite',
     lead: 'Statements fill the cashbook, the cashbook feeds the reconciliations, and the journals write themselves.',
     short: 'Cashbooks, reconciliations and journals were rebuilt by hand every day.',
-    where: 'TCS', status: 'Delivered', tools: ['Power Query', 'Excel'], tags: ['pq'],
+    where: 'TCS', made: 'Power Query in Excel, delivered at TCS.', tools: ['Power Query', 'Excel'], status: 'Delivered',
+    time: { rows: [['By hand', '6 to 8 hours on a clearing day', 1, 0.75], ['Now', 'under 30 minutes', 1 / 16]], note: 'Drawn to scale. The lighter part is the gap between six and eight hours.' },
     result: '6–8 hours became under 30 minutes',
-    stats: [['1–2 h', 'saved per bank account, every day'], ['2–4 h', 'of daily rebuilding gone'], ['< 30 min', 'period-end journals, from 6–8 h']],
     problem: [
       'For 2 entities, 4 cashbooks and 4 bank accounts, statement lines were typed into the cashbook by hand every day. Each reconciliation was then rebuilt from a blank file, which took 2 to 4 hours.',
       'Journals were picked out, sorted and formatted for the ERP by hand too. On period-end clearing days the pile took 6 to 8 hours.'
@@ -195,7 +185,7 @@ export const EXAMPLES = {
 
 export const ROLES = [
   {
-    title: 'Senior Associate, Record to Report', at: 'Genpact', when: 'Mar 2026 – now', open: true,
+    title: 'Senior Associate, Record to Report', at: 'Genpact', when: 'March 2026 to now',
     parts: [
       ['Since September 2026, for a multinational client', [
         'Daily reconciliation of 16 bank accounts in several currencies, intercompany reconciliation, recurring journals and VAT reports in SAP.',
@@ -206,29 +196,27 @@ export const ROLES = [
         'Prepaid accounting from start to end: set-up, amortisation, reclassification and renewal accruals.',
         'Took on day-to-day coordination of US general accounting within a month of joining.'
       ]]
-    ],
-    chips: ['SAP FI', 'BlackLine', 'Bank recs', 'Intercompany', 'Excel VBA', 'Apps Script']
+    ]
   },
   {
-    title: 'Process Associate', at: 'Tata Consultancy Services', when: 'Jun 2024 – Mar 2026',
+    title: 'Process Associate', at: 'Tata Consultancy Services', when: 'June 2024 to March 2026',
     parts: [['', [
       'General ledger for 2 entities, 4 cashbooks and 4 bank accounts: daily bank reconciliations, accruals, month-end and year-end close.',
       'Quarterly balance sheet flux analysis, and manual journals with payables and receivables.',
       'Built the three-part Power Query close suite.'
-    ]]],
-    chips: ['Power Query', 'Oracle', 'Flux analysis', 'Bank recs']
+    ]]]
   }
 ];
 
 export const EDUCATION = [
-  { title: 'Master of Commerce', at: 'BBMKU, Dhanbad', when: '2024 – 2026', grade: 'Grade A', college: 'Raja Shiv Prasad College, Jharia' },
-  { title: 'Bachelor of Commerce (Honours)', at: 'BBMKU, Dhanbad', when: '2020 – 2023', grade: 'Grade A', college: 'P.K. Roy Memorial College, Dhanbad' }
+  { title: 'Master of Commerce', at: 'BBMKU, Dhanbad', when: '2024 to 2026', grade: 'Grade A', college: 'Raja Shiv Prasad College, Jharia' },
+  { title: 'Bachelor of Commerce (Honours)', at: 'BBMKU, Dhanbad', when: '2020 to 2023', grade: 'Grade A', college: 'P.K. Roy Memorial College, Dhanbad' }
 ];
 
 export const TOOLKIT = [
   ['Finance', ['Record to Report', 'Month-end close', 'Bank recs', 'Intercompany', 'Accruals', 'Prepaids', 'Flux analysis', 'SOX controls']],
   ['Systems', ['SAP FI', 'BlackLine', 'Oracle', 'ServiceNow', 'Smartsheet']],
-  ['Automation', [['Excel VBA', 'vba'], 'SAP GUI scripting', ['Power Query', 'pq'], ['Google Apps Script', 'gas'], 'Google Sheets']]
+  ['Automation', [['Excel VBA', 'sap-journal-poster'], 'SAP GUI scripting', ['Power Query', 'close-suite'], ['Google Apps Script', 'ic-invoice-desk'], 'Google Sheets']]
 ];
 
 // The resume says the same in fewer words, so it stays on one page at a readable size

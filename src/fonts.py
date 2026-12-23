@@ -1,26 +1,27 @@
-"""Cuts the three fonts down to the characters and weights the site uses.
-   npm i @fontsource-variable/inter @fontsource-variable/newsreader @fontsource-variable/doto
-   python3 src/fonts.py <node_modules folder>     (all three fonts are under the SIL Open Font License)"""
-import io, os, sys
+"""Cuts the site's two fonts from Commissioner (SIL Open Font License), so a visitor downloads only what the pages use.
+
+  pip install fonttools brotli && npm i @fontsource-variable/commissioner
+  python3 src/fonts.py node_modules/@fontsource-variable/commissioner/files/commissioner-latin-full-normal.woff2
+
+commissioner-display.woff2  the headlines: one weight, with the flared, engraved-looking stroke ends
+commissioner.woff2          everything else: weights 400 to 700, plain stroke ends
+"""
+import io, os, string, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
-SRC = os.path.join(sys.argv[1], '@fontsource-variable')
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'fonts')
-TEXT = ''.join(chr(c) for c in range(0x20, 0x7f)) + '\u00a0©·×–—‘’“”…•→←↑↓é&€£'
+src, out = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'fonts')
+TEXT = string.ascii_letters + string.digits + string.punctuation + ' \u00a0–—‘’“”…·×−≤≥€£©éèüöäß²'
+os.makedirs(out, exist_ok=True)
 
 
-def make(path, limits, name, chars, features):
-    font = instancer.instantiateVariableFont(TTFont(os.path.join(SRC, path)), limits)
-    raw = io.BytesIO(); font.flavor = None; font.save(raw); raw.seek(0)      # a fresh read, or the subsetter trips over the cut axes
-    font = TTFont(raw)
-    opt = subset.Options(); opt.flavor, opt.layout_features, opt.hinting, opt.name_IDs = 'woff2', features, False, [1, 2]
-    cut = subset.Subsetter(opt); cut.populate(text=chars); cut.subset(font)
-    font.flavor = 'woff2'; font.save(os.path.join(OUT, name))
-    print(name, os.path.getsize(os.path.join(OUT, name)) // 1024, 'KB')
+def cut(name, axes, features):
+    font = instancer.instantiateVariableFont(TTFont(src), axes)
+    o = subset.Options(); o.flavor = 'woff2'; o.layout_features = features; o.hinting = False; o.desubroutinize = True; o.name_IDs = [1, 2, 13, 14]
+    s = subset.Subsetter(o); s.populate(text=TEXT); s.subset(font)
+    file = os.path.join(out, name); subset.save_font(font, file, o); print(name, os.path.getsize(file) // 1024, 'KB')
 
 
-make('inter/files/inter-latin-wght-normal.woff2', {'wght': (400, 600)}, 'inter.woff2', TEXT, ['kern', 'liga', 'calt', 'tnum', 'ccmp', 'mark'])
-make('newsreader/files/newsreader-latin-standard-normal.woff2', {'wght': (400, 500), 'opsz': (14, 72)}, 'newsreader.woff2', TEXT, ['kern', 'liga', 'ccmp', 'mark', 'lnum', 'tnum'])
-make('doto/files/doto-latin-wght-normal.woff2', {'wght': 800}, 'doto.woff2', ''.join(chr(c) for c in range(0x30, 0x3a)) + ' .,&-ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', ['kern'])
+cut('commissioner-display.woff2', {'wght': 800, 'FLAR': 100, 'VOLM': 100, 'slnt': 0}, ['kern', 'liga', 'mark', 'ccmp', 'locl'])
+cut('commissioner.woff2', {'wght': (400, 700), 'FLAR': 0, 'VOLM': 0, 'slnt': 0}, ['kern', 'liga', 'mark', 'ccmp', 'locl', 'tnum', 'lnum', 'case'])

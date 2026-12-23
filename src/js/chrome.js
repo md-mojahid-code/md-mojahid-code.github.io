@@ -58,22 +58,21 @@ export const isOpen = async (repo) => {
 const codeLinks = () => $$('[data-repo]').forEach(async (a) => { if (await isOpen(a.dataset.repo)) { a.hidden = false; $$('[data-soon]').forEach((x) => { x.hidden = true; }); } });
 
 /* ---------- search ---------- */
-const ICON = { page: '<path d="M7 17 17 7M8 7h9v9"/>', work: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', play: '<path d="M8 5v14l11-7z"/>', code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>', act: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>', link: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>' };
 const out = (u) => () => window.open(u, '_blank', 'noopener');
 const ITEMS = [
-  ...DATA.projects.map((p) => ({ t: p.title, d: p.short, g: 'Projects', i: 'work', k: 'Project', s: p.words, run: () => go('/work/' + p.id + '/') })),
-  { t: 'Click through IC Invoice Desk', d: 'The real tool with invented data, best on a laptop', g: 'Try it', i: 'play', k: 'Demo', s: 'live demo intercompany', run: () => go('/demo/ic-invoice-desk/') },
-  { t: 'Run the SAP macro', d: 'Watch a journal being checked and typed in', g: 'Try it', i: 'play', k: 'Demo', s: 'debit credit balance journal', run: () => go('/work/sap-journal-poster/#try') },
-  { t: 'Read a bank statement', d: 'Three banks in, one list out', g: 'Try it', i: 'play', k: 'Demo', s: 'csv parse standard bank', run: () => go('/work/bank-statement-standardiser/#try') },
-  ...[['#home', 'Home', 'Introduction and profile'], ['#work', 'Automations', 'What I have built and what it does'], ['#process', 'Process', 'How I document a close'], ['#experience', 'Experience', 'Roles, education and toolkit'], ['#contact', 'Contact', 'Email, LinkedIn, GitHub, contact card']].map(([h, t, d]) => ({ t, d, g: 'Pages', i: 'page', k: 'Section', run: () => go('/' + h) })),
-  { t: 'Resume', d: 'One page, ready to print or save as PDF', g: 'Pages', i: 'page', k: 'Page', s: 'cv', run: () => go('/resume/') },
-  ...DATA.projects.filter((p) => p.repo).map((p) => ({ t: 'Code: ' + p.title, d: 'github.com/md-mojahid-code/' + p.repo, g: 'Code', i: 'code', k: 'GitHub', repo: p.repo, run: out(DATA.github + '/' + p.repo) })),
-  { t: 'Copy email address', d: DATA.email, g: 'Actions', i: 'act', k: 'Action', run: () => hide(act.copy) },
-  { t: 'Save contact card', d: 'Adds me to your phone contacts', g: 'Actions', i: 'act', k: 'Action', run: () => hide(vcard) },
-  { t: 'Share this page', d: 'Send the link to someone', g: 'Actions', i: 'act', k: 'Action', run: () => hide(share) },
-  { t: 'Switch light or dark theme', d: 'Also on the T key', g: 'Actions', i: 'act', k: 'Action', run: () => hide(flip) },
-  { t: 'Open LinkedIn', d: 'linkedin.com/in/md-mojahid-code', g: 'Links', i: 'link', k: 'Link', run: out(DATA.linkedin) },
-  { t: 'Open GitHub', d: 'github.com/md-mojahid-code', g: 'Links', i: 'link', k: 'Link', run: out(DATA.github) }
+  ...DATA.projects.map((p) => ({ t: p.title, d: p.short, g: 'Projects', k: 'Project', s: p.words, run: () => go('/work/' + p.id + '/') })),
+  { t: 'Click through IC Invoice Desk', d: 'The real tool with invented data, best on a laptop', g: 'Try it', k: 'Demo', s: 'live demo intercompany', run: () => go('/demo/ic-invoice-desk/') },
+  { t: 'Run the SAP macro', d: 'Watch a journal being checked and typed in', g: 'Try it', k: 'Demo', s: 'debit credit balance journal', run: () => go('/work/sap-journal-poster/#try') },
+  { t: 'Read a bank statement', d: 'Three banks in, one list out', g: 'Try it', k: 'Demo', s: 'csv parse standard bank', run: () => go('/work/bank-statement-standardiser/#try') },
+  ...[['#home', 'Home', 'Introduction and profile'], ['#work', 'Automations', 'What I have built and what it does'], ['#process', 'Process', 'How I document a close'], ['#experience', 'Experience', 'Roles, education and toolkit'], ['#contact', 'Contact', 'Email, LinkedIn, GitHub, contact card']].map(([h, t, d]) => ({ t, d, g: 'Pages', k: 'Section', run: () => go('/' + h) })),
+  { t: 'Resume', d: 'One page, ready to print or save as PDF', g: 'Pages', k: 'Page', s: 'cv', run: () => go('/resume/') },
+  ...DATA.projects.filter((p) => p.repo).map((p) => ({ t: 'Code: ' + p.title, d: 'github.com/md-mojahid-code/' + p.repo, g: 'Code', k: 'GitHub', repo: p.repo, run: out(DATA.github + '/' + p.repo) })),
+  { t: 'Copy email address', d: DATA.email, g: 'Actions', k: 'Action', run: () => hide(act.copy) },
+  { t: 'Save contact card', d: 'Adds me to your phone contacts', g: 'Actions', k: 'Action', run: () => hide(vcard) },
+  { t: 'Share this page', d: 'Send the link to someone', g: 'Actions', k: 'Action', run: () => hide(share) },
+  { t: 'Switch between day and night', d: 'Also on the T key', g: 'Actions', k: 'Action', run: () => hide(flip) },
+  { t: 'Open LinkedIn', d: 'linkedin.com/in/md-mojahid-code', g: 'Links', k: 'Link', run: out(DATA.linkedin) },
+  { t: 'Open GitHub', d: 'github.com/md-mojahid-code', g: 'Links', k: 'Link', run: out(DATA.github) }
 ];
 const GROUPS = ['All', 'Projects', 'Try it', 'Pages', 'Code', 'Actions', 'Links'];
 const pal = $('#pal'), q = $('#pq'), list = $('#pres');
@@ -90,10 +89,10 @@ const look = () => {
   let h = '', g = '';
   found.forEach((x, i) => {
     if (!words.length && x.g !== g) { g = x.g; h += `<li class="ph" role="presentation">${g}</li>`; }
-    h += `<li role="option" id="po${i}" data-i="${i}" aria-selected="false"><span class="pi"><svg class="ln" viewBox="0 0 24 24">${ICON[x.i]}</svg></span><span class="pt"><b>${mark(x.t, words)}</b><small>${mark(x.d, words)}</small></span><span class="pk">${x.k}</span></li>`;
+    h += `<li role="option" id="po${i}" data-i="${i}" aria-selected="false"><span class="pt"><b>${mark(x.t, words)}</b><small>${mark(x.d, words)}</small></span><span class="pk">${x.k}</span></li>`;
   });
   list.innerHTML = h || `<li class="none" role="presentation"><b>Nothing matches “${esc(text)}”</b><small>Try one of these instead</small>${['SAP', 'bank', 'invoice', 'Power Query'].map((x) => `<button type="button" data-q="${x}">${x}</button>`).join('')}</li>`;
-  list.scrollTop = 0; $('#pcount').textContent = words.length ? found.length + (found.length === 1 ? ' result' : ' results') : 'Suggested'; point(0);
+  list.scrollTop = 0; $('#pcount').textContent = words.length ? found.length + (found.length === 1 ? ' result' : ' results') : 'Everything on this site'; point(0);
 };
 const chips = () => { $('#pchips').innerHTML = GROUPS.filter((g) => g !== 'Code' || seen.size).map((g) => `<button type="button" data-g="${g}" aria-pressed="${g === group}">${g}</button>`).join(''); };
 let asked = false;
@@ -138,7 +137,7 @@ export const chrome = () => {
 
   // a drop of ink where a button is pressed, and a light tick on phones that have one
   document.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('.btn,.ib,.sbtn,.mi,.filters button,.pc-links>*,.pres li');
+    const b = e.target.closest('.btn,.ib,.mi,.pc-links>*,.pres li');
     if (!b || reduce) return;
     const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, s = document.createElement('span');
     s.className = 'ink'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
@@ -152,14 +151,13 @@ export const chrome = () => {
     const see = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) marks.forEach((m) => m.classList.toggle('act', m.dataset.sec === x.target.id)); }), { rootMargin: '-35% 0px -60% 0px' });
     [...new Set(marks.map((m) => m.dataset.sec))].forEach((id) => { const el = document.getElementById(id); if (el) see.observe(el); });
   }
-  const up = $('#totop'), far = new IntersectionObserver((es) => up.classList.toggle('on', !es[0].isIntersecting), { rootMargin: '900px 0px 0px 0px' });
-  far.observe($('#start'));
-  up.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  // clear over the picture, glass once the page moves
+  new IntersectionObserver((es) => root.classList.toggle('stuck', !es[0].isIntersecting)).observe($('#start'));
 
-  // browsers without scroll timelines get the progress line from here
+  // browsers without scroll timelines get the ring round the face from here
   if (!CSS.supports('animation-timeline: scroll()')) {
-    const line = $('.prog'); let busy = false;
-    addEventListener('scroll', () => { if (busy) return; busy = true; requestAnimationFrame(() => { busy = false; const m = root.scrollHeight - innerHeight; line.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; }); }, { passive: true });
+    const ring = $('.far'); let busy = false;
+    addEventListener('scroll', () => { if (busy) return; busy = true; requestAnimationFrame(() => { busy = false; const m = root.scrollHeight - innerHeight; ring.style.strokeDashoffset = 100 - (m > 0 ? scrollY / m : 0) * 100; }); }, { passive: true });
   }
 
   // printing opens everything that is folded
@@ -169,7 +167,7 @@ export const chrome = () => {
 
 /*
  * Slow phones get a lighter page. While somebody scrolls, the time between frames is measured; if most of them come late,
- * glass turns solid and the pictures stop drifting. The answer is kept for a week, so the next visit starts light.
+ * glass turns solid and the water gets coarser. The answer is kept for a week, so the next visit starts light.
  */
 export const watchSpeed = () => {
   if (root.classList.contains('lite')) return;

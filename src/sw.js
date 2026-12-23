@@ -2,7 +2,7 @@
 // Files with a version in their name: saved copy first. Pictures and fonts: saved copy at once, refreshed behind it.
 // Video is never touched, so playback and looping stay native.
 const CACHE = 'mm-__V__';
-const CORE = ['/', '__APP__', '/assets/fonts/inter.woff2', '/assets/fonts/newsreader.woff2', '/assets/fonts/doto.woff2', '/assets/parley-800.avif', '/assets/icon-192.png', '/assets/av-intro-first.webp', '/assets/av-loop-first.webp'];
+const CORE = ['/', '__APP__', '/assets/fonts/commissioner-display.woff2', '/assets/fonts/commissioner.woff2', '/assets/bay-p.avif', '/assets/ice-p.avif', '/assets/face.webp', '/assets/av-hello.webp', '/assets/icon-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

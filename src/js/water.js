@@ -1,66 +1,67 @@
-import { root, reduce, lite, idle, onLoad } from './util.js';
+import { $, root, reduce, lite, idle, onLoad } from './util.js';
 
 /*
- * Water behind the introduction. A small wave simulation on the processor (a few thousand cells), drawn by the
- * graphics chip in two calls: one stretched picture for the light and shade, one batch for all ink marks.
- * It sleeps until somebody touches it, and again as soon as the surface is calm. At rest the marks are a CSS background.
+ * The sea in the picture is water. Touch it and the ink itself ripples: a small wave simulation on the processor (a few
+ * thousand cells) bends the picture on the graphics chip, in one draw call. Waves stop at the beach and at the ice.
+ * It sleeps until somebody touches it, and again as soon as the surface is calm; asleep it is just the picture.
  */
-const S = 6, EDGE = 9;
-const VS1 = 'attribute vec2 q;uniform vec4 B;varying vec2 v;void main(){v=q*.5+.5;vec2 p=B.xy+v*B.zw;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);}';
-const FS1 = 'precision mediump float;varying vec2 v;uniform sampler2D T;void main(){gl_FragColor=texture2D(T,v);}';
-const VS2 = 'attribute vec2 q;attribute vec4 a;uniform vec3 R;varying vec2 v;varying vec3 h;void main(){float m=a.w,w=(1.2+m*1.1)*.5,e=w+1./R.z;vec2 d=vec2(a.z*.5,3.+m*6.);float l=length(d);vec2 u=d/l,n=vec2(-u.y,u.x),o=vec2(q.x*e,q.y*(l*.5+e));vec2 p=vec2(a.x+a.z*.25,a.y)+u*o.y+n*o.x;v=o;h=vec3(l*.5,w,.1+m*.5);gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.);}';
-const FS2 = 'precision mediump float;varying vec2 v;varying vec3 h;uniform vec3 C;uniform float P;void main(){float d=length(vec2(v.x,max(abs(v.y)-h.x,0.)))-h.y;float a=clamp(.5-d*P,0.,1.)*h.z;gl_FragColor=vec4(C*a,a);}';
+const small = innerWidth < 700, S = small ? 4 : 6, EDGE = 8, TAP = small ? 7 : 10, MOVE = small ? 1.5 : 1.9;
+// the shore, as [height, left end, right end] in shares of the whole picture, from the horizon down
+const SEA = {
+  day: { top: 0.2205, cut: [0.0967, 0.6013], shore: [[0.2205, 0.56, 1], [0.235, 0.4, 1], [0.25, 0.345, 1], [0.27, 0.297, 1], [0.3, 0.252, 1], [0.34, 0.243, 1], [0.4, 0.262, 1], [0.45, 0.274, 1], [0.48, 0.302, 1], [0.55, 0.398, 1], [0.6, 0.48, 1], [0.65, 0.588, 1], [0.7, 0.722, 1], [0.75, 0.862, 1], [0.795, 1, 1]] },
+  night: { top: 0.405, cut: [0.0389, 0.4856], shore: [[0.405, 0.332, 1], [0.64, 0.336, 1], [0.67, 0.45, 1], [0.7, 0.474, 1], [0.82, 0.474, 1], [0.845, 0.567, 1], [0.9, 0.577, 1], [0.92, 0.647, 1], [0.97, 0.662, 1], [1, 0.7, 1]] }
+};
+const VS = 'attribute vec2 q;varying vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}';
+// the slopes bend the picture and shade it a little, the crests are drawn as fine lines, like everything else in this print
+const FS = 'precision mediump float;varying vec2 v;uniform sampler2D P,H;uniform vec4 G;uniform vec2 K;uniform vec3 L;void main(){vec4 h=texture2D(H,v*G.xy+G.zw);vec2 g=(h.xy-.50196)*2.;float z=(h.z-.50196)*2.;vec3 c=texture2D(P,v+g*K).rgb;float l=dot(g,vec2(-.5,-.86));c=mix(c,L,smoothstep(.05,.7,l)*.34);c*=1.-smoothstep(.05,.7,-l)*.42;float r=(1.-smoothstep(.2,.46,length(g)/max(z,.004)))*smoothstep(.1,.24,(h.w-.50196)*2./max(z,.004));c=mix(c,L,r*smoothstep(.03,.13,z)*.92);gl_FragColor=vec4(c,1.);}';
 
 export const water = (zone) => {
-  if (reduce) return null;
-  const cv = zone.querySelector('.water');
-  let gl = null, ext, dead = false, W = 0, H = 0, dpr = 1, gw = 0, gh = 0, A, B, D, px, inst, base, cell, count = 0, stale = true;
-  let shade, marks, uB, uR, uC, uP, corner, each, raf = 0, acc = 0, last = 0, touched = 0, seen = true, late = 0, level = lite() ? 1 : 0;
+  if (reduce || !zone) return null;
+  const cv = $('.water', zone), pic = document.createElement('canvas');
+  let gl = null, dead = false, W = 0, H = 0, top = 0, gw = 0, gh = 0, A, B, D, px, stale = true, tP, tH, uG, uK, uL, mood = 'day';
+  let raf = 0, acc = 0, last = 0, touched = 0, seen = true, late = 0, level = lite() ? 1 : 0;
 
-  const program = (v, f) => {
-    const p = gl.createProgram();
-    [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([t, src]) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); });
-    gl.bindAttribLocation(p, 0, 'q'); gl.bindAttribLocation(p, 1, 'a'); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader');
-    return p;
-  };
   const boot = () => {
     if (gl || dead) return;
     try {
-      // solid, with the paper painted in: some phones show a see-through canvas as black
       gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
-      ext = gl.getExtension('ANGLE_instanced_arrays');
-      if (!ext) throw new Error('old graphics');
-      shade = program(VS1, FS1); marks = program(VS2, FS2);
-      uB = gl.getUniformLocation(shade, 'B'); uR = gl.getUniformLocation(marks, 'R'); uC = gl.getUniformLocation(marks, 'C'); uP = gl.getUniformLocation(marks, 'P');
-      corner = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, corner); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      each = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, each); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const p = gl.createProgram();
+      [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([t, src]) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); });
+      gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('shader'); gl.useProgram(p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const q = gl.getAttribLocation(p, 'q'); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
+      const tex = (unit, name) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); gl.uniform1i(gl.getUniformLocation(p, name), unit); return t; };
+      tP = tex(0, 'P'); tH = tex(1, 'H'); uG = gl.getUniformLocation(p, 'G'); uK = gl.getUniformLocation(p, 'K'); uL = gl.getUniformLocation(p, 'L');
       cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; cancelAnimationFrame(raf); raf = 0; zone.classList.remove('wet'); });
       size();
     } catch (e) { dead = true; gl = null; }
   };
 
+  // lay the canvas over the picture from the horizon down, with the very same pixels in it
   const size = () => {
-    stale = false;
-    W = zone.clientWidth; H = zone.clientHeight;
-    dpr = level ? 1 : Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+    mood = root.dataset.theme === 'dark' ? 'night' : 'day';
+    const frame = $('.scene.' + mood, zone), img = $('img', frame), sea = SEA[mood];
+    if (!img.complete || !img.naturalWidth) return false;
+    const z = zone.getBoundingClientRect(), b = frame.getBoundingClientRect(), [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100), flip = new DOMMatrix(getComputedStyle(frame).transform).a < 0;
+    const k = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k, x0 = (b.width - w) * ox, y0 = b.top - z.top + (b.height - h) * oy, part = /-p\.\w+$/.test(img.currentSrc) ? sea.cut : [0, 1];
+    top = Math.max(0, y0 + h * sea.top); W = b.width; H = z.height - top;
+    const dpr = level ? 1 : Math.min(devicePixelRatio || 1, 2);
+    cv.width = pic.width = Math.round(W * dpr); cv.height = pic.height = Math.round(H * dpr); cv.style.cssText = `top:${top}px;width:${W}px;height:${H}px`;
+    const c = pic.getContext('2d'); c.imageSmoothingQuality = 'high'; c.setTransform(flip ? -dpr : dpr, 0, 0, dpr, flip ? pic.width : 0, 0); c.drawImage(img, x0, y0 - top, w, h);
+    gl.viewport(0, 0, cv.width, cv.height); gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, pic);
     gw = Math.ceil(W / S) + 3; gh = Math.ceil(H / S) + 3;
-    A = new Float32Array(gw * gh); B = new Float32Array(gw * gh); D = new Float32Array(gw * gh); px = new Uint8Array(gw * gh * 4);
-    // the edges soak up the waves instead of throwing them back
-    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const d = Math.min(x, y, gw - 1 - x, gh - 1 - y); D[y * gw + x] = 0.972 * (d >= EDGE ? 1 : 0.8 + 0.2 * Math.sin((Math.PI / 2) * (d / EDGE))); }
-    const gap = innerWidth < 700 ? 15 : 18, at = [], ix = [];
-    for (let j = 0; j * gap < H + gap; j++) for (let q = 0; q * gap < W + gap; q++) {
-      const x = q * gap + (j % 2 ? gap / 2 : 0), y = j * gap + gap / 2;
-      at.push(x, y); ix.push(Math.min(gh - 2, Math.max(1, Math.round(y / S + 1.5))) * gw + Math.min(gw - 2, Math.max(1, Math.round(x / S + 1.5))));
+    A = new Float32Array(gw * gh); B = new Float32Array(gw * gh); D = new Float32Array(gw * gh); px = new Uint8Array(gw * gh * 4).fill(128);
+    const line = (v) => { const s = sea.shore; if (v < s[0][0] || v > s[s.length - 1][0]) return null; let i = 1; while (s[i][0] < v) i++; const p = (v - s[i - 1][0]) / (s[i][0] - s[i - 1][0]); return [s[i - 1][1] + (s[i][1] - s[i - 1][1]) * p, 1]; };
+    for (let y = 1; y < gh - 1; y++) {
+      const r = line(((y - 1) * S + top - y0) / h); if (!r) continue;
+      for (let x = 1; x < gw - 1; x++) {
+        let X = (x - 1) * S; if (flip) X = W - X; const u = part[0] + ((X - x0) / w) * (part[1] - part[0]); if (u < r[0] || u > r[1]) continue;
+        const d = Math.min(x, gw - 1 - x, gh - 1 - y); D[y * gw + x] = 0.974 * (d >= EDGE ? 1 : 0.8 + 0.2 * Math.sin((Math.PI / 2) * (d / EDGE)));      // open sides soak the waves up
+      }
     }
-    base = new Float32Array(at); cell = new Int32Array(ix); count = ix.length; inst = new Float32Array(count * 4);
-    gl.bindBuffer(gl.ARRAY_BUFFER, each); gl.bufferData(gl.ARRAY_BUFFER, inst.byteLength, gl.DYNAMIC_DRAW);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gw, gh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gw, gh, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    gl.uniform4f(uG, W / (gw * S), H / (gh * S), 1.5 / gw, 1.5 / gh); gl.uniform2f(uK, (small ? 15 : 24) / W, (small ? 15 : 24) / H); gl.uniform3f(uL, 0.984, 0.914, 0.824);
+    stale = false; return true;
   };
 
   const step = () => {
@@ -69,42 +70,19 @@ export const water = (zone) => {
     const t = A; A = B; B = t;
     return e / (gw * gh);
   };
-
   const draw = () => {
-    const night = root.dataset.theme === 'dark', r = night ? 159 : 29, g = night ? 179 : 63, b = night ? 255 : 199, top = night ? 120 : 150, white = night ? 90 : 230, k2 = night ? 16 : 34;
     for (let y = 1; y < gh - 1; y++) {
       let i = y * gw + 1, k = i * 4;
-      for (const end = i + gw - 2; i < end; i++, k += 4) {
-        const s = A[i + 1] - A[i - 1] + A[i + gw] - A[i - gw];
-        if (s > 0) { const q = Math.min(top, s * 26), f = q / 255; px[k] = r * f; px[k + 1] = g * f; px[k + 2] = b * f; px[k + 3] = q; } else px[k] = px[k + 1] = px[k + 2] = px[k + 3] = Math.min(white, -s * k2);
-      }
+      for (const end = i + gw - 2; i < end; i++, k += 4) { if (!D[i]) continue; const a = (A[i + 1] - A[i - 1]) * 15, b = (A[i + gw] - A[i - gw]) * 15, c = A[i] * 24; px[k] = a > 127 ? 255 : a < -128 ? 0 : 128 + a; px[k + 1] = b > 127 ? 255 : b < -128 ? 0 : 128 + b; px[k + 2] = c > 127 ? 255 : c < -128 ? 0 : 128 + c; const d = 48 * A[i] - 12 * (A[i - 1] + A[i + 1] + A[i - gw] + A[i + gw]); px[k + 3] = d > 127 ? 255 : d < -128 ? 0 : 128 + d; }
     }
-    for (let n = 0, j = 0, k = 0; n < count; n++, j += 2, k += 4) {
-      const i = cell[n], a = A[i], sx = A[i + 1] - A[i - 1], sy = A[i + gw] - A[i - gw];
-      inst[k] = base[j] + sx * 2.4; inst[k + 1] = base[j + 1] + sy * 2.4; inst[k + 2] = sx; inst[k + 3] = Math.min(1, Math.abs(a) * 0.09 + Math.sqrt(sx * sx + sy * sy) * 0.07);
-    }
-    // the same paper as the page behind it (--paper in site.css)
-    if (night) gl.clearColor(8 / 255, 26 / 255, 85 / 255, 1); else gl.clearColor(251 / 255, 241 / 255, 225 / 255, 1);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.useProgram(shade); gl.disableVertexAttribArray(1);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gw, gh, gl.RGBA, gl.UNSIGNED_BYTE, px);
-    gl.uniform4f(uB, (-S * 1.5) / W, (-S * 1.5) / H, (gw * S) / W, (gh * S) / H);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.useProgram(marks); gl.enableVertexAttribArray(1);
-    gl.bindBuffer(gl.ARRAY_BUFFER, each); gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst);
-    ext.vertexAttribDivisorANGLE(1, 1);
-    gl.uniform3f(uR, W, H, dpr); gl.uniform1f(uP, dpr); gl.uniform3f(uC, r / 255, g / 255, b / 255);
-    ext.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP, 0, 4, count);
-    ext.vertexAttribDivisorANGLE(1, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gw, gh, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-
-  const rest = () => { A.fill(0); B.fill(0); raf = 0; last = 0; acc = 0; zone.classList.remove('wet'); };
+  const rest = () => { if (A) { A.fill(0); B.fill(0); } raf = 0; last = 0; acc = 0; zone.classList.remove('wet'); };
   // the water moves in steps of a sixtieth of a second, so a 120 Hz phone does not work twice as hard as a 60 Hz one
   const loop = (t) => {
-    if (!seen || dead) { rest(); return; }
-    const gone = last ? t - last : 16.7;
-    acc += Math.min(50, gone); last = t;
-    // too slow for this phone: draw it at a lower resolution from now on
+    if (!seen || dead || stale) { rest(); return; }
+    const gone = last ? t - last : 16.7; acc += Math.min(50, gone); last = t;
+    // too slow for this phone: a coarser picture from now on
     late += gone > 26 ? 1 : -0.5; if (late < 0) late = 0;
     let e = 1, n = 0;
     if (late > 10 && !level) { level = 1; late = 0; const a = A, b = B; size(); A = a; B = b; n = 1; }
@@ -112,32 +90,37 @@ export const water = (zone) => {
     if (n) draw();
     if (e > 0.004 || performance.now() - touched < 250) raf = requestAnimationFrame(loop); else rest();
   };
-  const drop = (x, y, force, wide) => {
-    const cx = x / S + 1.5, cy = y / S + 1.5, R = Math.ceil(wide);
-    for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const d = Math.hypot(i, j); if (d > wide) continue; const gx = Math.round(cx + i), gy = Math.round(cy + j); if (gx < 1 || gy < 1 || gx >= gw - 1 || gy >= gh - 1) continue; A[gy * gw + gx] += force * (0.5 + 0.5 * Math.cos((Math.PI * d) / wide)); }
+  // a touch on the beach or on the ice sends a wave out from the nearest shore
+  const shore = (cx, cy) => { let best = 1e9, at = null; for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) { if (!D[y * gw + x]) continue; const d = (x - cx) ** 2 + (y - cy) ** 2; if (d < best) { best = d; at = [x, y]; } } return at; };
+  const drop = (x, y, force, wide, far) => {
+    const cx = x / S + 1, cy = (y - top) / S + 1, R = Math.ceil(wide); let hit = false;
+    for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const d = Math.hypot(i, j); if (d > wide) continue; const gx = Math.round(cx + i), gy = Math.round(cy + j), n = gy * gw + gx; if (gx < 1 || gy < 1 || gx >= gw - 1 || gy >= gh - 1 || !D[n]) continue; A[n] += force * (0.5 + 0.5 * Math.cos((Math.PI * d) / wide)); hit = true; }
+    if (!hit) { if (!far) return false; const c = shore(cx, cy); return c ? drop((c[0] - 1) * S, (c[1] - 1) * S + top, force * 0.8, wide, false) : false; }
     touched = performance.now();
     if (!raf) { draw(); zone.classList.add('wet'); last = 0; acc = 16.6; raf = requestAnimationFrame(loop); }
+    return true;
   };
-  const ready = () => { boot(); if (dead) return false; if (stale) { size(); draw(); } return seen; };
+  const ready = () => { boot(); if (dead || !gl) return false; if (stale && !size()) return false; return seen; };
 
-  let from = null, box = null;
-  const at = (e) => { box = box || zone.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top]; };
-  addEventListener('scroll', () => { box = null; }, { passive: true });
+  let from = null, at0 = null;
+  const at = (e) => { at0 = at0 || zone.getBoundingClientRect(); return [e.clientX - at0.left, e.clientY - at0.top]; };
+  addEventListener('scroll', () => { at0 = null; }, { passive: true });
   zone.addEventListener('pointerdown', (e) => {
     const [x, y] = at(e);
-    if (ready()) drop(x, y, 14, 3.4);
-    else { const r = document.createElement('i'); r.className = 'ring'; r.style.left = x + 'px'; r.style.top = y + 'px'; zone.prepend(r); setTimeout(() => r.remove(), 950); }
+    if (ready()) drop(x, y, TAP, 3.2, true);
+    else if (dead) { const r = document.createElement('i'); r.className = 'drop'; r.style.left = x + 'px'; r.style.top = y + 'px'; zone.append(r); setTimeout(() => r.remove(), 950); }
     from = [x, y];
   });
   zone.addEventListener('pointermove', (e) => {
     if (dead || !ready()) return;
-    const [x, y] = at(e), force = e.pointerType === 'mouse' ? 2.2 : 3.2;
+    const [x, y] = at(e), force = MOVE;
     if (from) { const d = Math.hypot(x - from[0], y - from[1]), n = Math.min(6, Math.floor(d / 10)); for (let k = 1; k <= n; k++) drop(from[0] + ((x - from[0]) * k) / n, from[1] + ((y - from[1]) * k) / n, force, 2.2); if (n) from = [x, y]; } else { drop(x, y, force, 2.2); from = [x, y]; }
   });
   zone.addEventListener('pointerleave', () => { from = null; });
   zone.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') from = null; });
   new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(zone);
-  new ResizeObserver(() => { box = null; if (gl) stale = true; }).observe(zone);
-  onLoad(() => setTimeout(() => idle(boot), 2600));
-  return { drop: (x, y) => ready() && drop(x, y, 14, 3.4), get level() { return level; } };
+  new ResizeObserver(() => { at0 = null; stale = true; }).observe(zone);
+  addEventListener('themed', () => { at0 = null; stale = true; });
+  onLoad(() => setTimeout(() => idle(boot), 2800));
+  return { drop: (x, y) => ready() && drop(x, y, TAP, 3.2, true), get level() { return level; } };
 };

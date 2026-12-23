@@ -1,11 +1,11 @@
 {
-  "name": "Md Mojahid · Finance automation",
+  "name": "Md Mojahid, finance automation",
   "short_name": "Md Mojahid",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#fbf1e1",
-  "theme_color": "#0b2b93",
+  "background_color": "#fae7cf",
+  "theme_color": "#fae7cf",
   "icons": [
     {
       "src": "/assets/icon-192.png",

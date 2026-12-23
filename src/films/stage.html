@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Film stage</title>
+<link rel="stylesheet" href="film.css">
+<div id="frame"></div>
+<script src="/nm/gsap/dist/gsap.min.js"></script>
+<script src="engine.js"></script>
+<script type="module">
+  const name = new URLSearchParams(location.search).get('film');
+  try { await FILM.start((await import(`./${name}.js`)).default); } catch (e) { window.BROKEN = String(e && e.stack || e); console.error(e); }
+</script>
+</html>

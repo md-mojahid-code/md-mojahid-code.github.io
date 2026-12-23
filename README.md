@@ -17,14 +17,19 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 
 - `src/content.mjs` holds every fact once, so the home page, the project pages and the resume never disagree.
 - `src/build.mjs` writes the pages. Each one carries only the styles it uses.
-- One layout for phones, tablets, laptops and large screens. On a phone, tables become cards.
-- The water behind the introduction is a small wave simulation, drawn by the graphics chip. It sleeps until somebody touches it.
+- One layout for phones, tablets, laptops and large screens, from 320 to 3440 pixels wide. On a phone, tables become cards.
+- The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
 - Works offline after the first visit.
 
+### The films
+
+Every automation has a short film: the problem, each step, the result. They are not recordings of a screen. Each film is a web page with one clock (`src/films`), so a script can ask for any moment and shoot sixty even frames a second, with motion blur when the camera moves. There is a tall cut for phones and a wide one for everything else.
+
 ```bash
-npm install
-npm run build
+npm install && npm run build                                   # the pages
+python3 src/films/render.py desk wide --out desk-wide.mp4      # one film, about four minutes
+src/films/encode.sh . desk wide ic-invoice-desk                # and its small file for the site
 ```
 
-All figures in the demos are invented. Illustrations by Yasir Noori, used with permission. Fonts: Inter, Newsreader and Doto, under the SIL Open Font License.
+All figures in the demos and films are invented. Illustrations by Yasir Noori, used with permission. Font: Commissioner by Kostas Bartsokas, under the SIL Open Font License.
