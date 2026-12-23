@@ -80,7 +80,7 @@ export const stage = () => {
   });
 
   /* ---------- from one project to the next ---------- */
-  const dress = (i, d) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); const had = acts.some((a, k) => k !== i && a.contains(document.activeElement)); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('up', k === i && d > 0); a.classList.toggle('dn', k === i && d < 0); a.inert = k !== i; }); if (had) { const b = $('.of', acts[i]); if (b) b.focus({ preventScroll: true }); } part = -1; strip(i); paint(cur < 0); dispatchEvent(new Event('tone')); };
+  const dress = (i, d) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); const had = acts.some((a, k) => k !== i && a.contains(document.activeElement)); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('fore', k === i && d > 0); a.classList.toggle('aft', k === i && d < 0); a.inert = k !== i; }); if (had) { const b = $('.of', acts[i]); if (b) b.focus({ preventScroll: true }); } part = -1; strip(i); paint(cur < 0); dispatchEvent(new Event('tone')); };
   /* ---------- the sheet that goes from one project to the next ---------- */
   const paper = (a, b, d) => {
     if (lite()) return;                       // two sheets may be in the air at once: the newest one starts the film when it lands

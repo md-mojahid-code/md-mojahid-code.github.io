@@ -1,8 +1,8 @@
 // Offline support. Pages: network first, the saved copy only when offline, so a new release shows on the next open.
 // Files with a version in their name: saved copy first. Pictures and fonts: saved copy at once, refreshed behind it.
 // Video is never touched, so playback and looping stay native.
-const CACHE = 'mm-0d38a356';
-const CORE = ['/', '/assets/app.2dc25e10.js', '/assets/fonts/commissioner-display.woff2', '/assets/fonts/commissioner.woff2', '/assets/bay-p.avif', '/assets/ice-p.avif', '/assets/face.webp', '/assets/av-hello.webp', '/assets/icon-192.png'];
+const CACHE = 'mm-cb5be3f1';
+const CORE = ['/', '/assets/app.2befb941.js', '/assets/fonts/commissioner-display.woff2', '/assets/fonts/commissioner.woff2', '/assets/bay-p.avif', '/assets/ice-p.avif', '/assets/face.webp', '/assets/av-hello.webp', '/assets/icon-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
