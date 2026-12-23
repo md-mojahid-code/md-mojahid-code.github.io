@@ -126,10 +126,10 @@ def make(film, style):
             continue
         for s in S['kick']:
             if int(s) == beat: a = t + (s - beat) * B + sw(s); drum.put(K, a, 0.88); kicks.append((a, 1))
-        if beat in S['snap']: drum.put(SN, t, 0.72, 0.05); wet.put(SN, t, 0.3); drum.put(RM, t, 0.36, -0.15)
+        if beat in S['snap']: drum.put(SN, t, 0.72 * 1.5, 0.05); wet.put(SN, t, 0.3); drum.put(RM, t, 0.36 * 1.5, -0.15)
         for h in range(S['hats'] * (2 if p == 'end' else 1)):
-            s = (h + 0.5) / S['hats'] if S['hats'] < 4 and p != 'end' else h / (S['hats'] * (2 if p == 'end' else 1)); drum.put(hat(), t + s * B + sw(beat + s), (0.4 if abs(s - 0.5) < 0.01 else 0.22) * rng.uniform(0.85, 1.1), rng.uniform(0.15, 0.4))
-        for h in range(4): drum.put(shaker(), t + h * B / 4 + sw(h / 4), (0.24, 0.1, 0.18, 0.1)[h], -0.35)
+            s = (h + 0.5) / S['hats'] if S['hats'] < 4 and p != 'end' else h / (S['hats'] * (2 if p == 'end' else 1)); drum.put(hat(), t + s * B + sw(beat + s), (0.4 if abs(s - 0.5) < 0.01 else 0.22) * 1.5 * rng.uniform(0.85, 1.1), rng.uniform(0.15, 0.4))
+        for h in range(4): drum.put(shaker(), t + h * B / 4 + sw(h / 4), (0.24, 0.1, 0.18, 0.1)[h] * 1.5, -0.35)
         if beat == 3 and rng.random() < 0.5: drum.put(hat(open_=True), t + B / 2 + sw(0.5), 0.2, 0.3)
 
     # chords, bass, a soft bed
@@ -166,7 +166,7 @@ def make(film, style):
         if k == 'click': fx.put(click(), t, 0.8); fx.put(click(True), t + 0.085, 0.46); wet.put(click(), t, 0.05)
         elif k == 'keys':
             n = e['n']; m = min(n, int(e['d'] * 17)); u = (np.arange(m) + 0.5) / max(m, 1); u = u ** (0.62 if e.get('rush') else 1)
-            for x in u: fx.put(tap(), t + x * e['d'] + rng.uniform(-0.008, 0.008), rng.uniform(0.24, 0.42) * (0.8 if e.get('rush') else 1), rng.uniform(-0.25, 0.25))
+            for x in u: fx.put(tap(), t + x * e['d'] + rng.uniform(-0.008, 0.008), rng.uniform(0.5, 0.85) * (0.8 if e.get('rush') else 1), rng.uniform(-0.25, 0.25))
         elif k == 'title':
             fx.put(lead(scale(t, 1)), t, 0.36, -0.1); fx.put(lead(scale(t, 3)), t + B / 4, 0.3, 0.15); wet.put(lead(scale(t, 3)), t, 0.3)
         elif k == 'cut':
@@ -191,7 +191,7 @@ def make(film, style):
     n = drum.n; duck = np.ones(n + SR * 4)
     for a, g in kicks: i = int(a * SR); m = int(0.26 * SR); e = min(i + m, len(duck)); duck[i:e] = np.minimum(duck[i:e], 1 - 0.5 * g * np.exp(-np.arange(m)[:e - i] / (0.085 * SR)))
     mu = muffled.x; mu = np.stack([filt(mu[0], 'low', 1250, 2), filt(mu[1], 'low', 1250, 2)]); music.x *= duck; IR = room(); wx = np.stack([fftconvolve(wet.x[i], IR[i])[:wet.x.shape[1]] for i in range(2)]); wet.x = wx
-    music.x += mu * 1.15; out = drum.loop() * 0.62 + music.loop() * 0.8 + fx.loop() * 0.95 + wet.loop() * 0.9
+    music.x += mu * 1.15; out = drum.loop() * 0.85 + music.loop() * 0.45 + fx.loop() * 0.95 + wet.loop() * 0.5
     out = np.stack([filt(o, 'high', 32) for o in out]); rms = np.sqrt((out ** 2).mean()); out *= 10 ** (-19.5 / 20) / rms; out = np.tanh(out * 1.05) / 1.05; pk = np.abs(out).max(); out *= min(1, 0.84 / pk); return out
 
 

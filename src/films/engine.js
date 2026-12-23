@@ -87,10 +87,10 @@ const FILM = (() => {
     world.style.transform = `translate(${F.w / 2 - c.x * c.s}px,${F.h / 2 - c.y * c.s}px) scale(${c.s})`;
     if (hand.length) {
       const p = cur(t); let on = 0; for (const [a, v] of shown) if (t >= a) on = v ? Math.min(1, (t - a) / 0.16) : 1 - Math.min(1, (t - a) / 0.12);
-      let press = 0, ring = -1; for (const a of clicks) { const d = t - a; if (d > -0.07 && d < 0.24) press = Math.max(press, d < 0 ? 1 + d / 0.07 : 1 - d / 0.24); if (d >= 0 && d < 0.45) ring = d / 0.45; }
+      let press = 0, ring = -1, q = p; const S = 1.5 / (c.s / S0) ** 0.55; for (const a of clicks) { const d = t - a; if (d > -0.07 && d < 0.24) press = Math.max(press, d < 0 ? 1 + d / 0.07 : 1 - d / 0.24); if (d >= 0 && d < 0.45) { ring = d / 0.45; q = cur(a); } }
       cursor.style.transform = `translate(${p.x}px,${p.y}px) scale(${1.5 / (c.s / S0) ** 0.55})`; cursor.style.opacity = on;
       cursor.lastChild.style.transform = `rotate(${lean(t).toFixed(2)}deg) scale(${(1 - press * 0.17).toFixed(3)})`;
-      cursor.firstChild.style.cssText = ring < 0 ? 'opacity:0' : `opacity:${((1 - ring) * 0.55).toFixed(3)};transform:scale(${(0.15 + ring * 0.95).toFixed(3)})`;
+      cursor.firstChild.style.cssText = ring < 0 ? 'opacity:0' : `opacity:${((1 - ring) * 0.55).toFixed(3)};transform:translate(${((q.x - p.x) / S).toFixed(2)}px,${((q.y - p.y) / S).toFixed(2)}px) scale(${(0.15 + ring * 0.95).toFixed(3)})`;
     }
   };
 
@@ -117,7 +117,7 @@ const FILM = (() => {
       const id = 'title' + chapters.length + (first ? 'x' : ''); k.shot(id, bg); const e = k.add((n ? `<b class="num">${n}</b>` : '') + `<div>${text.split('|').map((l) => `<span class="l">${l.trim().split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`, { cls: 'title' + (n ? ' has' : '') }); e.style.fontSize = size + 'px';
       const s0 = shots[id]; e.style.left = s0.x + (D.w - e.offsetWidth) / 2 + 'px'; e.style.top = (D.h - e.offsetHeight) / 2 - 4 + 'px';
       if (at > 0 || first === 'enter') k.cut(id, at, { soft: true }); else { moves.push({ at: 0, d: 0, cut: true, from: aim(id), to: aim(id), shot: s0 }); }
-      const all = [...e.querySelectorAll('.num,.w')]; if (!(at === 0)) { gsap.set(all, { autoAlpha: 0, y: 12 }); all.forEach((w, i) => { tl.to(w, { autoAlpha: 1, duration: 0.26, ease: 'power1.out' }, at + 0.04 + i * 0.075).to(w, { y: 0, duration: 0.42, ease: 'power3.out' }, at + 0.04 + i * 0.075); }); hear('title', at + 0.04, { n: all.length }); }
+      const all = [...e.querySelectorAll('.num,.w')]; if (!(at === 0)) { gsap.set(all, { autoAlpha: 0, y: 12 }); all.forEach((w, i) => { tl.to(w, { autoAlpha: 1, duration: 0.18, ease: 'power1.out' }, at + 0.04 + i * 0.045).to(w, { y: 0, duration: 0.42, ease: 'power3.out' }, at + 0.04 + i * 0.045); }); hear('title', at + 0.04, { n: all.length }); }
       if (first !== 'enter') chapters.push({ t: +at.toFixed(3), n: String(n), title: t || text.replace(/\|/g, ' '), text: s }); return e;
     },
     // a chapter without a title card

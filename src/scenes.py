@@ -1,12 +1,13 @@
-"""Cuts the landscapes of the four projects from the drawings: python3 src/scenes.py
+"""Cuts the landscapes of the four projects from the drawings: python3 src/scenes.py [small]
 
 Phones get the middle of a drawing; its lower edge fades out, so the picture melts into the plain ground the page draws under it. Wide
 screens get a panorama: the whole drawing, carried on to the right with its own quiet side, turned round and back again so no seam
 shows. Where the laptop stands the foreground calms down to plain ground, so it has something to stand on and nothing repeats at its
-feet. The sky stays see-through. Writes assets/w-<project>-p and -w as avif and webp, and -pn and -wn for the night.
+feet. The sky stays see-through. Writes assets/w-<project>-p and -w as avif and webp, and -pn and -wn for the night, a narrow strip
+of each land for the rows further down (r-<project>), and the last picture: the rider, printed in the same ink as everything else.
 """
-import os
-import numpy as np
+import os, sys
+import cv2, numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'assets')
@@ -47,6 +48,27 @@ def calm(im, tone, start):
     a = np.asarray(im).astype(float).copy(); h, w = a.shape[:2]; ease = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
     m = (ease((np.arange(w) - start) / 420)[None] * ease((np.arange(h) / h - 0.66) / 0.2)[:, None])[..., None]; a[..., :3] = a[..., :3] * (1 - m) + tone * m; return Image.fromarray(a.round().astype(np.uint8))
 
+
+# the strips: left, top and height of the part, 4.7 times as wide as high
+STRIPS = {'ic-invoice-desk': (300, 95, 289), 'sap-journal-poster': (110, 46, 402), 'bank-statement-standardiser': (30, 58, 420), 'close-suite': (100, 8, 392)}
+for pid, (x, y, n) in STRIPS.items():
+    im = Image.open(f'{HERE}/art/{CUTS[pid][0]}.webp').convert('RGBA').crop((x, y, x + round(n * 4.7), y + n)).resize((940, 200), Image.LANCZOS)
+    save(im, f'r-{pid}', 46); save(moon(im), f'r-{pid}n', 46)
+
+
+def ink(ramp, glow):
+    """the painted rider in four inks, light by light; only the mountains keep the colour of the sun"""
+    a = np.asarray(Image.open(f'{HERE}/art/field.webp').convert('RGB')); h, w = a.shape[:2]; l = cv2.cvtColor(a, cv2.COLOR_RGB2LAB)[..., 0]
+    soft = cv2.GaussianBlur(l, (0, 0), 46).astype(np.float32); d = np.clip((l.astype(np.float32) - soft) * 1.35 + soft * 0.92 + 14, 0, 255) / 255      # more bite in the small shapes, as in a print
+    pts = np.array([0.1, 0.36, 0.64, 0.86]); out = np.dstack([np.interp(d, pts, ramp[:, c]) for c in range(3)])
+    hsv = cv2.cvtColor(a, cv2.COLOR_RGB2HSV); top = np.arange(h)[:, None] < h * 0.17; warm = ((hsv[..., 0] < 17) | (hsv[..., 0] > 172)) & (hsv[..., 1] > 88) & (hsv[..., 2] > 96) & top
+    m = cv2.GaussianBlur(warm.astype(np.float32), (0, 0), 0.7)[..., None]; return Image.fromarray((out * (1 - m) + np.array(glow, float) * m).round().astype(np.uint8))
+
+
+for name, ramp, glow in (('field', [[7, 20, 92], [10, 63, 208], [170, 186, 226], [251, 233, 210]], (255, 181, 46)), ('field-n', [[5, 13, 54], [15, 38, 122], [104, 128, 206], [206, 218, 250]], (255, 181, 46))):
+    im = ink(np.array(ramp, float), glow)
+    for x in (900, 1400, 2046): save(im.resize((x, round(im.height * x / im.width)), Image.LANCZOS), f'{name}-{x}', 44)
+if 'small' in sys.argv: sys.exit()
 
 for pid, (src, (x0, x1), fp, quiet) in CUTS.items():
     im = Image.open(f'{HERE}/art/{src}.webp').convert('RGBA'); w, h = im.size

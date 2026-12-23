@@ -9,7 +9,7 @@ export const PROJECTS = [
   {
     id: 'ic-invoice-desk', old: ['ic-tracker'], menu: 'IC Invoice Desk',
     title: 'IC Invoice Desk',
-    lead: 'It chases missing intercompany invoices, so I only make the decisions a script shouldn’t.',
+    lead: 'It chases missing intercompany invoices and leaves only the real decisions to me.',
     short: 'Missing intercompany invoices were chased by email and checked by eye, in the busiest week of the close.',
     where: 'Genpact', made: 'Google Apps Script, in testing at Genpact', tools: ['Google Apps Script', 'Google Sheets', 'Gmail', 'Drive'], status: 'In testing',
     result: 'One paste a day, the rest runs itself',
@@ -75,7 +75,7 @@ export const PROJECTS = [
   {
     id: 'bank-statement-standardiser', old: ['bank-standardiser'], menu: 'Statement standardiser',
     title: 'Bank statement standardiser',
-    lead: 'Statements from different banks become one list, without repeats, and the balance has to be right.',
+    lead: 'Statements from different banks become one clean list that has to match the balance.',
     short: 'Statements from several banks arrive in different shapes every morning.',
     where: 'Genpact', made: 'Google Apps Script, in progress at Genpact', tools: ['Google Sheets', 'Google Apps Script'], status: 'In progress',
     result: 'Three banks in, one list out',
@@ -106,7 +106,7 @@ export const PROJECTS = [
   {
     id: 'close-suite', old: [], menu: 'Close suite',
     title: 'Three-part close suite',
-    lead: 'Statements fill the cashbook, the cashbook feeds the reconciliations, and the journals write themselves.',
+    lead: 'Statements fill the cashbook, which feeds the reconciliations and writes the journals.',
     short: 'Cashbooks, reconciliations and journals were rebuilt by hand every day.',
     where: 'TCS', made: 'Power Query, delivered at TCS', tools: ['Power Query', 'Excel'], status: 'Delivered',
     time: { rows: [['By hand', '6 to 8 hours at period end', 1, 0.75], ['Now', 'under 30 minutes', 1 / 16]], note: 'Drawn to scale. The lighter part is the gap between six and eight hours.' },
@@ -185,7 +185,7 @@ export const EXAMPLES = {
 
 export const ROLES = [
   {
-    title: 'Senior Associate, Record to Report', at: 'Genpact', when: 'March 2026 to now',
+    title: 'Senior Associate, Record to Report', at: 'Genpact', when: 'Mar 2026 to now',
     parts: [
       ['Since September 2026, for a multinational client', [
         'Daily reconciliation of 16 bank accounts in several currencies, intercompany reconciliation, recurring journals and VAT reports in SAP.',
@@ -200,7 +200,7 @@ export const ROLES = [
     ]
   },
   {
-    title: 'Process Associate', at: 'Tata Consultancy Services', when: 'June 2024 to March 2026',
+    title: 'Process Associate', at: 'Tata Consultancy Services', when: 'Jun 2024 to Mar 2026',
     parts: [['', [
       'General ledger for 2 entities, 4 cashbooks and 4 bank accounts: daily bank reconciliations, accruals, month-end and year-end close.',
       'Quarterly balance sheet flux analysis, and manual journals with payables and receivables.',

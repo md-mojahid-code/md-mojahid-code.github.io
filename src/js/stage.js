@@ -30,7 +30,24 @@ export const stage = () => {
     if (n !== part) { part = n; fills.forEach((x, k) => { x.style.transform = `scaleX(${k < n ? 1 : 0})`; }); [...segs.children].forEach((b, k) => { if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); words(cur, n, soft); }
     fills[n].style.transform = `scaleX(${Math.min(1, (t - p.parts[n].t) / ((p.parts[n + 1] || { t: p.dur }).t - p.parts[n].t)).toFixed(4)})`;
   };
-  const tick = () => { paint(); raf = v.paused || lite() ? 0 : requestAnimationFrame(tick); };
+  /* ---------- once, when a film is over, its pointer leaves the screen and shows the button of the project ---------- */
+  const told = new Set();
+  const lead = () => {
+    const b = $('.prj.on .btn', st); if (!b || told.has(cur) || busy || reduce || document.fullscreenElement) return; told.add(cur);
+    const S = st.getBoundingClientRect(), a = scr.getBoundingClientRect(), t = b.getBoundingClientRect(), c = document.createElement('i'), ease = 'cubic-bezier(.5,0,.2,1)'; if (t.bottom > innerHeight || t.top < 0) return;
+    const x0 = a.left + a.width * 0.58 - S.left, y0 = a.top + a.height * 0.74 - S.top, dx = t.left + t.width * 0.78 - S.left - x0, dy = t.top + t.height * 0.56 - S.top - y0;
+    c.className = 'cur'; c.style.left = x0 + 'px'; c.style.top = y0 + 'px'; c.innerHTML = '<i><i></i><svg viewBox="0 0 30 36"><path d="M4 2.500l21.500 16.300-9.400 1.700 5.300 10.700-5 2.500-5.300-10.900L4 29.500z"/></svg></i>'; st.append(c);
+    const y = c.firstChild, [ring, arrow] = y.children;
+    c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: 'both' });
+    // sideways and down move at different speeds, so the way is a curve
+    c.animate([{ transform: 'none' }, { transform: `translateX(${dx}px)` }], { duration: 900, delay: 120, easing: ease, fill: 'forwards' });
+    y.animate([{ transform: 'none' }, { transform: `translateY(${dy}px)` }], { duration: 900, delay: 120, easing: 'cubic-bezier(.6,.05,.35,1)', fill: 'forwards' }).onfinish = () => {
+      arrow.animate([{ transform: 'none' }, { transform: 'scale(.82)' }, { transform: 'none' }], { duration: 260, delay: 70, easing: 'ease-out' }); ring.animate([{ opacity: 0.6, transform: 'scale(.15)' }, { opacity: 0, transform: 'scale(1.1)' }], { duration: 460, delay: 120 });
+      b.animate([{ transform: 'none' }, { transform: 'scale(.94)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 380, delay: 90, easing: 'ease-out' });
+      c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 1100, fill: 'forwards' }).onfinish = () => c.remove();
+    };
+  };
+  const tick = () => { paint(); if (v.currentTime > P[cur].dur - 1.9) lead(); raf = v.paused || lite() ? 0 : requestAnimationFrame(tick); };
 
   /* ---------- the film ---------- */
   const live = () => { scr.classList.add('live'); };
@@ -77,7 +94,7 @@ export const stage = () => {
   $$('.of', st).forEach((b) => b.addEventListener('click', () => { const n = +b.dataset.turn; scrollTo({ top: show.getBoundingClientRect().top + scrollY + (n < P.length ? marks[n].offsetTop : show.offsetHeight - bar.offsetHeight), behavior: reduce ? 'auto' : 'smooth' }); }));
 
   let frame = 0;
-  const look = () => { frame = 0; const r = st.getBoundingClientRect(), h = bar.offsetHeight; root.classList.toggle('over', r.top <= h * 0.5 && r.bottom > h * 0.6); if (r.top < innerHeight && r.bottom > 0) turn(here()); };
+  const look = () => { frame = 0; const r = st.getBoundingClientRect(), h = bar.offsetHeight; root.classList.toggle('over', r.top <= h * 0.5 && r.bottom > innerHeight * 0.8); if (r.top < innerHeight && r.bottom > 0) turn(here()); };
   addEventListener('scroll', () => { moved = performance.now(); if (!frame) frame = requestAnimationFrame(look); if (near && v.paused) start(); }, { passive: true });
   addEventListener('resize', () => { if (!frame) frame = requestAnimationFrame(look); });
   turn(here(), true); look();
@@ -103,7 +120,7 @@ export const stage = () => {
 /* ---------- 49 pages that sort themselves ---------- */
 export const pages = () => {
   const box = $('#pages'); if (!box || reduce) return;
-  box.classList.add('wild');
-  new IntersectionObserver((es) => { const r = es[0].intersectionRatio; if (r > 0.55) box.classList.remove('wild'); else if (r === 0) box.classList.add('wild'); }, { threshold: [0, 0.3, 0.55, 0.8] }).observe(box);
+  // where the browser can, they sort by the scroll itself (styles); elsewhere once they are in sight
+  if (!CSS.supports('animation-timeline: scroll()')) box.classList.add('wild'), new IntersectionObserver((es) => { const r = es[0].intersectionRatio; if (r > 0.55) box.classList.remove('wild'); else if (r === 0) box.classList.add('wild'); }, { threshold: [0, 0.3, 0.55, 0.8] }).observe(box);
   let t = 0; box.addEventListener('click', () => { box.classList.add('mix'); clearTimeout(t); t = setTimeout(() => box.classList.remove('mix'), 430); });
 };

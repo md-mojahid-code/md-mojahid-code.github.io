@@ -1,6 +1,6 @@
 // IC Invoice Desk. Every company, person and number is invented; of the app only what a step needs is drawn.
 export default (k) => {
-  const b = k.tempo(30), { tl } = k, INV = 'RE-70281', AMT = '14,408.81', TKT = 'TKT0042011', TICK = '<svg viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 8"/></svg>', X0 = (s) => k.find('#shot_' + s).offsetLeft + k.D.gap / 2;
+  const t = k.tempo(30), hold = [36.9, 36.9, 52.9, 52.9], b = (n) => t(n + hold.filter((x) => n > x).length), { tl } = k, INV = 'RE-70281', AMT = '14,408.81', TKT = 'TKT0042011', TICK = '<svg viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 8"/></svg>', X0 = (s) => k.find('#shot_' + s).offsetLeft + k.D.gap / 2;
   k.css(`
     .desk-bk>.bar{height:54px;font-size:22px}.desk-led td{height:58px;font-size:24px}.desk-led th{height:42px;font-size:20px}.desk-gap{font-size:25px}
     .desk-m{position:absolute;left:0;width:470px;padding:15px 22px 18px;transform-origin:50% 60%}.desk-m small{font-size:20px}.desk-m b{font-size:27px;font-weight:700;margin-top:4px}
@@ -59,7 +59,7 @@ export default (k) => {
   strike('ck', b(20) - 0.02); k.close('#ck', b(20) + 0.02, { y: 0, d: 0.1 }); k.cut('#sp', b(20), { z: 1.35 });
   k.rows('#sc tr:nth-child(-n+5)', b(20.25), { stagger: b(0.25), d: 0.4 }); k.count('#n', 0, 29, b(20.25), { d: b(1.25), f: (v) => Math.round(v) + ' invoices', quiet: true });
   // the long list rolls to its end, with the blur of a real camera
-  tl.set('#sc', { filter: 'url(#desk-vb)' }, b(21.6)).to('#sc', { y: -56 * 24, duration: b(1.5), ease: 'power3.inOut' }, b(21.6)).to('#vb', { attr: { stdDeviation: '0 7' }, duration: b(0.7), ease: 'power2.in' }, b(21.6)).to('#vb', { attr: { stdDeviation: '0 0' }, duration: b(0.7), ease: 'power2.out' }, b(22.35)).set('#sc', { filter: 'none' }, b(23.1)); k.hear('move', b(21.8), { d: 0.5, up: true });
+  tl.set('#sc', { filter: 'url(#desk-vb)' }, b(21.6)).to('#sc', { y: -56 * 24, duration: b(1.5), ease: 'power3.inOut' }, b(21.6)).to('#vb', { attr: { stdDeviation: '0 15' }, duration: b(0.7), ease: 'power2.in' }, b(21.6)).to('#vb', { attr: { stdDeviation: '0 0' }, duration: b(0.7), ease: 'power2.out' }, b(22.35)).set('#sc', { filter: 'none' }, b(23.1)); k.hear('move', b(21.8), { d: 0.5, up: true });
 
   /* ---------- 2 the new one ---------- */
   k.title(b(24), b(26), 'It spots the new one', { n: 2, s: '28 are known already, and the new one gets a file of its own.' });

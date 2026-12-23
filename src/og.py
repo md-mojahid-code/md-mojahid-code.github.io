@@ -9,7 +9,7 @@ HOME = """.top,.words .cta,.now,.views,.gull{display:none!important}.poster{heig
 .words{padding:46px 60px 0!important}.name{margin-bottom:14px!important}.name h1{font-size:36px!important}.words h2{font-size:78px!important}.who{margin-top:20px!important;font-size:28px!important}
 .world{margin-top:26px!important}.disc{left:930px!important;top:-250px!important;width:230px!important;height:230px!important}.av{right:0!important;width:400px!important}"""
 WORK = """.top,.cta,.cap,.up,.made{display:none!important}.show,.stage{height:630px!important;min-height:0!important;margin:0!important}.show{--px:52px!important;--top:30px!important;--lw:660px!important;--lt:130px!important;--gh:300px!important;--cw:430px!important}.prj h1{font-size:62px!important}.prj header p{font-size:23px!important;margin-top:20px!important;line-height:1.4!important}"""
-GOOD = {'ic-invoice-desk': 0.66, 'sap-journal-poster': 0.49, 'bank-statement-standardiser': 0.42, 'close-suite': 0.62}   # share of the film
+GOOD = {'ic-invoice-desk': 0.652, 'sap-journal-poster': 0.53, 'bank-statement-standardiser': 0.5, 'close-suite': 0.608}   # share of the film
 
 
 def save(im, name):

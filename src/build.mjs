@@ -83,6 +83,7 @@ const scene = (n, cls) => { const s = SCENE[n]; return `<picture class="scene ${
 const PARTS = Object.fromEntries(PROJECTS.map((p) => { const j = JSON.parse(read(root, `assets/films/${p.id}.json`)); return [p.id, { dur: j.dur, parts: j.chapters.map((c) => ({ t: c.t, n: c.n, h: c.title, s: c.text })) }]; }));
 const WIDE = '(min-width:1024px),(min-width:560px) and (max-height:520px)';
 const land = (p, i, on) => `<div class="wld w${i}${on ? ' on' : ''}"><div class="wi">${['', 'n'].map((n) => { const f = `/assets/w-${p.id}`; return `<picture class="${n ? 'nt' : 'dy'}"><source media="${WIDE}" type="image/avif" srcset="${f}-w${n}.avif"><source media="${WIDE}" srcset="${f}-w${n}.webp"><source type="image/avif" srcset="${f}-p${n}.avif"><img src="${f}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`; }).join('')}</div></div>`;
+const strip = (id) => `<span class="rl" aria-hidden="true">${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/r-${id}${n}.avif"><img src="/assets/r-${id}${n}.webp" alt="" width="940" height="200" loading="lazy" decoding="async"></picture>`).join('')}</span>`;
 const goTo = (p) => `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="${p.demo || TRY[p.id] ? 'lnk' : 'btn'}" href="${url(p)}">Full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div>`.replace(/<a class="lnk" data-repo=""[^>]*>Code<\/a>/, '');
 const stage = (list, solo = '') => `<div class="show${solo ? ' solo' : ''}" style="--n:${list.length}">
 <div class="stage w${PROJECTS.indexOf(list[0])}">
@@ -184,14 +185,14 @@ const pages49 = (() => {
     b(6, 6, 28, 3.5) + b(6, 14, 38, 2, 0.55) + b(6, 18, 42, 2, 0.55) + b(6, 22, 34, 2, 0.55) + b(6, 26, 40, 2, 0.55) + b(54, 14, 18, 24, 0.8)                                       // text and a note
   ];
 const order = [0, 1, 2, 2, 2, 7, 5, 6, 3, 7, 4, 3, 6, 7, 5, 5, 4, 6, 7, 3, 4, 4, 6, 7, 2, 5, 3, 7, 4, 6, 6, 7, 5, 3, 4, 7, 2, 4, 6, 7, 3, 5, 4, 7, 6, 2, 2, 4, 3];
-  kinds.push('<rect width="82" height="46" fill="#0a36b8"/>' + b(20, 19, 42, 5).replace('/>', ' fill="#fbe9d2"/>') + b(30, 28, 22, 2.5).replace('/>', ' fill="#fbe9d2" opacity=".6"/>'));
+  kinds.push(b(20, 19, 42, 5).replace('/>', ' fill="#fbe9d2"/>') + b(30, 28, 22, 2.5).replace('/>', ' fill="#fbe9d2" opacity=".6"/>'));
   const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 46" preserveAspectRatio="none" fill="#0a36b8">${kinds.map((k, i) => `<g transform="translate(${i * 82})">${k}</g>`).join('')}</svg>`, r = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
   // where each one lies before it is sorted: anywhere, at any angle, but always the same
-  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows" style="--art:url(&quot;data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}&quot;)">${order.map((k, i) => `<i class="pg" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14)}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
+  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows" style="--art:url(&quot;data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}&quot;)">${order.map((k, i) => `<i class="pg${k === 7 ? ' b' : ''}" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14)}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
 })();
 const plus = '<i class="plus" aria-hidden="true"></i>';
-const row = (title, when, more, open = '') => `<details class="row"${open}><summary><h3>${title}</h3><span class="when">${when}</span>${plus}</summary><div class="more">${more}</div></details>`;
-const role = (r) => row(r.title, `${r.at}, ${r.when}`, r.parts.map(([h, li]) => `${h ? `<h4>${h}</h4>` : ''}<ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join(''));
+const row = (title, when, more, land) => `<details class="row"><summary>${strip(land)}<h3>${title}</h3><span class="when">${when}</span>${plus}</summary><div class="more">${strip(land)}${more}</div></details>`;
+const role = (r, i) => row(r.title, `${r.at}, ${r.when}`, r.parts.map(([h, li]) => `${h ? `<h4>${h}</h4>` : ''}<ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join(''), ['ic-invoice-desk', 'close-suite'][i]);
 
 page({
   file: 'index.html', at: 'home', image: '/assets/og/home.jpg',
@@ -231,12 +232,12 @@ ${stage(PROJECTS)}
 <section class="life" id="experience" aria-labelledby="h-life">
   <h2 id="h-life">Experience</h2>
   <div>${ROLES.map(role).join('')}
-  ${row('Education', 'M.Com and B.Com (Honours), both Grade A', EDUCATION.map((e) => `<p><b>${e.title}</b><br>${e.college}, ${e.at}<br>${e.when}, ${e.grade}</p>`).join(''))}
-  ${row('Toolkit', 'SAP, BlackLine, Excel VBA, Power Query, Apps Script', TOOLKIT.map(([h, l]) => `<p><b>${h}</b><br>${l.map((c) => (Array.isArray(c) ? `<a href="/work/${c[1]}/">${c[0]}</a>` : esc(c))).join(', ')}</p>`).join(''))}</div>
+  ${row('Education', 'M.Com and B.Com (Honours), both Grade A', EDUCATION.map((e) => `<p><b>${e.title}</b><br>${e.college}, ${e.at}<br>${e.when}, ${e.grade}</p>`).join(''), 'bank-statement-standardiser')}
+  ${row('Toolkit', 'SAP, BlackLine, VBA, Power Query, Apps Script', TOOLKIT.map(([h, l]) => `<p><b>${h}</b><br>${l.map((c) => (Array.isArray(c) ? `<a href="/work/${c[1]}/">${c[0]}</a>` : esc(c))).join(', ')}</p>`).join(''), 'sap-journal-poster')}</div>
 </section>
 <section class="contact" id="contact" aria-labelledby="h-contact">
-  <div class="say2"><h2 id="h-contact">Have a close that still runs on copy and paste?</h2><p>Open to roles in finance and automation. Based in Kolkata, open to relocation and remote work.</p><a class="em" href="mailto:${EMAIL}">${EMAIL}</a><div class="cta"><button class="btn o" data-act="vcard">Save contact</button><button class="btn o" data-act="share">Share this site</button></div></div>
-  <picture><source type="image/avif" srcset="${set('field', [900, 1400, 2046], 'avif')}" sizes="(max-width:699px) 190vw, 100vw"><img src="/assets/field-1400.webp" srcset="${set('field', [900, 1400, 2046], 'webp')}" sizes="(max-width:699px) 190vw, 100vw" alt="Painted illustration of a rider crossing a wheat field by the sea" width="2046" height="701" decoding="async" loading="lazy"></picture>
+  <div class="say2"><h2 id="h-contact">Have a close that still runs on copy and paste?</h2><p>Open to roles in finance and automation. Based in Kolkata, open to relocation and remote work.</p><a class="em" href="mailto:${EMAIL}">${EMAIL}</a><div class="cta"><button class="btn o" data-act="vcard">Save contact</button><button class="lnk" data-act="share">Share this site</button></div></div>
+  ${['field', 'field-n'].map((n) => `<picture class="${n === 'field' ? 'dy' : 'nt'}"><source type="image/avif" srcset="${set(n, [900, 1400, 2046], 'avif')}" sizes="(max-width:699px) 190vw, 100vw"><img src="/assets/${n}-1400.webp" srcset="${set(n, [900, 1400, 2046], 'webp')}" sizes="(max-width:699px) 190vw, 100vw" alt="Blue ink illustration of a rider crossing a wheat field by the sea" width="2046" height="701" decoding="async" loading="lazy"></picture>`).join('')}
 </section>
 </main>`
 });
@@ -266,7 +267,7 @@ ${stage([p], `<header><a class="up" href="/#job-${p.id}">${ln('back')}All automa
       <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>`)}
 <div class="c-body"><nav class="toc" aria-label="On this page">${secs.map(([id, t]) => `<a href="#${id}" data-sec="${id}">${t}</a>`).join('')}</nav>
 <div class="c-main">${secs.map(([id, t, h]) => `<section class="sec" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${t}</h2>${h}</section>`).join('\n')}</div></div>
-<nav class="nextp" aria-label="Other automations"><a href="${url(next)}" data-next><span>Next</span>${next.title}</a><a class="lnk" href="${url(prev)}" data-prev>Back to ${prev.title}</a></nav>
+<nav class="nextp" aria-label="Other automations"><a class="lnk" href="${url(prev)}" data-prev>Back to ${prev.title}</a><a class="nx w${PROJECTS.indexOf(next)}" href="${url(next)}" data-next><span>Next</span><b>${next.title}</b><em>${esc(next.lead)}</em>${land(next, PROJECTS.indexOf(next), true).replace(/^<div class="wld w\d on"><div class="wi">|<\/div><\/div>$/g, '')}</a></nav>
 </main>`
   });
 });

@@ -21,7 +21,8 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it.
 - The four projects share one laptop. It stays in place while the page moves on, and the landscape behind it, the words and the film change. There is only one video in the page, and it starts when the page has come to rest, so a small phone never decodes two at once.
 - By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
-- From page to page the laptop travels along (view transitions), and 49 loose pages sort themselves when you get there.
+- The scroll itself moves things: the laptop opens when it comes up and folds shut when the work is done, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From page to page the laptop travels along (view transitions).
+- When a film is over, its pointer leaves the screen once and presses the button on the page.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
 - Works offline after the first visit.
 
