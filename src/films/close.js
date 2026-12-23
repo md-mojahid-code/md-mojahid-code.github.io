@@ -2,7 +2,7 @@
 // Every name and number is invented. The red thread is a chain of four files: one press on refresh runs through all of them,
 // and the window of every step grows out of its own file.
 export default (k) => {
-  const t = k.tempo(30), hold = [17, 25, 35, 43, 51], b = (n) => t(n + hold.filter((x) => n > x).length), { tl } = k, W0 = 640;
+  const t = k.tempo(30), hold = [17, 25, 35, 43, 51, 57.5], b = (n) => t(n + hold.filter((x) => n > x).length), { tl } = k, W0 = 640;
   k.css(`
 .close-ln{font:500 24.3px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;white-space:pre;color:#1c2950}
 .close-ln span{position:relative;isolation:isolate;display:inline-block;white-space:pre}

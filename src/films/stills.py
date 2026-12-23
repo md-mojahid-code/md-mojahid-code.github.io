@@ -7,7 +7,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', 'assets', 'films')
 FILMS = {'desk': 'ic-invoice-desk', 'sap': 'sap-journal-poster', 'bank': 'bank-statement-standardiser', 'close': 'close-suite'}
-AT = {'desk': [0.72, 0.55, 0.6, 0.72, 0.55, 0.64], 'sap': [0.94, 0.87, 0.72, 0.87], 'bank': [0.8, 0.72, 0.94, 0.94, 0.94], 'close': [0.64, 0.93, 0.87, 0.8, 0.8]}
+AT = {'desk': [0.751, 0.6, 0.636, 0.81, 0.591, 0.666], 'sap': [0.94, 0.87, 0.72, 0.87], 'bank': [0.8, 0.72, 0.94, 0.94, 0.94], 'close': [0.64, 0.98, 0.912, 0.8, 0.817]}
 
 
 def grab(film, t):

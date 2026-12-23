@@ -113,7 +113,7 @@ def make(film, style):
     # drums
     K, K2 = kick(), kick(44, 92, 0.3, 1); SN, RM = snap(), rim()
     for n in range(N):
-        t = b(n); p = part(t); q = quiet(t); beat = n % bar
+        t = b(n); p = part(t); q = quiet(t); beat = (n - k1) % bar if p == 'end' else n % bar
         if p == 'hand':
             if beat in (0, 2) and not q: muffled.put(K2, t, 0.78); kicks.append((t, 0.5))
             if t > 0.05 or True: drum.put(clock(n % 2 == 0), t, 0.3 if q else 0.42, -0.25); drum.put(clock(False), t + B / 2, 0.14, 0.25)
