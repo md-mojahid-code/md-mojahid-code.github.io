@@ -57,7 +57,7 @@ const only = (sheet, html) => {
 /* ---------- small pieces ---------- */
 const I = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="m6 9 6 6 6-6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
-  pin: '<path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pulse: '<path d="M4 12h3l3-7 4 14 3-7h3"/>', bag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/>', share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>', print: '<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>'
+  pin: '<path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pulse: '<path d="M4 12h3l3-7 4 14 3-7h3"/>', bag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/>', share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>', mute: '<path d="M11 5 6.500 9H3v6h3.500L11 19z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>', expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>', print: '<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>'
 };
 const ln = (n) => `<svg class="ln" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const solid = { github: '<path d="M12 2a10 10 0 0 0-3.200 19.500c.5.1.7-.2.7-.5v-1.700c-2.800.6-3.400-1.300-3.400-1.300-.4-1.200-1.100-1.500-1.100-1.500-.9-.6.1-.6.1-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.400 1.100 2.900.8.1-.7.4-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5a3.900 3.900 0 0 1 1-2.700c-.1-.3-.4-1.300.1-2.700 0 0 .9-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700a3.900 3.900 0 0 1 1 2.700c0 3.900-2.400 4.700-4.600 5 .4.3.7.9.7 1.900V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>', linkedin: '<path d="M4.980 3.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9h4v12H3zM9 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6V21h-4v-5.600c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900V21H9z"/>', play: '<path d="M7 4.500v15L19.500 12z"/>' };
@@ -78,29 +78,36 @@ const set = (n, w, ext) => w.map((x) => `/assets/${n}-${x}.${ext} ${x}w`).join('
 const SCENE = { bay: { w: [1000, 1600, 2378], r: [2378, 936], p: [1200, 936], alt: 'Blue ink drawing of a sea road along a bay, with a palm tree and a small car' }, ice: { w: [1000, 1600, 2574], r: [2574, 644], p: [1150, 644], alt: 'Blue ink drawing of penguins on the ice above a cold sea' } };
 const scene = (n, cls) => { const s = SCENE[n]; return `<picture class="scene ${cls}"><source media="(max-width:479px)" type="image/avif" srcset="/assets/${n}-p.avif"><source media="(max-width:479px)" type="image/webp" srcset="/assets/${n}-p.webp"><source type="image/avif" srcset="${set(n, s.w, 'avif')}" sizes="100vw"><img src="/assets/${n}-1600.webp" srcset="${set(n, s.w, 'webp')}" sizes="100vw" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async" loading="lazy"></picture>`; };
 
-/* ---------- films ---------- */
-// The parts of a film come from its own script: src/films writes a .json next to every film
-const PARTS = Object.fromEntries(PROJECTS.map((p) => {
-  const read1 = (f) => { const j = JSON.parse(read(root, `assets/films/${p.id}-${f}.json`)), steps = j.chapters.filter((c) => /^\d+$/.test(c.n)), last = steps.at(-1).t, end = j.chapters.find((c) => c.t > last && (c.n === 'After' || c.title === 'The result')); return { dur: j.dur, parts: [{ t: 0, title: 'The problem' }, ...steps.map((c) => ({ t: c.t, n: c.n, title: c.title })), { t: end.t, title: 'The result' }] }; };
-  return [p.id, { tall: read1('tall'), wide: read1('wide') }];
-}));
-const film = (p, first = false) => {
-  const f = PARTS[p.id], b = `/assets/films/${p.id}`, said = f.wide.parts.map((x) => (x.n ? 'Step ' + x.n + ', ' + x.title[0].toLowerCase() + x.title.slice(1) : x.title)).join('. ');
-  return `<figure class="film" data-film="${b}" data-tall="${f.tall.parts.map((x) => x.t).join()},${f.tall.dur.toFixed(2)}" data-wide="${f.wide.parts.map((x) => x.t).join()},${f.wide.dur.toFixed(2)}" data-light="${['tall', 'wide'].filter((k) => exists(`assets/films/${p.id}-${k}.av1.mp4`)).join(' ')}">
-      <picture><source media="(max-width:699px)" type="image/avif" srcset="${b}-tall.avif"><source type="image/avif" srcset="${b}-wide.avif"><source media="(max-width:699px)" srcset="${b}-tall.webp"><img src="${b}-wide.webp" alt="Film about ${esc(p.title)} without sound. ${esc(said)}." width="1600" height="900" decoding="async"${first ? '' : ' loading="lazy"'}></picture>
-      <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
-      <button type="button" class="pp" aria-label="Play or pause the film about ${esc(p.title)}"><span>${fill('play')}</span></button>
-      <div class="segs" role="group" aria-label="Parts of the film">${f.wide.parts.map((x, i) => `<button type="button" tabindex="-1" data-part="${i}" aria-label="${esc((x.n ? 'Step ' + x.n + ': ' : '') + x.title)}"><i></i></button>`).join('')}</div>
-    </figure>`;
-};
-const partList = (p) => `<ol class="parts" aria-label="Jump to a part of the film">${PARTS[p.id].wide.parts.map((x, i) => `<li><button type="button" data-part="${i}">${x.n ? `<b>${x.n}</b>` : ''}<span>${esc(x.title)}</span></button></li>`).join('')}</ol>`;
+/* ---------- the work on its laptop ---------- */
+// Every film has a .json next to it, written by src/films: how long it is, and what each part of it shows
+const PARTS = Object.fromEntries(PROJECTS.map((p) => { const j = JSON.parse(read(root, `assets/films/${p.id}.json`)); return [p.id, { dur: j.dur, parts: j.chapters.map((c) => ({ t: c.t, n: c.n, h: c.title, s: c.text })) }]; }));
+const WIDE = '(min-width:1024px),(min-width:560px) and (max-height:520px)';
+const land = (p, i, on) => `<div class="wld w${i}${on ? ' on' : ''}"><div class="wi">${['', 'n'].map((n) => { const f = `/assets/w-${p.id}`; return `<picture class="${n ? 'nt' : 'dy'}"><source media="${WIDE}" type="image/avif" srcset="${f}-w${n}.avif"><source media="${WIDE}" srcset="${f}-w${n}.webp"><source type="image/avif" srcset="${f}-p${n}.avif"><img src="${f}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`; }).join('')}</div></div>`;
+const goTo = (p) => `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="${p.demo || TRY[p.id] ? 'lnk' : 'btn'}" href="${url(p)}">Full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div>`.replace(/<a class="lnk" data-repo=""[^>]*>Code<\/a>/, '');
+const stage = (list, solo = '') => `<div class="show${solo ? ' solo' : ''}" style="--n:${list.length}">
+<div class="stage w${PROJECTS.indexOf(list[0])}">
+  <div class="worlds" aria-hidden="true">${list.map((p, i) => land(p, PROJECTS.indexOf(p), i === 0)).join('')}</div>
+  <div class="in2">
+    ${list.map((p, i) => { const f = PARTS[p.id]; return `<article class="prj${i ? '' : ' on'}" data-w="${PROJECTS.indexOf(p)}" data-film="/assets/films/${p.id}" data-dur="${f.dur.toFixed(2)}" data-parts="${esc(JSON.stringify(f.parts))}">
+      ${solo || `<header><h3><a href="${url(p)}">${p.title}</a></h3><button type="button" class="of" data-turn="${i + 1}" aria-label="Project ${i + 1} of ${list.length}, go to the next one">${i + 1} of ${list.length}${ln('chev')}</button><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>${goTo(p)}`}
+    </article>`; }).join('\n    ')}
+    <div class="lap"><div class="tilt"><div class="lid"><div class="scr">
+      ${list.map((p, i) => { const said = PARTS[p.id].parts.map((x) => (x.n ? 'Step ' + x.n + ', ' + x.h[0].toLowerCase() + x.h.slice(1) : x.h) + '. ' + x.s).join(' '); return `<picture><source type="image/avif" srcset="/assets/films/${p.id}.avif"><img${i ? '' : ' class="on"'} src="/assets/films/${p.id}.webp" alt="Film about ${esc(p.title)}. ${esc(said)}" width="1440" height="900" decoding="async" loading="lazy"></picture>`; }).join('\n      ')}
+      <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+      <button type="button" class="pp" aria-label="Play or pause the film"><span>${fill('play')}</span></button>
+    </div></div><div class="base"></div></div></div>
+    <div class="cap"><div class="segs" role="group" aria-label="Parts of the film"></div><div class="tools"><button type="button" class="tl sound" aria-pressed="false" aria-label="Sound of the film">${ln('mute')}<span class="bars2" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx">Sound</span></button><button type="button" class="tl big2" aria-label="Show the film on the whole screen">${ln('expand')}</button></div><p class="cp"><b>The problem</b><span>${esc(PARTS[list[0].id].parts[0].s)}</span></p></div>
+  </div>
+</div>
+${solo ? '' : list.map((p, i) => `<i class="mk" id="job-${p.id}" style="--i:${i}"></i>`).join('')}
+</div>`;
 const bars = (t) => `<figure class="scale"><dl>${t.rows.map(([who, what, share, sure], i) => `<div${i ? ' class="now2"' : ''}><dt>${who}</dt><dd>${what}</dd><i style="--w:${(share * 100).toFixed(2)}%${sure ? `;--s:${sure * 100}%` : ''}"></i></div>`).join('')}</dl><figcaption>${esc(t.note)}</figcaption></figure>`;
 
 /* ---------- the frame of every page ---------- */
 const NAV = [['home', 'Home'], ['work', 'Automations'], ['process', 'Process'], ['experience', 'Experience'], ['contact', 'Contact']];
 const data = JSON.stringify({ site: SITE, email: EMAIL, linkedin: LINKEDIN, github: GITHUB, projects: PROJECTS.map((p) => ({ id: p.id, title: p.title, short: p.short, repo: p.repo || '', words: [...p.tools, p.where, p.status, p.lead, ...p.steps.map((s) => s[0]), ...p.log.map((l) => l[0])].join(' ') })) }).replace(/</g, '\\u003c');
 // before the first paint: the saved theme, the light mode of slow phones, and the right picture on its way
-const early = (home) => `try{var d=document,r=d.documentElement,t=localStorage.getItem('themePref')||'light';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}${home ? `!function(){var n=document.documentElement.dataset.theme==='dark'?'ice':'bay',w=n==='ice'?2574:2378,l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');if(innerWidth<480)l.href='/assets/'+n+'-p.avif';else{l.setAttribute('imagesrcset','/assets/'+n+'-1000.avif 1000w,/assets/'+n+'-1600.avif 1600w,/assets/'+n+'-'+w+'.avif '+w+'w');l.setAttribute('imagesizes','100vw')}document.head.append(l)}()` : ''}`;
+const early = (home) => `try{var d=document,r=d.documentElement;r.classList.add('js');var t=localStorage.getItem('themePref')||'light';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}${home ? `!function(){var n=document.documentElement.dataset.theme==='dark'?'ice':'bay',w=n==='ice'?2574:2378,l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');if(innerWidth<480)l.href='/assets/'+n+'-p.avif';else{l.setAttribute('imagesrcset','/assets/'+n+'-1000.avif 1000w,/assets/'+n+'-1600.avif 1600w,/assets/'+n+'-'+w+'.avif '+w+'w');l.setAttribute('imagesizes','100vw')}document.head.append(l)}()` : ''}`;
 const links = `<ul class="links"><li><a ${out(GITHUB)}>${fill('github')}GitHub</a></li><li><a ${out(LINKEDIN)}>${fill('linkedin')}LinkedIn</a></li><li><a href="mailto:${EMAIL}">${ln('mail')}Email</a></li><li><a href="/resume/">${ln('doc')}Resume</a></li></ul>`;
 
 const sizes = {};
@@ -129,7 +136,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : `<link rel="canonical"
 <div class="page">
 <i id="start" aria-hidden="true"></i>
 <header class="top">
-  <button class="me" id="mm" aria-label="About Md Mojahid" aria-haspopup="dialog" aria-expanded="false" aria-controls="pcard"><img src="/assets/face.webp" alt="" width="40" height="40"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.250"/><circle class="far" cx="24" cy="24" r="22.250" pathLength="100"/></svg><i aria-hidden="true"></i></button>
+  <button class="me" id="mm" aria-label="About Md Mojahid" aria-haspopup="dialog" aria-expanded="false" aria-controls="pcard"><img src="/assets/face.webp" alt="" width="37" height="37"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.250"/><circle class="far" cx="24" cy="24" r="22.250" pathLength="100"/></svg><i aria-hidden="true"></i></button>
   <a class="brand" href="/">Md Mojahid</a>
   <nav class="nav" aria-label="Main">${NAV.slice(1).map(([id, t]) => `<a href="/#${id}"${sec(id)}${at === 'work' && id === 'work' ? ' class="act"' : ''}>${t}</a>`).join('')}<a href="/resume/"${at === 'resume' ? ' class="act"' : ''}>Resume</a></nav>
   <button class="ib sbtn" id="sopen" aria-label="Search the site">${ln('search')}<span>Search</span></button>
@@ -142,7 +149,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : `<link rel="canonical"
   <div class="mfoot"><div class="seg" role="group" aria-label="Theme"><button data-theme-set="auto">Auto</button><button data-theme-set="light">Day</button><button data-theme-set="dark">Night</button></div><button class="mwide" data-act="copy">Copy email</button></div>
 </nav>
 <div class="pop pcard" id="pcard" role="dialog" aria-label="About Md Mojahid">
-  <div class="pc-top"><img src="/assets/face.webp" alt="" width="68" height="68" loading="lazy"><div><b>Md Mojahid</b><span>Senior Associate, <i class="nb">Record to Report</i></span></div></div>
+  <div class="pc-top"><img src="/assets/face.webp" alt="" width="72" height="72" loading="lazy"><div><b>Md Mojahid</b><span>Senior Associate, <i class="nb">Record to Report</i></span></div></div>
   <p class="pc-greet" id="greet">Hello from Kolkata</p>
   <ul class="pc-meta"><li>${ln('pin')}<span>Kolkata, India</span></li><li>${ln('time')}<span id="pctime">Local time</span></li><li>${ln('pulse')}<span>Building something</span></li><li>${ln('bag')}<span>Open to roles in finance and automation</span></li></ul>
   <div class="pc-links"><a ${out(LINKEDIN)} aria-label="LinkedIn">${fill('linkedin')}</a><a ${out(GITHUB)} aria-label="GitHub">${fill('github')}</a><button data-act="copy" aria-label="Copy email">${ln('mail')}</button></div>
@@ -176,17 +183,15 @@ const pages49 = (() => {
     b(6, 6, 20, 3.5) + [0, 1, 2, 3].map((i) => b(6 + i * 17.500, 20, 13, 9) + (i < 3 ? b(19 + i * 17.500, 24, 4.500, 1.5, 0.6) : '')).join('') + b(6, 34, 40, 2, 0.5) + b(6, 38, 52, 2, 0.5),            // a flow
     b(6, 6, 28, 3.5) + b(6, 14, 38, 2, 0.55) + b(6, 18, 42, 2, 0.55) + b(6, 22, 34, 2, 0.55) + b(6, 26, 40, 2, 0.55) + b(54, 14, 18, 24, 0.8)                                       // text and a note
   ];
-  const order = [0, 1, 2, 2, 2, 7, 5, 6, 3, 7, 4, 3, 6, 7, 5, 5, 4, 6, 7, 3, 4, 4, 6, 7, 2, 5, 3, 7, 4, 6, 6, 7, 5, 3, 4, 7, 2, 4, 6, 7, 3, 5, 4, 7, 6, 2, 2, 4, 3];
-  return `<svg class="pages" viewBox="0 0 616 366" role="img" aria-label="Forty-nine small pages in seven rows"><defs>${kinds.map((k, i) => `<g id="pg${i}">${k}</g>`).join('')}</defs>${order.map((k, i) => `<g style="--i:${i}" transform="translate(${(i % 7) * 89},${Math.floor(i / 7) * 53})"><rect class="${k === 7 ? 'full' : 'leaf'}" width="82" height="46" rx="2"/>${k === 7 ? '<rect class="cut" x="20" y="19" width="42" height="5"/><rect class="cut" x="30" y="28" width="22" height="2.500" opacity=".6"/>' : `<use href="#pg${k}"/>`}</g>`).join('')}</svg>`;
+const order = [0, 1, 2, 2, 2, 7, 5, 6, 3, 7, 4, 3, 6, 7, 5, 5, 4, 6, 7, 3, 4, 4, 6, 7, 2, 5, 3, 7, 4, 6, 6, 7, 5, 3, 4, 7, 2, 4, 6, 7, 3, 5, 4, 7, 6, 2, 2, 4, 3];
+  kinds.push('<rect width="82" height="46" fill="#0a36b8"/>' + b(20, 19, 42, 5).replace('/>', ' fill="#fbe9d2"/>') + b(30, 28, 22, 2.5).replace('/>', ' fill="#fbe9d2" opacity=".6"/>'));
+  const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 46" preserveAspectRatio="none" fill="#0a36b8">${kinds.map((k, i) => `<g transform="translate(${i * 82})">${k}</g>`).join('')}</svg>`, r = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+  // where each one lies before it is sorted: anywhere, at any angle, but always the same
+  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows" style="--art:url(&quot;data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}&quot;)">${order.map((k, i) => `<i class="pg" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14)}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
 })();
-const job = (p, i) => `
-  <article class="job" id="job-${p.id}">
-    <header><h3><a href="${url(p)}">${p.title}</a></h3><p>${esc(p.lead)}</p></header>
-    ${film(p, i === 0)}
-    ${partList(p)}
-    <footer><p>${esc(p.made)}</p><div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="lnk" href="${url(p)}">Full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div></footer>
-  </article>`.replace(/<a class="lnk" data-repo=""[^>]*>Code<\/a>/, '');
-const role = (r) => `<article class="role"><h3>${r.title}</h3><p class="when">${r.at}, ${r.when}</p>${r.parts.map(([h, li]) => `${h ? `<h4>${h}</h4>` : ''}<ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</article>`;
+const plus = '<i class="plus" aria-hidden="true"></i>';
+const row = (title, when, more, open = '') => `<details class="row"${open}><summary><h3>${title}</h3><span class="when">${when}</span>${plus}</summary><div class="more">${more}</div></details>`;
+const role = (r) => row(r.title, `${r.at}, ${r.when}`, r.parts.map(([h, li]) => `${h ? `<h4>${h}</h4>` : ''}<ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join(''));
 
 page({
   file: 'index.html', at: 'home', image: '/assets/og/home.jpg',
@@ -197,13 +202,14 @@ page({
 <section class="poster" id="home" aria-label="Introduction">
   <div class="words">
     <div class="name"><h1>Md Mojahid</h1><span class="views" id="views" hidden title="Site views">${eye}<b id="vcount">0</b></span></div>
-    <h2>I close the books, <br>then automate <br class="nar">the close.</h2>
+    <h2>I close the books, <br>then automate the close.</h2>
     <p class="who">Finance automation, Record to Report</p>
     <p class="now"><i></i><span class="rot" id="rot">Building something</span></p>
     <div class="cta"><a class="btn" href="mailto:${EMAIL}">Say hello</a><button class="btn o" data-act="copy">Copy email</button></div>
   </div>
   <div class="world">
-    <i class="disc" aria-hidden="true"></i>
+    <i class="disc" aria-hidden="true"></i><i class="stars" aria-hidden="true"></i>
+    <i class="gull" aria-hidden="true"><i><svg viewBox="0 0 28 10"><path d="M2 7Q8 0 14 6Q20 0 26 7"/></svg></i></i><i class="gull" aria-hidden="true"><i><svg viewBox="0 0 28 10"><path d="M2 7Q8 0 14 6Q20 0 26 7"/></svg></i></i><i class="gull" aria-hidden="true"><i><svg viewBox="0 0 28 10"><path d="M2 7Q8 0 14 6Q20 0 26 7"/></svg></i></i>
     ${scene('bay', 'day')}
     ${scene('ice', 'night')}
     <canvas class="water" aria-hidden="true"></canvas>
@@ -215,16 +221,18 @@ page({
   <div><p>I follow that question until the idea becomes something I can actually build.</p><p><b>Senior Associate in Record to Report at Genpact.</b> <span id="clock">Based in Kolkata.</span></p>${links}</div>
 </section>
 <section class="work" id="work" aria-labelledby="h-work">
-  <div class="lead"><h2 id="h-work">Each one started as something I did by hand</h2><p>Five automations are built and a sixth is on the way. The films show the problem first, then every step.</p></div>${PROJECTS.map(job).join('')}
+  <div class="lead"><h2 id="h-work">Each one started as something I did by hand</h2><p>One is in use, one is delivered, one is in testing and one is in progress.</p></div>
+${stage(PROJECTS)}
 </section>
 <section class="ref" id="process" aria-labelledby="h-process">
-  <div><h2 id="h-process">49 pages, so nobody has to guess</h2><p>Before I automate a process I learn how it really works, and I write it down so others can follow it. For a global life sciences client I wrote the reference for the close and the reconciliations, for a team of 25 in the middle of a transition.</p><p>I also reviewed and standardised the procedures of two teams before go-live.</p><p class="small">The document belongs to the client, so only an outline is drawn here.</p></div>
+  <div><h2 id="h-process">49 pages, so nobody has to guess</h2><p>Before I automate a process I learn how it really works, and I write it down. For a global life sciences client I wrote the reference for the close and the reconciliations, for a team of 25 in the middle of a transition.</p><p class="small">The document belongs to the client, so only an outline is drawn here.</p></div>
   ${pages49}
 </section>
-<section class="life" id="experience" aria-label="Experience, education and toolkit">
-  <div><h2>Experience</h2>${ROLES.map(role).join('')}</div>
-  <div><h2>Education</h2>${EDUCATION.map((e) => `<article class="role"><h3>${e.title}</h3><p class="when">${e.at}, ${e.when}, ${e.grade}</p><p>${e.college}</p></article>`).join('')}
-    <h2>Toolkit</h2>${TOOLKIT.map(([h, l]) => `<article class="role kit"><h3>${h}</h3><p>${l.map((c) => (Array.isArray(c) ? `<a href="/work/${c[1]}/">${c[0]}</a>` : esc(c))).join(', ')}.</p></article>`).join('')}</div>
+<section class="life" id="experience" aria-labelledby="h-life">
+  <h2 id="h-life">Experience</h2>
+  <div>${ROLES.map(role).join('')}
+  ${row('Education', 'M.Com and B.Com (Honours), both Grade A', EDUCATION.map((e) => `<p><b>${e.title}</b><br>${e.college}, ${e.at}<br>${e.when}, ${e.grade}</p>`).join(''))}
+  ${row('Toolkit', 'SAP, BlackLine, Excel VBA, Power Query, Apps Script', TOOLKIT.map(([h, l]) => `<p><b>${h}</b><br>${l.map((c) => (Array.isArray(c) ? `<a href="/work/${c[1]}/">${c[0]}</a>` : esc(c))).join(', ')}</p>`).join(''))}</div>
 </section>
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="say2"><h2 id="h-contact">Have a close that still runs on copy and paste?</h2><p>Open to roles in finance and automation. Based in Kolkata, open to relocation and remote work.</p><a class="em" href="mailto:${EMAIL}">${EMAIL}</a><div class="cta"><button class="btn o" data-act="vcard">Save contact</button><button class="btn o" data-act="share">Share this site</button></div></div>
@@ -235,8 +243,8 @@ page({
 
 /* ---------- project pages ---------- */
 const example = (id) => {
-  const e = EXAMPLES[id], cls = (i) => [e.num.includes(i) ? 'n' : '', e.code.includes(i) ? 'k' : ''].filter(Boolean).join(' ');
-  return `<p>${esc(e.cap)}</p><div class="ex"><table><thead><tr>${e.head.map((h, i) => `<th${e.num.includes(i) ? ' class="n"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${e.rows.map((r) => `<tr>${r.map((c, i) => `<td data-h="${esc(e.head[i])}"${cls(i) ? ` class="${cls(i)}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${esc(e.res)}</p>`;
+  const e = EXAMPLES[id], cls = (i, c) => [e.num.includes(i) ? 'n' : '', e.code.includes(i) ? 'k' : '', (e.head[i] + c).length > 20 ? 'lg' : ''].filter(Boolean).join(' ');
+  return `<p>${esc(e.cap)}</p><div class="ex"><table><thead><tr>${e.head.map((h, i) => `<th${e.num.includes(i) ? ' class="n"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${e.rows.map((r) => `<tr>${r.map((c, i) => `<td data-h="${esc(e.head[i])}"${cls(i, c) ? ` class="${cls(i, c)}"` : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p>${esc(e.res)}</p>`;
 };
 const { DEMO } = await import('./demos.mjs');
 PROJECTS.forEach((p, i) => {
@@ -247,19 +255,15 @@ PROJECTS.forEach((p, i) => {
     ...(DEMO[p.id] ? [['try', HEAD[p.id], DEMO[p.id]({ fill, read, here })]] : []),
     ['example', 'An example', example(p.id)],
     ['rules', 'The rules it keeps', `<div class="rules">${p.rules.map(([b, s]) => `<div><h3>${esc(b)}</h3><p>${esc(s)}</p></div>`).join('')}</div>`],
-    ['log', 'What broke on the way', `<div class="log">${p.log.map(([t, a, b, c], k) => `<details${k === 0 ? ' open' : ''}><summary><h3>${esc(t)}</h3><svg class="ln chev" viewBox="0 0 24 24" aria-hidden="true">${I.chev}</svg></summary><div><p>${esc(a)} ${esc(b)}</p><p><b>What I did:</b> ${esc(c)}</p></div></details>`).join('')}</div>`],
+    ['log', 'What broke on the way', `<div class="log">${p.log.map(([t, a, b, c], k) => `<details><summary><h3>${esc(t)}</h3>${plus}</summary><div><p>${esc(a)} ${esc(b)}</p><p><b>What I did:</b> ${esc(c)}</p></div></details>`).join('')}</div>`],
     ['code', 'The code', p.repo ? `<p>${esc(p.code)}</p><div class="cta"><a class="btn" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>${fill('github')}Read it on GitHub</a><span class="small" data-soon>It opens on GitHub soon.</span></div>` : '<p>I built this one in my previous role, so its code is not public. The film and the example show what it did.</p>']
   ];
   page({
     file: `work/${p.id}/index.html`, at: 'work', kind: 'article', image: `/assets/og/${p.id}.jpg`,
     title: `${p.title}, by Md Mojahid`, desc: p.lead + ' ' + p.short,
     main: `<main id="main" class="case">
-<header class="c-head"><a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1><p class="big">${esc(p.lead)}</p><p>${esc(p.made)}</p>
-<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : ''}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code on GitHub</a>` : ''}<button class="lnk" data-act="link">Copy the link</button></div></header>
-<section class="job solo" aria-label="The film">
-    ${film(p, true)}
-    ${partList(p)}
-</section>
+${stage([p], `<header><a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>
+      <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>`)}
 <div class="c-body"><nav class="toc" aria-label="On this page">${secs.map(([id, t]) => `<a href="#${id}" data-sec="${id}">${t}</a>`).join('')}</nav>
 <div class="c-main">${secs.map(([id, t, h]) => `<section class="sec" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${t}</h2>${h}</section>`).join('\n')}</div></div>
 <nav class="nextp" aria-label="Other automations"><a href="${url(next)}" data-next><span>Next</span>${next.title}</a><a class="lnk" href="${url(prev)}" data-prev>Back to ${prev.title}</a></nav>

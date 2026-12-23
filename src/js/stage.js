@@ -1,0 +1,109 @@
+import { $, $$, root, reduce, fine, lite, esc } from './util.js';
+
+/*
+ * One laptop shows the films of all projects. It stays where it is while the page moves on; the landscape behind it, the words
+ * and the film change with the project. There is only ever one video in the page, and it starts when the page has come to rest,
+ * so a phone never decodes two films, and never has to start one in the middle of a scroll.
+ * Films start silently, because browsers want it so. The sound button turns the beat on, and it stays on for the next film.
+ */
+const calm = reduce || !!(navigator.connection && navigator.connection.saveData);
+const EASE = 'cubic-bezier(.62,0,.1,1)', TURN = 640, REST = 150;
+
+export const stage = () => {
+  const show = $('.show'); if (!show) return;
+  const st = $('.stage', show), acts = $$('.prj', st), lands = $$('.wld', st), pics = $$('.scr img', st), scr = $('.scr', st), v = $('video', scr), lap = $('.lap', st), tilt = $('.tilt', st), lid = $('.lid', st), say = $('.cp', st), segs = $('.segs', st), snd = $('.sound', st), full = $('.big2', st), bar = $('.top');
+  const P = acts.map((a) => ({ w: a.dataset.w, base: a.dataset.film, dur: +a.dataset.dur, parts: JSON.parse(a.dataset.parts) }));
+  const marks = $$('.mk', show), wide = matchMedia('(min-width:700px)');
+  let cur = -1, part = -1, fills = [], stopped = calm, near = false, covered = false, busy = false, moved = 0, loaded = '', raf = 0, wait = 0, loud = false;
+
+  /* ---------- the marks and the words under the laptop ---------- */
+  const words = (i, n, soft) => {
+    const x = P[i].parts[n]; say.innerHTML = `<b>${x.n ? `<i>${x.n}</i>` : ''}${esc(x.h)}</b><span>${esc(x.s)}</span>`;
+    if (!soft && !reduce) [...say.children].forEach((e, k) => e.animate([{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: k * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
+  };
+  const strip = (i) => {
+    const p = P[i]; segs.innerHTML = p.parts.map((x, n) => `<button type="button" style="flex-grow:${(((p.parts[n + 1] || { t: p.dur }).t - x.t) || 1).toFixed(2)}" aria-label="${esc((x.n ? 'Step ' + x.n + ': ' : '') + x.h)}"><i></i></button>`).join('');
+    fills = $$('i', segs); [...segs.children].forEach((b, n) => b.addEventListener('click', () => jump(p.parts[n].t + 0.02)));
+  };
+  const paint = (soft) => {
+    const p = P[cur], t = loaded === p.base ? v.currentTime : 0; let n = p.parts.length - 1; while (n > 0 && t < p.parts[n].t - 0.02) n--;
+    if (n !== part) { part = n; fills.forEach((x, k) => { x.style.transform = `scaleX(${k < n ? 1 : 0})`; }); [...segs.children].forEach((b, k) => { if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); words(cur, n, soft); }
+    fills[n].style.transform = `scaleX(${Math.min(1, (t - p.parts[n].t) / ((p.parts[n + 1] || { t: p.dur }).t - p.parts[n].t)).toFixed(4)})`;
+  };
+  const tick = () => { paint(); raf = v.paused || lite() ? 0 : requestAnimationFrame(tick); };
+
+  /* ---------- the film ---------- */
+  const live = () => { scr.classList.add('live'); };
+  const load = () => { const p = P[cur]; if (loaded === p.base) return; scr.classList.remove('live'); loaded = p.base; v.preload = 'auto'; v.src = p.base + (wide.matches ? '' : '-s') + '.mp4'; };
+  const wanted = () => near && !busy && !stopped && !covered && !document.hidden;
+  const start = () => {
+    clearTimeout(wait); if (!wanted()) { if (!v.paused) v.pause(); return; }
+    const rest = REST - (performance.now() - moved); if (rest > 0 && v.paused) { wait = setTimeout(start, rest + 10); return; }
+    load(); if (!v.paused) return;
+    const p = v.play(); if (p) p.catch((e) => { if (!e || e.name !== 'NotAllowedError') return; if (loud) { hear(false); start(); } else { stopped = true; st.classList.add('wait'); } });
+  };
+  const jump = (t) => { stopped = false; st.classList.remove('wait'); load(); const go = () => { v.currentTime = t; moved = 0; start(); paint(); }; if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true }); };
+  const hear = (on) => { loud = on; v.muted = !on; snd.setAttribute('aria-pressed', on); $('.tx', snd).textContent = on ? 'Sound on' : 'Sound'; };
+  v.addEventListener('playing', () => { st.classList.remove('wait'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(live); else setTimeout(live, 90); if (!raf) raf = requestAnimationFrame(tick); });
+  v.addEventListener('timeupdate', () => { if (!raf) paint(); }); v.addEventListener('seeked', () => paint());
+  snd.addEventListener('click', () => { hear(!loud); if (loud && (stopped || v.paused)) { stopped = false; moved = 0; start(); } });
+  $('.pp', st).addEventListener('click', () => { stopped = !v.paused; st.classList.toggle('wait', stopped); moved = 0; if (stopped) v.pause(); else start(); });
+  full.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+      if (scr.requestFullscreen) { await scr.requestFullscreen({ navigationUI: 'hide' }); try { await screen.orientation.lock('landscape'); } catch (e) { /* not on this device */ } } else if (v.webkitEnterFullscreen) { load(); v.webkitEnterFullscreen(); }
+      hear(true); stopped = false; moved = 0; start();
+    } catch (e) { /* not allowed here */ }
+  });
+
+  /* ---------- from one project to the next ---------- */
+  const dress = (i) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.inert = k !== i; }); part = -1; strip(i); paint(cur < 0); };
+  const turn = (i, soft) => {
+    if (i === cur || busy) return;
+    const old = cur, d = i > old ? 1 : -1; clearTimeout(wait); v.pause(); st.classList.toggle('back', d < 0); st.classList.toggle('still', soft || old < 0); cur = i;
+    const swap = () => { scr.classList.remove('live'); pics.forEach((p, k) => p.classList.toggle('on', k === i)); };
+    if (soft || old < 0 || reduce) { swap(); dress(i); lands.forEach((l, k) => l.classList.toggle('on', k === i)); return; }
+    busy = true; const to = lands[i], from = lands[old], time = { duration: TURN, easing: EASE, fill: 'both' };
+    // the next landscape is uncovered by an edge that moves over the old one: two transforms that cancel each other out
+    to.classList.add('go'); const a = to.animate([{ transform: `translateY(${d * 100}%)` }, { transform: 'none' }], time), b = to.firstElementChild.animate([{ transform: `translateY(${d * -100}%)` }, { transform: 'none' }], time);
+    lid.animate([{ transform: 'rotateX(0deg)', easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: 'rotateX(-52deg)', offset: 0.42, easing: 'cubic-bezier(.16,.9,.3,1)' }, { transform: 'rotateX(0deg)' }], { duration: TURN + 60 });
+    setTimeout(() => { swap(); dress(i); }, TURN * 0.42);
+    a.onfinish = () => { to.classList.add('on'); to.classList.remove('go'); from.classList.remove('on'); a.cancel(); b.cancel(); busy = false; const n = here(); if (n !== cur) turn(n); else start(); };
+    if (navigator.vibrate && !fine) try { navigator.vibrate(5); } catch (e) { /* not allowed */ }
+  };
+  const here = () => { if (P.length < 2) return 0; const y = -show.getBoundingClientRect().top, one = marks[1].offsetTop || 1; return Math.max(0, Math.min(P.length - 1, Math.round(y / one))); };
+
+  // "1 of 4" goes one project on, and from the last one to what comes after
+  $$('.of', st).forEach((b) => b.addEventListener('click', () => { const n = +b.dataset.turn; scrollTo({ top: show.getBoundingClientRect().top + scrollY + (n < P.length ? marks[n].offsetTop : show.offsetHeight - bar.offsetHeight), behavior: reduce ? 'auto' : 'smooth' }); }));
+
+  let frame = 0;
+  const look = () => { frame = 0; const r = st.getBoundingClientRect(), h = bar.offsetHeight; root.classList.toggle('over', r.top <= h * 0.5 && r.bottom > h * 0.6); if (r.top < innerHeight && r.bottom > 0) turn(here()); };
+  addEventListener('scroll', () => { moved = performance.now(); if (!frame) frame = requestAnimationFrame(look); if (near && v.paused) start(); }, { passive: true });
+  addEventListener('resize', () => { if (!frame) frame = requestAnimationFrame(look); });
+  turn(here(), true); look();
+
+  new IntersectionObserver((es) => { near = es[0].intersectionRatio > 0.72; start(); }, { threshold: [0, 0.5, 0.72, 0.85, 1] }).observe(scr);
+  document.addEventListener('visibilitychange', start);
+  addEventListener('covered', () => { covered = true; start(); }); addEventListener('uncovered', () => { covered = false; start(); });
+  if (stopped) st.classList.add('wait');
+
+  // the laptop leans a little towards the pointer
+  if (fine && !reduce) {
+    let x = 0, y = 0, X = 0, Y = 0, on = 0;
+    const f = () => { x += (X - x) * 0.09; y += (Y - y) * 0.09; tilt.style.transform = `rotateY(${x.toFixed(3)}deg) rotateX(${y.toFixed(3)}deg)`; on = Math.abs(X - x) + Math.abs(Y - y) > 0.01 ? requestAnimationFrame(f) : 0; };
+    st.addEventListener('pointermove', (e) => { const r = lap.getBoundingClientRect(); X = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / r.width)) * 4.2; Y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / r.height)) * -2.6; if (!on) on = requestAnimationFrame(f); }, { passive: true });
+    st.addEventListener('pointerleave', () => { X = Y = 0; if (!on) on = requestAnimationFrame(f); });
+  }
+  // browsers that cannot tie an animation to scrolling open the laptop once it is there
+  if (P.length > 1 && !reduce && !CSS.supports('animation-timeline: scroll()')) {
+    lid.style.transform = 'rotateX(-80deg)'; new IntersectionObserver((es, o) => { if (es[0].intersectionRatio > 0.4) { o.disconnect(); lid.animate([{ transform: 'rotateX(-80deg)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.16,1,.3,1)' }); lid.style.transform = ''; } }, { threshold: [0, 0.4, 0.6] }).observe(lap);
+  }
+};
+
+/* ---------- 49 pages that sort themselves ---------- */
+export const pages = () => {
+  const box = $('#pages'); if (!box || reduce) return;
+  box.classList.add('wild');
+  new IntersectionObserver((es) => { const r = es[0].intersectionRatio; if (r > 0.55) box.classList.remove('wild'); else if (r === 0) box.classList.add('wild'); }, { threshold: [0, 0.3, 0.55, 0.8] }).observe(box);
+  let t = 0; box.addEventListener('click', () => { box.classList.add('mix'); clearTimeout(t); t = setTimeout(() => box.classList.remove('mix'), 430); });
+};

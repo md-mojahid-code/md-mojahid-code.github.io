@@ -2,18 +2,20 @@ import { $$, onLoad, reduce, idle } from './util.js';
 import { themes, themeWave, otherPicture } from './theme.js';
 import { chrome, watchSpeed, home, go } from './chrome.js';
 import { clocks, homePage } from './home.js';
-import { films } from './films.js';
+import { stage, pages } from './stage.js';
 import { sapDemo } from './sap.js';
 import { bankDemo } from './bank.js';
+import { spotDemo } from './spot.js';
 
 // addresses of the old one-page version
 const OLD = { 'ic-tracker': 'ic-invoice-desk', 'bank-standardiser': 'bank-statement-standardiser', 'sap-journal-poster': 'sap-journal-poster', 'close-suite': 'close-suite' }, h = location.hash.slice(1);
 if (home && OLD[h]) location.replace('/work/' + OLD[h] + '/');
 
-themes(); chrome(); clocks(); watchSpeed(); films();
+themes(); chrome(); clocks(); watchSpeed(); stage(); pages();
 if (home) homePage();
 $$('[data-demo=sap]').forEach(sapDemo);
 $$('[data-demo=bank]').forEach(bankDemo);
+$$('[data-demo=spot]').forEach(spotDemo);
 
 // the wave plays when somebody arrives or reloads, not on every step inside the site
 const nav = performance.getEntriesByType('navigation')[0], inside = document.referrer && new URL(document.referrer).origin === location.origin;

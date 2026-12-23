@@ -62,6 +62,7 @@ const out = (u) => () => window.open(u, '_blank', 'noopener');
 const ITEMS = [
   ...DATA.projects.map((p) => ({ t: p.title, d: p.short, g: 'Projects', k: 'Project', s: p.words, run: () => go('/work/' + p.id + '/') })),
   { t: 'Click through IC Invoice Desk', d: 'The real tool with invented data, best on a laptop', g: 'Try it', k: 'Demo', s: 'live demo intercompany', run: () => go('/demo/ic-invoice-desk/') },
+  { t: 'Beat the script', d: 'Find the new invoice by eye, against the clock', g: 'Try it', k: 'Game', s: 'game new missing invoice spot', run: () => go('/work/ic-invoice-desk/#try') },
   { t: 'Run the SAP macro', d: 'Watch a journal being checked and typed in', g: 'Try it', k: 'Demo', s: 'debit credit balance journal', run: () => go('/work/sap-journal-poster/#try') },
   { t: 'Read a bank statement', d: 'Three banks in, one list out', g: 'Try it', k: 'Demo', s: 'csv parse standard bank', run: () => go('/work/bank-statement-standardiser/#try') },
   ...[['#home', 'Home', 'Introduction and profile'], ['#work', 'Automations', 'What I have built and what it does'], ['#process', 'Process', 'How I document a close'], ['#experience', 'Experience', 'Roles, education and toolkit'], ['#contact', 'Contact', 'Email, LinkedIn, GitHub, contact card']].map(([h, t, d]) => ({ t, d, g: 'Pages', k: 'Section', run: () => go('/' + h) })),

@@ -1,5 +1,6 @@
 import { $, $$, root, reduce, esc, onLoad, idle } from './util.js';
 import { water } from './water.js';
+import { flip } from './theme.js';
 
 /* ---------- the avatar ---------- */
 // He stands free in the picture: clips with a see-through background. A short hello with the sunglasses on arrival, then
@@ -87,7 +88,6 @@ export const homePage = () => {
   avatar(); status();
   window.__water = water($('.world'));
   onLoad(() => idle(views));
-  // the 49 pages are laid out one by one, once, when somebody gets there
-  const pages = $('.pages');
-  if (pages && !reduce) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { pages.classList.add('turn'); o.disconnect(); } }, { threshold: 0.35 }).observe(pages);
+  // touch the sun and it goes down, touch the moon and it is day
+  const sky = $('.disc'); sky.style.cursor = 'pointer'; sky.addEventListener('click', flip);
 };

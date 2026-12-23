@@ -10,11 +10,11 @@ export const bankDemo = (box) => {
   let text, at = 0, last = null;
   const table = (rows) => rows.map((r) => `<tr><td class="b">${esc(r.bank.replace(' Bank', ''))}<small class="d2">${day(r.date)}</small></td><td class="dt">${day(r.date)}</td><td><span>${esc(r.text)}</span>${r.ref ? `<small>${esc(r.ref)}</small>` : ''}</td><td class="n${r.cents < 0 ? '' : ' in'}">${money(r.cents / 100)}</td><td>${esc(r.currency)}</td></tr>`).join('');
   const read = () => {
-    last = runStatements(FILES.map((f, i) => ({ name: f.name, text: text[i] })), banks, [], { 'Larkfield Bank': FILES[2].before });
+    last = runStatements(FILES.map((f, i) => ({ name: f.name, text: text[i] })), banks, [], Object.fromEntries(FILES.map((f) => [f.bank.name, f.before])));
     out.innerHTML = table(last.fresh.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) || '<tr><td colspan="5" class="mute">No bank adds up, so the list stays empty.</td></tr>';
     tabs.innerHTML = FILES.map((f, i) => `<button type="button" role="tab" data-b="${i}" aria-selected="${i === at}"><i class="${last.report[i].ok ? 'ok' : 'no'}"></i>${esc(f.bank.name.replace(' Bank', ''))}</button>`).join('');
-    const r = last.report[at], p = r.problems.map((x) => ` Line ${x.line}, ${x.why}: ${x.text}`).join('');
-    sum.className = 'sum ' + (r.ok ? 'good' : 'bad'); sum.textContent = ((r.ok ? r.added + ' lines. ' : 'This bank waits. ') + r.text + p).replace(/\d{4,}\.\d\d\b/g, (m) => money(+m));
+    const r = last.report[at], p = r.problems.map((x) => ` Line ${x.line}, ${x.why}: ${x.text}`).join(''), nice = r.text.replace(/\d{4,}\.\d\d\b/g, (m) => money(+m));
+    sum.className = 'sum ' + (r.ok ? 'good' : 'bad'); sum.textContent = (r.ok ? r.added + (r.added === 1 ? ' line. ' : ' lines. ') : 'This bank waits. ') + nice + p;
     $('.tot', box).textContent = last.fresh.length + ' lines from ' + last.report.filter((x) => x.ok).length + ' of 3 banks';
   };
   const show = (i) => { at = i; area.value = text[i]; read(); };

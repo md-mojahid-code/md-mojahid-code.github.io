@@ -19,17 +19,23 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - `src/build.mjs` writes the pages. Each one carries only the styles it uses.
 - One layout for phones, tablets, laptops and large screens, from 320 to 3440 pixels wide. On a phone, tables become cards.
 - The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it.
+- The four projects share one laptop. It stays in place while the page moves on, and the landscape behind it, the words and the film change. There is only one video in the page, and it starts when the page has come to rest, so a small phone never decodes two at once.
+- By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
+- From page to page the laptop travels along (view transitions), and 49 loose pages sort themselves when you get there.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
 - Works offline after the first visit.
 
 ### The films
 
-Every automation has a short film: the problem, each step, the result. They are not recordings of a screen. Each film is a web page with one clock (`src/films`), so a script can ask for any moment and shoot sixty even frames a second, with motion blur when the camera moves. There is a tall cut for phones and a wide one for everything else.
+Every automation has a short film: the problem, each step, the result. They are not recordings of a screen. Each film is a web page with one clock (`src/films`), so a script can ask for any moment and shoot sixty even frames a second, with the motion blur of a real camera. Everything sits on a beat: cuts, clicks and landings fall on it.
+
+The sound is made the same way. While a film is drawn, it writes down what can be heard, and `sound.py` synthesises a beat of its own for every film, with each click and key exactly where the picture has it. No samples, no borrowed music.
 
 ```bash
-npm install && npm run build                                   # the pages
-python3 src/films/render.py desk wide --out desk-wide.mp4      # one film, about four minutes
-src/films/encode.sh . desk wide ic-invoice-desk                # and its small file for the site
+npm install && npm run build                                                   # the pages
+python3 src/films/render.py sap --out sap.mp4                                  # one film, about a minute
+python3 src/films/sound.py sap.json sap sap.wav                                # its beat and its clicks
+src/films/encode.sh . sap sap-journal-poster                                   # and the files for the site
 ```
 
 All figures in the demos and films are invented. Illustrations by Yasir Noori, used with permission. Font: Commissioner by Kostas Bartsokas, under the SIL Open Font License.

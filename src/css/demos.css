@@ -1,50 +1,61 @@
 
 /* ---------- things to try on the project pages ---------- */
-.demo{margin-top:1.6rem;display:grid;gap:1.8rem}
+.demo{margin-top:1rem;display:grid;gap:1.3rem}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
-.dh b{font:800 1.45rem/1.1 var(--show);letter-spacing:-.022em}
+.dh b{font:800 1.28rem/1.1 var(--show);letter-spacing:-.022em}
 .dh span,.dh label{color:var(--soft);font-size:.95rem}
 .demo select{height:40px;margin-left:6px;padding:0 8px;border:0;border-radius:8px;background:var(--tint2);color:var(--ink);font:600 1rem var(--sans)}
-.demo table{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:.98rem}
+.demo table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.98rem}
 .demo th{padding:0 10px 1px;text-align:left;font-weight:600;font-size:.88rem;color:var(--soft)}
-.demo td{height:48px;padding:4px 10px;background:var(--tint);transition:background-color .2s}
+.demo td{height:42px;padding:3px 10px;background:var(--tint);transition:background-color .2s}
 .demo td:first-child{border-radius:9px 0 0 9px;font-weight:600}
 .demo td:last-child{border-radius:0 9px 9px 0}
 .demo .n{text-align:right;white-space:nowrap}
 .dbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:1rem}
 .dbar .btn[aria-pressed=true]{background:var(--tint2)}
 .demo .btn:disabled{opacity:.5;transform:none;cursor:default}
-.say,.sum{margin-top:1rem;min-height:3.1em;font-weight:600;line-height:1.5}
+.say,.sum{margin-top:.8rem;min-height:3.05em;font-weight:600;line-height:1.5}
 .good{color:var(--ok)}
 .bad{color:var(--bad)}
 .wd{display:none}
 .dt{white-space:nowrap}
-.sheet2 input{width:100%;min-width:5.7rem;height:40px;padding:0 8px;border:0;border-radius:7px;background:var(--page);color:inherit;font:600 1rem var(--sans);text-align:right}
+.sheet2 input{width:100%;min-width:5.7rem;height:34px;padding:0 8px;border:0;border-radius:7px;background:var(--page);color:inherit;font:600 1rem var(--sans);text-align:right}
 .sheet2 .at td{background:color-mix(in srgb,var(--sun) 46%,var(--page))}
 .sheet2 .ok td{background:color-mix(in srgb,var(--ok) 13%,var(--page))}
 .sheet2 .ok.at td{background:color-mix(in srgb,var(--sun) 46%,var(--page))}
 .sheet2 .no td{background:color-mix(in srgb,var(--bad) 17%,var(--page))}
+/* the missing invoice */
+.demo.spot{display:block;max-width:34rem}
+.clk{font-variant-numeric:tabular-nums}
+.dh .clk{font-size:2rem;color:var(--print)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:.7rem}
+.two2 h3{margin-bottom:.35rem}
+.two2 ol{display:grid;gap:3px;padding:5px;border-radius:13px;background:var(--tint)}
+.two2 span,.two2 button{display:block;width:100%;height:29px;padding:0 9px;border-radius:7px;font-weight:600;line-height:29px;text-align:left;-webkit-tap-highlight-color:transparent}
+.two2 button{background:var(--page)}
+.two2 .no{background:color-mix(in srgb,var(--bad) 20%,var(--page))}
+.two2 .yes{background:#1f9d5b;color:#fff}
+.idle .two2 span{filter:blur(5px);opacity:.5}
 /* the stand-in for the SAP screen: grey and square, like the real one */
 .form{align-self:start;padding:8px 14px 16px;border-radius:6px;background:var(--tint2)}
-.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px;margin-top:10px}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 9px;margin-top:6px}
 .fg>div{grid-column:span 2}
 .fg>.s{grid-column:span 1}
 .fg>.w{grid-column:1/-1}
-.fg.two{margin-top:20px}
-.fg.two>div:nth-child(2){grid-column:span 3}
-.fg.two>div:nth-child(3){grid-column:1/-1}
+.fg.two{margin-top:12px}
+.fg.two>div:nth-child(4){grid-column:1/-1}
 .fg span{display:block;margin-bottom:3px;font-size:.84rem;color:var(--soft);white-space:nowrap}
-.fg output{display:block;height:38px;padding:0 10px;overflow:hidden;border-radius:3px;background:var(--page);font-weight:600;font-size:1rem;line-height:38px;white-space:nowrap}
+.fg output{display:block;height:33px;padding:0 9px;overflow:hidden;border-radius:3px;background:var(--page);font-weight:600;font-size:1rem;line-height:33px;white-space:nowrap}
 .fg .typing{box-shadow:inset 0 0 0 2px var(--sun)}
-.stop{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:6px;background:var(--sun);color:#0b2064;font-weight:600;opacity:0;transform:scale(.9);transition:opacity .2s,transform .3s cubic-bezier(.2,1.5,.4,1)}
+.stop{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:6px;background:var(--sun);color:#0b2064;font-weight:600;opacity:0;transform:scale(.9);transition:opacity .2s,transform .3s cubic-bezier(.2,1.5,.4,1)}
 .form.done .stop{opacity:1;transform:none}
 .btabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.btabs button{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:9px;font-weight:600}
+.btabs button{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:9px;font-weight:600}
 .btabs [aria-selected=true]{background:var(--print);color:var(--on)}
 .btabs i{width:10px;height:10px;border-radius:50%;background:#1fae5b}
 .btabs i.no{background:#f0563f}
-.raw textarea{display:block;width:100%;height:190px;margin-top:8px;padding:14px 16px;resize:vertical;overflow:auto;border:0;border-radius:12px;background:var(--tint);color:var(--ink);font:400 .84rem/1.7 var(--mono);white-space:pre}
-.roll{max-height:400px;margin-top:4px;overflow:auto;overscroll-behavior:contain}
+.raw textarea{display:block;width:100%;height:168px;margin-top:6px;padding:11px 13px;resize:vertical;overflow:auto;border:0;border-radius:12px;background:var(--tint);color:var(--ink);font:400 .84rem/1.7 var(--mono);white-space:pre}
+.roll{max-height:330px;margin-top:4px;overflow:auto;overscroll-behavior:contain}
 .roll thead th{position:sticky;top:0;z-index:1;background:var(--page);padding-bottom:4px}
 .roll td{height:auto;padding-block:9px;line-height:1.35;vertical-align:top}
 .roll small{display:block;color:var(--soft);font-size:.86rem;overflow-wrap:anywhere}
@@ -74,12 +85,12 @@
 /* ---------- the resume: one sheet of paper ---------- */
 .cvbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;max-width:56rem;margin:0 auto;padding:14px var(--px) 0}
 .cvbar p{color:var(--soft)}
-.sheet{max-width:56rem;margin:0 auto;padding:2rem var(--px) 3.4rem;font-size:1rem;line-height:1.52}
-.sheet h1{font-size:clamp(2.7rem,9vw,4rem);color:var(--print)}
-.sheet header p{margin-top:.5rem;font-weight:600;font-size:1.15rem}
+.sheet{max-width:56rem;margin:0 auto;padding:1.3rem var(--px) 2.4rem;font-size:1rem;line-height:1.52}
+.sheet h1{font-size:clamp(2.1rem,7.4vw,3.6rem);color:var(--print)}
+.sheet header p{margin-top:.5rem;font-weight:600;font-size:1.07rem}
 .sheet .who2{display:flex;flex-wrap:wrap;gap:0 1.3rem;margin-top:.7rem;font-weight:400;font-size:.97rem;line-height:1.85}
 .who2 a{white-space:nowrap;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:.25em}
-.sheet h2{margin:2.1rem 0 .6rem;font-size:1.6rem;color:var(--print)}
+.sheet h2{margin:1.5rem 0 .45rem;font-size:1.42rem;color:var(--print)}
 .sheet h3{font:700 1.08rem/1.35 var(--sans);letter-spacing:-.005em}
 .sheet h4{margin:.7rem 0 .15rem;font-size:1rem;font-weight:600}
 .sheet b{font-weight:600}

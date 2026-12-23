@@ -32,7 +32,7 @@ export const themes = () => {
 const curve = (x1, y1, x2, y2) => (x) => { let t = x; for (let i = 0; i < 6; i++) { const u = 1 - t, f = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t - x, d = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2); if (Math.abs(d) < 1e-5) break; t -= f / d; } const u = 1 - t; return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t; };
 
 // the picture of the other theme is fetched quietly, so the wave can show it
-export const otherPicture = () => { const i = $(root.dataset.theme === 'dark' ? '.scene.day img' : '.scene.night img'); if (!i) return Promise.resolve(); i.loading = 'eager'; return Promise.race([i.decode(), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {}); };
+export const otherPicture = () => { const d = root.dataset.theme === 'dark', i = $(d ? '.scene.day img' : '.scene.night img') || $(d ? '.wld.on .dy img' : '.wld.on .nt img'); if (!i) return Promise.resolve(); i.loading = 'eager'; return Promise.race([i.decode(), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {}); };
 
 export const themeWave = () => {
   if (reduce || chosen || document.hidden || !root.animate || scrollY > innerHeight * 0.4) return;

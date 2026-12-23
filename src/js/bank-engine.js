@@ -113,19 +113,24 @@ function newLines(rows, list) {
 }
 
 /*
- * Do the lines add up to what the bank says? With a balance on every line the first gap is named.
+ * Do the lines add up to what the bank says? With a balance on every line the first gap is named, and the first new line
+ * has to go on from the last known balance, so a lost first line is noticed too.
  * With only a closing balance, the last known balance plus the new lines must give it.
  */
-function proveBalance(rows, closing, before) {
-  const money = (c) => (c / 100).toFixed(2);
+function proveBalance(rows, closing, before, first) {
+  const money = (c) => (c / 100).toFixed(2), known = !(before === undefined || before === null || isNaN(before));
   for (let i = 1; i < rows.length; i++) {
     if (isNaN(rows[i].balance) || isNaN(rows[i - 1].balance)) continue;
     const off = rows[i].balance - rows[i - 1].balance - rows[i].cents;
     if (off) return { ok: false, text: 'Off by ' + money(off) + ' before line ' + rows[i].line + ' (' + rows[i].date + '). A line may be missing.' };
   }
+  if (known && first && !isNaN(first.balance)) {
+    const start = first.balance - first.cents;
+    if (start !== before) return { ok: false, text: 'Off by ' + money(start - before) + ' before line ' + first.line + ' (' + first.date + '): the list ends at ' + money(before) + ', this line goes on from ' + money(start) + '. A line may be missing.' };
+  }
   if (isNaN(closing)) return { ok: null, text: 'This file has no balance to check against.' };
-  if (rows.length && !isNaN(rows[rows.length - 1].balance)) return { ok: closing === rows[rows.length - 1].balance, text: 'Every line adds up to ' + money(closing) + '.' };
-  if (before === undefined || before === null || isNaN(before)) return { ok: null, text: 'First statement of this bank: its closing balance ' + money(closing) + ' is kept as the starting point.' };
+  if (rows.length && !isNaN(rows[rows.length - 1].balance)) return { ok: closing === rows[rows.length - 1].balance, text: 'The lines agree with the closing balance, ' + money(closing) + '.' };
+  if (!known) return { ok: null, text: 'First statement of this bank: its closing balance ' + money(closing) + ' is kept as the starting point.' };
   const off = closing - before - rows.reduce((a, r) => a + r.cents, 0);
   return off ? { ok: false, text: 'Off by ' + money(off) + ': ' + money(before) + ' plus the new lines is not ' + money(closing) + '.' } : { ok: true, text: money(before) + ' plus the new lines is ' + money(closing) + '.' };
 }
@@ -141,7 +146,7 @@ function runStatements(files, banks, list, balances) {
     const bank = banks.filter((b) => f.name.toLowerCase().indexOf(b.file.toLowerCase()) !== -1)[0];
     if (!bank) { report.push({ file: f.name, bank: '', added: 0, repeated: 0, ok: false, text: 'No bank in the settings has a file name like this.', problems: [] }); return; }
     const st = readStatement(f.text, bank), news = newLines(st.rows, list.concat(fresh));
-    const proof = proveBalance(st.rows.some((r) => !isNaN(r.balance)) ? st.rows : news.fresh, st.closing, after[bank.name]);
+    const proof = proveBalance(st.rows.some((r) => !isNaN(r.balance)) ? st.rows : news.fresh, st.closing, after[bank.name], news.fresh[0]);
     const good = proof.ok !== false && !st.problems.length;
     report.push({ file: f.name, bank: bank.name, added: good ? news.fresh.length : 0, repeated: news.repeated.length, ok: good, text: st.problems.length ? st.problems.length + (st.problems.length === 1 ? ' line' : ' lines') + ' could not be read, so nothing was added.' : proof.text, problems: st.problems });
     if (!good) return;

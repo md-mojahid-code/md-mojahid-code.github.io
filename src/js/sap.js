@@ -47,11 +47,11 @@ export const sapDemo = (box) => {
     form.classList.add('on');
     tell(use.fixed ? 'A date had its day and month the wrong way round. The one that fits the period is used.' : 'Every check passed. Opening F-02.', 'good'); await wait(use.fixed ? 1500 : 500); if (me !== run) return;
     if (innerWidth < 1024) form.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-    for (const [n, v] of [['date', use.date], ['type', 'SA'], ['company', 'NL10'], ['per', String(period.value)], ['cur', 'EUR'], ['ref', 'CARD ' + use.date.slice(0, 6) + use.date.slice(8)]]) { await type(n, v, me); if (me !== run) return; }
+    for (const [n, v] of [['date', use.date], ['post', use.date], ['type', 'SA'], ['company', 'NL10'], ['per', String(period.value)], ['cur', 'EUR'], ['ref', 'CARD ' + use.date.slice(0, 6) + use.date.slice(8)]]) { await type(n, v, me); if (me !== run) return; }
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i]; tr[i].classList.add('at'); tell(`Typing line ${i + 1} of ${rows.length}`);
-      ['key', 'acc', 'amt', 'txt'].forEach((n) => { field(n).textContent = ''; });
-      for (const [n, v] of [['key', r.k], ['acc', r.a], ['amt', money(r.d || r.c)], ['txt', r.t]]) { await type(n, v, me); if (me !== run) return; }
+      ['key', 'acc', 'sgl', 'amt', 'txt'].forEach((n) => { field(n).textContent = ''; });
+      for (const [n, v] of [['key', r.k], ['acc', r.a], ['sgl', r.k === '29' ? 'A' : ''], ['amt', money(r.d || r.c)], ['txt', r.t]]) { await type(n, v, me); if (me !== run) return; }
       await wait(170); tr[i].classList.remove('at');
     }
     form.classList.add('done'); tell('All lines are on the SAP screen. Nothing is held or posted: that is for a person.', 'good'); runB.disabled = false; $('span', runB).textContent = 'Run it again';
