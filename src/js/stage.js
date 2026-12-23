@@ -7,7 +7,7 @@ import { $, $$, root, reduce, fine, lite, esc } from './util.js';
  * Films start silently, because browsers want it so. The sound button turns the beat on, and it stays on for the next film.
  */
 const calm = reduce || !!(navigator.connection && navigator.connection.saveData);
-const EASE = 'cubic-bezier(.62,0,.1,1)', TURN = 640, REST = 150;
+const EASE = 'cubic-bezier(.62,0,.1,1)', TURN = 640, REST = 150, TAIL = 0.95;     // in the last second of a film its first title is already back
 
 export const stage = () => {
   const show = $('.show'); if (!show) return;
@@ -26,9 +26,9 @@ export const stage = () => {
     fills = $$('i', segs); [...segs.children].forEach((b, n) => b.addEventListener('click', () => jump(p.parts[n].t + 0.02)));
   };
   const paint = (soft) => {
-    const p = P[cur], t = loaded === p.base ? v.currentTime : 0; let n = p.parts.length - 1; while (n > 0 && t < p.parts[n].t - 0.02) n--;
+    const p = P[cur]; let t = loaded === p.base ? v.currentTime : 0, n = p.parts.length - 1; if (t > p.dur - TAIL) t = 0; while (n > 0 && t < p.parts[n].t - 0.02) n--;
     if (n !== part) { part = n; fills.forEach((x, k) => { x.style.transform = `scaleX(${k < n ? 1 : 0})`; }); [...segs.children].forEach((b, k) => { if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); words(cur, n, soft); }
-    fills[n].style.transform = `scaleX(${Math.min(1, (t - p.parts[n].t) / ((p.parts[n + 1] || { t: p.dur }).t - p.parts[n].t)).toFixed(4)})`;
+    fills[n].style.transform = `scaleX(${Math.min(1, (t - p.parts[n].t) / ((p.parts[n + 1] || { t: p.dur - TAIL }).t - p.parts[n].t)).toFixed(4)})`;
   };
   /* ---------- once, when a film is over, its pointer leaves the screen and shows the button of the project ---------- */
   const told = new Set();
@@ -59,7 +59,12 @@ export const stage = () => {
     load(); if (!v.paused) return;
     const p = v.play(); if (p) p.catch((e) => { if (!e || e.name !== 'NotAllowedError') return; if (loud) { hear(false); start(); } else { stopped = true; st.classList.add('wait'); } });
   };
-  const jump = (t) => { stopped = false; st.classList.remove('wait'); load(); const go = () => { v.currentTime = t; moved = 0; start(); paint(); }; if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true }); };
+  let ask = null;             // a jump that waits for its film
+  const jump = (t) => { stopped = false; st.classList.remove('wait'); load(); if (v.readyState < 1) { ask = { of: loaded, t }; return; } v.currentTime = t; moved = 0; start(); paint(); };
+  v.addEventListener('loadedmetadata', () => { const a = ask; ask = null; if (a && a.of === loaded && P[cur].base === loaded) jump(a.t); });
+  // no network: the play sign comes back, and a tap or the network itself tries again
+  v.addEventListener('error', () => { if (!loaded) return; loaded = ''; scr.classList.remove('live'); stopped = true; st.classList.add('wait'); });
+  addEventListener('online', () => { if (!loaded && stopped && !calm) { stopped = false; st.classList.remove('wait'); start(); } });
   const hear = (on) => { loud = on; v.muted = !on; snd.setAttribute('aria-pressed', on); $('.tx', snd).textContent = on ? 'Sound on' : 'Sound'; };
   v.addEventListener('playing', () => { st.classList.remove('wait'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(live); else setTimeout(live, 90); if (!raf) raf = requestAnimationFrame(tick); });
   v.addEventListener('timeupdate', () => { if (!raf) paint(); }); v.addEventListener('seeked', () => paint());
@@ -74,7 +79,7 @@ export const stage = () => {
   });
 
   /* ---------- from one project to the next ---------- */
-  const dress = (i) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.inert = k !== i; }); part = -1; strip(i); paint(cur < 0); };
+  const dress = (i) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); const had = acts.some((a, k) => k !== i && a.contains(document.activeElement)); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.inert = k !== i; }); if (had) { const b = $('.of', acts[i]); if (b) b.focus({ preventScroll: true }); } part = -1; strip(i); paint(cur < 0); dispatchEvent(new Event('tone')); };
   const turn = (i, soft) => {
     if (i === cur || busy) return;
     const old = cur, d = i > old ? 1 : -1; clearTimeout(wait); v.pause(); st.classList.toggle('back', d < 0); st.classList.toggle('still', soft || old < 0); cur = i;
@@ -94,9 +99,15 @@ export const stage = () => {
   $$('.of', st).forEach((b) => b.addEventListener('click', () => { const n = +b.dataset.turn; scrollTo({ top: show.getBoundingClientRect().top + scrollY + (n < P.length ? marks[n].offsetTop : show.offsetHeight - bar.offsetHeight), behavior: reduce ? 'auto' : 'smooth' }); }));
 
   let frame = 0;
-  const look = () => { frame = 0; const r = st.getBoundingClientRect(), h = bar.offsetHeight; root.classList.toggle('over', r.top <= h * 0.5 && r.bottom > innerHeight * 0.8); if (r.top < innerHeight && r.bottom > 0) turn(here()); };
+  const look = () => { frame = 0; const r = st.getBoundingClientRect(), h = bar.offsetHeight; const was = root.classList.contains('over'), on = r.top <= h * 0.5 && r.bottom > innerHeight * 0.8; if (was !== on) { root.classList.toggle('over', on); dispatchEvent(new Event('tone')); } root.classList.toggle('slid', on && r.top < -8); if (r.top < innerHeight && r.bottom > 0) turn(here()); };
   addEventListener('scroll', () => { moved = performance.now(); if (!frame) frame = requestAnimationFrame(look); if (near && v.paused) start(); }, { passive: true });
-  addEventListener('resize', () => { if (!frame) frame = requestAnimationFrame(look); });
+  // a phone that is turned, a window that is pulled: the page stays with the project it was on
+  let w0 = innerWidth, keep = -1, till = 0;
+  addEventListener('resize', () => {
+    if (innerWidth !== w0) { w0 = innerWidth; keep = P.length > 1 && root.classList.contains('over') ? cur : -1; till = performance.now() + 900; }
+    if (keep >= 0 && performance.now() < till) scrollTo({ top: show.getBoundingClientRect().top + scrollY + marks[keep].offsetTop, behavior: 'instant' });
+    if (!frame) frame = requestAnimationFrame(look);
+  });
   turn(here(), true); look();
 
   new IntersectionObserver((es) => { near = es[0].intersectionRatio > 0.72; start(); }, { threshold: [0, 0.5, 0.72, 0.85, 1] }).observe(scr);
@@ -122,5 +133,6 @@ export const pages = () => {
   const box = $('#pages'); if (!box || reduce) return;
   // where the browser can, they sort by the scroll itself (styles); elsewhere once they are in sight
   if (!CSS.supports('animation-timeline: scroll()')) box.classList.add('wild'), new IntersectionObserver((es) => { const r = es[0].intersectionRatio; if (r > 0.55) box.classList.remove('wild'); else if (r === 0) box.classList.add('wild'); }, { threshold: [0, 0.3, 0.55, 0.8] }).observe(box);
-  let t = 0; box.addEventListener('click', () => { box.classList.add('mix'); clearTimeout(t); t = setTimeout(() => box.classList.remove('mix'), 430); });
+  // a tap throws them up once more
+  box.addEventListener('click', () => $$('.pg', box).forEach((p, i) => p.animate([{ transform: 'none', easing: 'cubic-bezier(.2,.7,.3,1)' }, { transform: `translate(${p.style.getPropertyValue('--x')},${p.style.getPropertyValue('--y')}) rotate(${p.style.getPropertyValue('--r')}) scale(1.12)`, offset: 0.36, easing: 'cubic-bezier(.5,0,.15,1)' }, { transform: 'none' }], { duration: 1050, delay: i * 6 })));
 };

@@ -20,10 +20,15 @@ export const closeAll = hide;
 const popover = (name, box, button) => {
   panels[name] = {
     show() { box.classList.add('open'); button.setAttribute('aria-expanded', 'true'); },
-    hide() { box.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); }
+    hide() { if (box.contains(document.activeElement)) button.focus({ preventScroll: true }); box.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); }
   };
-  button.addEventListener('click', () => (open === name ? hide() : show(name)));
+  // opened with a key, the first entry has the focus; when the focus leaves, the panel closes
+  button.addEventListener('click', (e) => { if (open === name) hide(); else { show(name); if (!e.detail) $('a,button', box).focus({ preventScroll: true }); } });
+  box.addEventListener('focusout', (e) => { const to = e.relatedTarget; if (open === name && to && to !== button && !box.contains(to)) hide(); });
 };
+// while a window lies over the page, nothing behind it can be reached, and afterwards the focus is where it was
+let back = null;
+const cover = (on) => { if (on) back = document.activeElement; $('.page').inert = on; if (!on && back && back !== document.body) back.focus({ preventScroll: true }); };
 
 /* ---------- going places ---------- */
 export const go = (url) => hide(() => {
@@ -77,7 +82,7 @@ const ITEMS = [
 ];
 const GROUPS = ['All', 'Projects', 'Try it', 'Pages', 'Code', 'Actions', 'Links'];
 const pal = $('#pal'), q = $('#pq'), list = $('#pres');
-let found = [], sel = 0, group = 'All', was = null, focusBack = null;
+let found = [], sel = 0, group = 'All', was = null;
 const mark = (t, words) => (words.length ? t.split(new RegExp('(' + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig')).map((p, i) => (i % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p))).join('') : esc(t));
 const point = (i, scroll) => { const o = $('.sel', list), n = $('#po' + i); if (o) { o.classList.remove('sel'); o.setAttribute('aria-selected', 'false'); } sel = i; if (n) { n.classList.add('sel'); n.setAttribute('aria-selected', 'true'); q.setAttribute('aria-activedescendant', n.id); if (scroll) n.scrollIntoView({ block: 'nearest' }); } };
 const look = () => {
@@ -99,10 +104,10 @@ const chips = () => { $('#pchips').innerHTML = GROUPS.filter((g) => g !== 'Code'
 let asked = false;
 const askAll = () => { if (asked) return; asked = true; Promise.all(DATA.projects.filter((p) => p.repo && !seen.has(p.repo)).map((p) => isOpen(p.repo))).then((a) => { if (a.some(Boolean) && open === 'search') { was = null; chips(); look(); } }); };
 panels.search = {
-  show() { focusBack = document.activeElement; pal.hidden = false; q.value = ''; group = 'All'; was = null; chips(); look(); askAll(); dispatchEvent(new Event('covered')); setTimeout(() => (fine ? q : $('.pbox', pal)).focus({ preventScroll: true }), 20); },
-  hide() { pal.hidden = true; q.blur(); dispatchEvent(new Event('uncovered')); if (fine && focusBack) focusBack.focus({ preventScroll: true }); }
+  show() { cover(true); pal.hidden = false; q.value = ''; group = 'All'; was = null; chips(); look(); askAll(); dispatchEvent(new Event('covered')); setTimeout(() => (fine ? q : $('.pbox', pal)).focus({ preventScroll: true }), 20); },
+  hide() { pal.hidden = true; q.blur(); dispatchEvent(new Event('uncovered')); cover(false); }
 };
-panels.keys = { show() { $('#keys').hidden = false; $('#keys .pbox').focus(); }, hide() { $('#keys').hidden = true; } };
+panels.keys = { show() { cover(true); $('#keys').hidden = false; $('#keys .pbox').focus(); }, hide() { $('#keys').hidden = true; cover(false); } };
 
 /* ---------- wiring ---------- */
 export const chrome = () => {
@@ -130,7 +135,7 @@ export const chrome = () => {
       if (e.key === 'ArrowDown') { e.preventDefault(); point(Math.min(found.length - 1, sel + 1), true); } else if (e.key === 'ArrowUp') { e.preventDefault(); point(Math.max(0, sel - 1), true); } else if (e.key === 'Enter' && found[sel]) { e.preventDefault(); found[sel].run(); }
       return;
     }
-    if (typing || open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (typing || open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '?') show('keys');
     else if (e.key === 't' || e.key === 'T') flip();
     else { const n = e.key === 'ArrowRight' ? $('[data-next]') : e.key === 'ArrowLeft' ? $('[data-prev]') : null; if (n && !e.target.closest('video')) location.href = n.href; }
@@ -153,7 +158,7 @@ export const chrome = () => {
     [...new Set(marks.map((m) => m.dataset.sec))].forEach((id) => { const el = document.getElementById(id); if (el) see.observe(el); });
   }
   // clear over the picture, glass once the page moves
-  new IntersectionObserver((es) => root.classList.toggle('stuck', !es[0].isIntersecting)).observe($('#start'));
+  new IntersectionObserver((es) => { root.classList.toggle('stuck', !es[0].isIntersecting); dispatchEvent(new Event('tone')); }).observe($('#start'));
 
   // browsers without scroll timelines get the ring round the face from here
   if (!CSS.supports('animation-timeline: scroll()')) {

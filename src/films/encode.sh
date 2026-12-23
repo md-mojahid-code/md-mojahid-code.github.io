@@ -4,7 +4,7 @@
 set -e
 in="$1/$2"; out="${OUT:-$(dirname "$0")/../../assets/films}/$3"; mkdir -p "$(dirname "$out")"
 at=$(python3 -c "import json;print(','.join('%.3f'%c['t'] for c in json.load(open('$in.json'))['chapters']))")
-one() { nice -n 5 ffmpeg -v error -y -i "$in.mp4" -i "$in.wav" -map 0:v -map 1:a -vf "$3" -c:v libx264 -preset slower -tune animation -crf "$2" -profile:v high -level:v "$4" -bf 5 -g 300 -keyint_min 30 -force_key_frames "$at" -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a "$5" -shortest -movflags +faststart "$1.part.mp4" && mv "$1.part.mp4" "$1.mp4"; }
+one() { nice -n 5 ffmpeg -v error -y -i "$in.mp4" -i "$in.wav" -map 0:v -map 1:a -vf "$3" -c:v libx264 -preset slower -tune animation -crf "$2" -profile:v high -level:v "$4" -bf 5 -g 300 -keyint_min 30 -force_key_frames "$at" -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a "$5" -movflags +faststart "$1.part.mp4" && mv "$1.part.mp4" "$1.mp4"; }
 one "$out" 24 null 4.2 128k; one "$out-s" 24 "scale=960:600:flags=lanczos" 3.2 112k
 ffmpeg -v error -y -i "$out.mp4" -frames:v 1 "$out.png"
 python3 - "$out" <<'PY'

@@ -1,6 +1,6 @@
 // Bank statement standardiser. Three invented banks; their lines follow the sample files of the project, and every sum in the film is right.
 export default (k) => {
-  const b = k.tempo(29), { tl } = k, W = 680, s = (t, id = '', c = '') => `<span${id ? ` id="${id}"` : ''}${c ? ` class="${c}"` : ''}>${t}</span>`, ln = (h, c = '') => `<span class="ln ${c}">${h}</span>`;
+  const tp = k.tempo(29), hold = [17, 25, 39, 47, 55], b = (n) => tp(n + hold.filter((x) => n > x).length), { tl } = k, W = 680, s = (t, id = '', c = '') => `<span${id ? ` id="${id}"` : ''}${c ? ` class="${c}"` : ''}>${t}</span>`, ln = (h, c = '') => `<span class="ln ${c}">${h}</span>`;
   const MONO = 'ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace';
   k.css(`.bank-m{font-size:22px;line-height:38px}.bank-line{padding:0 25px}.bank-line .mono{font-size:21px;line-height:72px}.bank-line .mono .pen{inset:17px -5px;border-radius:9px}
     .bank-abs{position:absolute;left:0;right:0}.bank-line .bank-abs{left:25px}

@@ -15,9 +15,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? Math.min(ms, 60) 
 export const sapDemo = (box) => {
   const body = $('tbody', box), say = $('.say', box), form = $('.form', box), runB = $('[data-run]', box), period = $('[data-period]', box), swapB = $('[data-swap]', box);
   let rows, run = 0;
-  const num = (v) => Math.abs(parseFloat(String(v).replace(/,/g, '')) || 0);
+  const num = (v) => { const s = String(v).trim(); return !s ? 0 : /^(\d{1,3}(,\d{3})+|\d{1,12})(\.\d{1,2})?$/.test(s) ? parseFloat(s.replace(/,/g, '')) : NaN; };      // like the macro: 1,840.50 or 1840.5, anything else is no amount
   const field = (n) => $(`[data-in="${n}"]`, form);
-  const clear = () => { $$('output', form).forEach((o) => { o.textContent = ''; }); form.classList.remove('on', 'done'); $$('tr', body).forEach((r) => r.classList.remove('at', 'ok', 'no')); };
+  const clear = () => { $$('output', form).forEach((o) => { o.textContent = ''; o.classList.remove('typing'); }); form.classList.remove('on', 'done'); $$('tr', body).forEach((r) => r.classList.remove('at', 'ok', 'no')); };
   const tell = (t, kind = '') => { say.textContent = t; say.className = 'say ' + kind; };
   const paint = () => { body.innerHTML = rows.map((r, i) => `<tr><td>${r.k}</td><td>${r.a}</td><td class="wd">${r.t}</td><td class="n">${r.d || r.k !== '50' ? `<input inputmode="decimal" aria-label="Debit, row ${i + 1}" data-i="${i}" data-f="d" value="${money(r.d)}">` : ''}</td><td class="n">${r.k === '50' ? `<input inputmode="decimal" aria-label="Credit, row ${i + 1}" data-i="${i}" data-f="c" value="${money(r.c)}">` : ''}</td><td class="dt">${r.dt.slice(0, 5)}<span class="yr">${r.dt.slice(5)}</span></td></tr>`).join(''); };
   const reset = () => { run++; rows = START.rows.map((r) => ({ ...r })); period.value = START.period; swapB.setAttribute('aria-pressed', 'false'); paint(); clear(); tell('Change an amount or the period, then run it.'); runB.disabled = false; };
@@ -40,6 +40,7 @@ export const sapDemo = (box) => {
       const a = rows[i], b = rows[i + 1], d = dated(a.dt);
       tell('Checking rows ' + (i + 1) + ' and ' + (i + 2)); tr[i].classList.add('at'); tr[i + 1].classList.add('at'); await wait(420); if (me !== run) return;
       tr[i].classList.remove('at'); tr[i + 1].classList.remove('at');
+      const odd = isNaN(a.d) ? [i, a.raw] : isNaN(b.c) ? [i + 1, b.raw] : null; if (odd) { stop(i, `Row ${odd[0] + 1}: “${odd[1]}” is not an amount.`); return; }
       if (!a.d || Math.round(a.d * 100) !== Math.round(b.c * 100)) { stop(i, `Rows ${i + 1} and ${i + 2} do not balance: ${money(a.d)} against ${money(b.c)}.`); return; }
       if (d.bad) { stop(i, `Row ${i + 1} is in period ${d.bad}, and the sheet says ${period.value}.`); return; }
       use = d; tr[i].classList.add('ok'); tr[i + 1].classList.add('ok');
@@ -57,7 +58,7 @@ export const sapDemo = (box) => {
     form.classList.add('done'); tell('All lines are on the SAP screen. Nothing is held or posted: that is for a person.', 'good'); runB.disabled = false; $('span', runB).textContent = 'Run it again';
   };
 
-  body.addEventListener('change', (e) => { const t = e.target; if (!t.dataset.i) return; run++; rows[+t.dataset.i][t.dataset.f] = num(t.value); t.value = money(num(t.value)); clear(); runB.disabled = false; tell('Changed. Run it and see what the macro says.'); });
+  body.addEventListener('change', (e) => { const t = e.target; if (!t.dataset.i) return; run++; const v = num(t.value); Object.assign(rows[+t.dataset.i], { [t.dataset.f]: v, raw: t.value.trim().slice(0, 24) }); if (!isNaN(v)) t.value = money(v); clear(); runB.disabled = false; tell('Changed. Run it and see what the macro says.'); });
   period.addEventListener('change', () => { run++; clear(); runB.disabled = false; tell('Changed. Run it and see what the macro says.'); });
   swapB.addEventListener('click', () => { const on = swapB.getAttribute('aria-pressed') !== 'true'; run++; swapB.setAttribute('aria-pressed', on); rows.forEach((r) => { r.dt = on ? '12/02/2026' : '02/12/2026'; }); paint(); clear(); runB.disabled = false; tell(on ? 'Excel now reads 2 December as 12 February. Run it.' : 'The dates are right again.'); });
   runB.addEventListener('click', play);

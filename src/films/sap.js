@@ -19,13 +19,13 @@ export default (k) => {
   const was = ['29', '4100231', 'C48', '1,840.50', 'Harbour Print', 'A'], lines = [was, ['50', '113210', 'C48', '1,840.50', 'Harbour Print', ''], ['40', '640110', 'F49', '18.75', 'Bank charges, week 49', ''], ['50', '113210', 'F49', '18.75', 'Bank charges, week 49', ''], ['29', '4100387', 'C49', '96.05', 'Tilia Office Plants', 'A'], ['50', '113210', 'C49', '96.05', 'Tilia Office Plants', ''], ['40', '612400', 'K11', '2,310.00', 'Courier, November', ''], ['50', '113210', 'K11', '2,310.00', 'Courier, November', ''], ['29', '4100452', 'C50', '640.20', 'Mossgrove Office', 'A'], ['50', '113210', 'C50', '640.20', 'Mossgrove Office', ''], ['40', '640110', 'F50', '6.10', 'Card fee', ''], ['50', '113210', 'F50', '6.10', 'Card fee', ''], ['29', '4100231', 'C51', '415.00', 'Harbour Print', 'A']];
   const run = { i: 0 }, t1 = b(8.5), d1 = b(4); tl.to(run, { i: lines.length - 1, duration: d1, ease: 'power1.in', onUpdate() { if (tl.time() >= t1) lines[Math.round(run.i)].forEach((v, c) => text('#a' + ids[c], v)); } }, t1); k.hear('keys', t1, { n: 64, d: d1, rush: true });
   k.count('#clk', 4, 30, t1, { d: d1, ease: 'power1.in', f: (v) => Math.round(v) + ' min', quiet: true }); k.count('#docs', 1, 7, t1, { d: d1, ease: 'power1.in', f: (v) => Math.floor(v + 0.02) + ' of 7', quiet: true });
-  k.set('#akey', '40', b(13) - 0.02); k.swap('#asay', 'Wrong key: it does not balance', b(13) - 0.1); k.pen('#akeyf', b(13), { cls: 'red', quiet: true }); k.pen('#astat', b(13), { cls: 'red', quiet: true }); k.hear('wrong', b(13));
+  k.set('#akey', '39', b(13) - 0.02); k.swap('#asay', 'Wrong key: it does not balance', b(13) - 0.1); k.pen('#akeyf', b(13), { cls: 'red', quiet: true }); k.pen('#astat', b(13), { cls: 'red', quiet: true }); k.hear('wrong', b(13));
 
   /* ---------- 1 the sheet ---------- */
   k.title(b(16), b(18), 'Fill in the sheet', { n: 1, s: 'Rows with the same reference become one document.' });
   const rows = [['29', '4100231', '1,840.50', '', '02/12', 'C48'], ['50', '113210', '', '1,840.50', '02/12', 'C48'], ['40', '640110', '18.75', '', '12/09', 'F49'], ['50', '113210', '', '18.75', '12/09', 'F49']];
   k.shot('sheet'); k.win('xl', { w: 640, title: 'Journals.xlsm', kind: 'sheet', html: `<div class="sbar"><span>Period&nbsp; <b id="per">12</b></span><span class="key" id="go">Run the macro</span></div><table class="grid" id="xt"><thead><tr><th>Key</th><th>Account</th><th class="r">Debit</th><th class="r">Credit</th><th>Date</th><th>Reference</th></tr></thead><tbody>${rows.map((r, i) => `<tr id="x${i}" class="iso">${r.map((c, j) => `<td id="x${i}-${j}"${j === 2 || j === 3 ? ' class="r"' : ''}><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table>` });
-  k.cut('sheet', b(18)); k.rows('#xt tbody tr', b(18.5), { stagger: b(0.5) }); k.push('#xl', b(20.4), { z: 1.35 });
+  k.cut('#xl', b(18), { z: 1.35, shot: 'sheet' }); k.rows('#xt tbody tr', b(18.5), { stagger: b(0.5) });
   [0, 1].forEach((i) => k.pen(`#x${i}-5`, b(21) + i * 0.08, { quiet: i > 0 })); [2, 3].forEach((i) => k.pen(`#x${i}-5`, b(22) + (i - 2) * 0.08, { cls: 'blue', quiet: i > 2 }));
 
   /* ---------- 2 the checks ---------- */

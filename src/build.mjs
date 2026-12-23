@@ -205,7 +205,7 @@ page({
     <div class="name"><h1>Md Mojahid</h1><span class="views" id="views" hidden title="Site views">${eye}<b id="vcount">0</b></span></div>
     <h2>I close the books, <br>then automate the close.</h2>
     <p class="who">Finance automation, Record to Report</p>
-    <p class="now"><i></i><span class="rot" id="rot">Building something</span></p>
+    <p class="now"><i></i><span class="vh">Building something</span><span class="rot" id="rot" aria-hidden="true">Building something</span></p>
     <div class="cta"><a class="btn" href="mailto:${EMAIL}">Say hello</a><button class="btn o" data-act="copy">Copy email</button></div>
   </div>
   <div class="world">
@@ -252,7 +252,7 @@ PROJECTS.forEach((p, i) => {
   const next = PROJECTS[(i + 1) % PROJECTS.length], prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
   const secs = [
     ['problem', 'The problem', p.problem.map((t) => `<p>${esc(t)}</p>`).join('') + (p.time ? bars(p.time) : '')],
-    ['how', 'How it works', `<ol class="steps">${p.steps.map(([b, s]) => `<li><h3>${esc(b)}</h3><p>${esc(s)}</p></li>`).join('')}</ol>`],
+    ['how', 'How it works', `<ol class="steps"${p.steps.length > 4 ? ' style="--c:3"' : ''}>${p.steps.map(([b, s], k) => `<li><button type="button" class="shot" data-n="${k + 1}" aria-label="Play step ${k + 1}, ${esc(b)}"><picture><source type="image/avif" srcset="/assets/films/${p.id}-${k + 1}.avif"><img src="/assets/films/${p.id}-${k + 1}.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture><span>${fill('play')}</span></button><h3><i>${k + 1}</i>${esc(b)}</h3><p>${esc(s)}</p></li>`).join('')}</ol>`],
     ...(DEMO[p.id] ? [['try', HEAD[p.id], DEMO[p.id]({ fill, read, here })]] : []),
     ['example', 'An example', example(p.id)],
     ['rules', 'The rules it keeps', `<div class="rules">${p.rules.map(([b, s]) => `<div><h3>${esc(b)}</h3><p>${esc(s)}</p></div>`).join('')}</div>`],
@@ -267,7 +267,7 @@ ${stage([p], `<header><a class="up" href="/#job-${p.id}">${ln('back')}All automa
       <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>`)}
 <div class="c-body"><nav class="toc" aria-label="On this page">${secs.map(([id, t]) => `<a href="#${id}" data-sec="${id}">${t}</a>`).join('')}</nav>
 <div class="c-main">${secs.map(([id, t, h]) => `<section class="sec" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${t}</h2>${h}</section>`).join('\n')}</div></div>
-<nav class="nextp" aria-label="Other automations"><a class="lnk" href="${url(prev)}" data-prev>Back to ${prev.title}</a><a class="nx w${PROJECTS.indexOf(next)}" href="${url(next)}" data-next><span>Next</span><b>${next.title}</b><em>${esc(next.lead)}</em>${land(next, PROJECTS.indexOf(next), true).replace(/^<div class="wld w\d on"><div class="wi">|<\/div><\/div>$/g, '')}</a></nav>
+<nav class="nextp" aria-label="Other automations"><a class="lnk" href="${url(prev)}" data-prev>Back to ${prev.title}</a><a class="nx w${PROJECTS.indexOf(next)}" href="${url(next)}" data-next><span>Next</span><b>${next.title}</b><em>${esc(next.lead)}</em>${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/w-${next.id}-p${n}.avif"><img src="/assets/w-${next.id}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`).join('')}</a></nav>
 </main>`
   });
 });

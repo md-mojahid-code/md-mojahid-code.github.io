@@ -3,6 +3,7 @@ import { themes, themeWave, otherPicture } from './theme.js';
 import { chrome, watchSpeed, home, go } from './chrome.js';
 import { clocks, homePage } from './home.js';
 import { stage, pages } from './stage.js';
+import { steps } from './steps.js';
 import { sapDemo } from './sap.js';
 import { bankDemo } from './bank.js';
 import { spotDemo } from './spot.js';
@@ -11,7 +12,7 @@ import { spotDemo } from './spot.js';
 const OLD = { 'ic-tracker': 'ic-invoice-desk', 'bank-standardiser': 'bank-statement-standardiser', 'sap-journal-poster': 'sap-journal-poster', 'close-suite': 'close-suite' }, h = location.hash.slice(1);
 if (home && OLD[h]) location.replace('/work/' + OLD[h] + '/');
 
-themes(); chrome(); clocks(); watchSpeed(); stage(); pages();
+themes(); chrome(); clocks(); watchSpeed(); stage(); pages(); steps();
 if (home) homePage();
 $$('[data-demo=sap]').forEach(sapDemo);
 $$('[data-demo=bank]').forEach(bankDemo);

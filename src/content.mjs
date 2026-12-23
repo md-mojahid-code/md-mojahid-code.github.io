@@ -222,20 +222,20 @@ export const TOOLKIT = [
 
 // The resume says the same in fewer words, so it stays on one page at a readable size
 export const RESUME = {
-  summary: 'Record to report professional who automates the work: I run reconciliations, journals and the close in SAP, and build the tools that take the manual steps out of them. Open to roles in finance and automation, to relocation and to remote work.',
+  summary: 'Record to report professional who automates the work: I run reconciliations, journals and the close in SAP, and build the tools that remove the manual steps. Open to finance and automation roles, relocation and remote work.',
   jobs: [
     ['Senior Associate, Record to Report', 'Genpact', 'Mar 2026 – now', [
       ['Since September 2026, for a multinational client', ['Reconcile 16 bank accounts a day in several currencies, and handle intercompany, recurring journals and VAT reports in SAP.', 'Built the SAP journal poster and IC Invoice Desk from this work.']],
-      ['Before that, for a global life sciences client', ['Month-end close for US general accounting in SAP and BlackLine: reconciliations, accruals, prepaids and journals.', 'Took on its day-to-day coordination within a month of joining.', 'Wrote the team’s 49-page process reference and standardised its SOPs before go-live.']]
+      ['Before that, for a global life sciences client', ['US month-end close in SAP and BlackLine: reconciliations, accruals, prepaids and journals.', 'Took on day-to-day coordination of US general accounting within a month of joining.', 'Wrote the team’s 49-page process reference and standardised its SOPs before go-live.']]
     ]],
     ['Process Associate', 'Tata Consultancy Services', 'Jun 2024 – Mar 2026', [
-      ['', ['General ledger for 2 entities and 4 bank accounts: daily reconciliations, accruals, month-end and year-end close.', 'Quarterly balance sheet flux analysis, and manual journals with payables and receivables.']]
+      ['', ['General ledger for 2 entities and 4 bank accounts: daily reconciliations, accruals, month and year end.', 'Quarterly balance sheet flux analysis, and manual journals with payables and receivables.']]
     ]]
   ],
   built: [
-    ['SAP journal poster', 'Excel VBA, in use', 'Checks journals and types them into SAP for review. About 30 minutes a day became 2.'],
+    ['SAP journal poster', 'Excel VBA, in use', 'Types checked journals into SAP. 30 minutes a day became 2.'],
     ['Close suite', 'Power Query, delivered at TCS', 'Cashbook, reconciliations and journals in one chain. Period-end prep went from 6–8 hours to under 30 minutes.'],
     ['IC Invoice Desk', 'Apps Script, in testing', 'Asks for missing intercompany invoices, sends them to accounts payable and follows each ticket until it is booked.'],
-    ['Bank statement standardiser', 'Apps Script, in progress', 'Turns statements from different banks into one list that has to match the balance.']
+    ['Bank statement standardiser', 'Apps Script, in progress', 'One checked list from several banks’ files.']
   ]
 };

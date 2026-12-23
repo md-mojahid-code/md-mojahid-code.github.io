@@ -1,18 +1,23 @@
 import { $, $$, root, reduce, store, lite, toast } from './util.js';
 
-const home = !!document.getElementById('home'), BAR = home ? { light: '#fae7cf', dark: '#013491' } : { light: '#ffffff', dark: '#050f38' };
+const PLAIN = { light: '#ffffff', dark: '#050f38' }, BAR = document.getElementById('home') ? { light: '#fae7cf', dark: '#013491' } : PLAIN;
 
 const dark = matchMedia('(prefers-color-scheme: dark)');
 let want = store.get('themePref') || 'light', wave = null, chosen = false;
 const now = () => (want === 'dark' || (want === 'auto' && dark.matches) ? 'dark' : 'light');
-const swap = () => { root.classList.add('notrans'); root.dataset.theme = now(); dispatchEvent(new Event('themed')); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notrans'))); };
+const swap = () => { root.classList.add('notrans'); root.dataset.theme = now(); dispatchEvent(new Event('themed')); tone(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notrans'))); };
 
 const apply = (soft) => {
   if (now() !== root.dataset.theme) { if (soft && !reduce && !lite() && document.startViewTransition) document.startViewTransition(swap); else swap(); }
   $$('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.themeSet === want));
-  const m = $('meta[name=theme-color]');
-  if (m) m.content = BAR[now()];
+  tone();
 };
+// the bar of the browser takes the colour of what is under the header: the first sky, the sky of a project, or the page
+const tone = () => {
+  const m = $('meta[name=theme-color]'), st = $('.stage'), c = root.classList; if (!m) return;
+  m.content = c.contains('over') && st ? getComputedStyle(st).getPropertyValue('--ws').trim() : c.contains('stuck') ? PLAIN[now()] : BAR[now()];
+};
+addEventListener('tone', tone);
 const set = (t) => { chosen = true; if (wave) wave(); want = t; store.set('themePref', t); apply(true); };
 export const flip = () => set(now() === 'dark' ? 'light' : 'dark');
 

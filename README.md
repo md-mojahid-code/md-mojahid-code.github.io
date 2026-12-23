@@ -23,6 +23,8 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
 - The scroll itself moves things: the laptop opens when it comes up and folds shut when the work is done, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From page to page the laptop travels along (view transitions).
 - When a film is over, its pointer leaves the screen once and presses the button on the page.
+- On the page of a project every step is a picture from its film. A tap plays just that step, right there.
+- The bar of the browser takes the colour of the landscape on screen.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
 - Works offline after the first visit.
 
@@ -37,6 +39,7 @@ npm install && npm run build                                                   #
 python3 src/films/render.py sap --out sap.mp4                                  # one film, about a minute
 python3 src/films/sound.py sap.json sap sap.wav                                # its beat and its clicks
 src/films/encode.sh . sap sap-journal-poster                                   # and the files for the site
+python3 src/films/stills.py .                                                  # and one picture of every step
 ```
 
 All figures in the demos and films are invented. Illustrations by Yasir Noori, used with permission. Font: Commissioner by Kostas Bartsokas, under the SIL Open Font License.

@@ -2,7 +2,7 @@
 // Every name and number is invented. The red thread is a chain of four files: one press on refresh runs through all of them,
 // and the window of every step grows out of its own file.
 export default (k) => {
-  const b = k.tempo(30), { tl } = k, W0 = 640;
+  const t = k.tempo(30), hold = [17, 25, 35, 43, 51], b = (n) => t(n + hold.filter((x) => n > x).length), { tl } = k, W0 = 640;
   k.css(`
 .close-ln{font:500 24.3px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;white-space:pre;color:#1c2950}
 .close-ln span{position:relative;isolation:isolate;display:inline-block;white-space:pre}
@@ -47,9 +47,9 @@ export default (k) => {
 .close-tm svg{position:absolute;top:24px;width:44px;height:44px}
 .close-q{font-size:20px}
 .close-q td:last-child .pen,.close-j td:last-child .pen{right:13px}
-.close-j td{height:42px}
+.close-j td{height:36px}
 .close-j .n td{border-bottom:0}
-.close-j .tot td{height:52px;font-weight:700;border-top:2px solid #14214a}
+.close-j .tot td{height:46px;font-weight:700;border-top:2px solid #14214a}
 `);
 
   /* ---------- four lines of a bank, and what each of them becomes ---------- */
@@ -155,7 +155,7 @@ export default (k) => {
   k.title(b(50), b(52), 'It writes the journals', { n: 5, s: 'The entries are ready to upload, and both sides are equal.' }); k.on('chain'); back(b(51), '#rc'); dots(b(51));
   const J = [['Bank', '52,400.00', ''], ['Acme Traders', '', '52,400.00'], ['Bank charges', '59.00', ''], ['Bank', '', '59.00'], ['Sunrise Logistics', '118,000.00', ''], ['Bank', '', '118,000.00'], ['Bank', '7,500.00', ''], ['Suspense', '', '7,500.00']], money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   k.win('jv', { w: 600, title: 'Journals', kind: 'sheet', html: `<table class="grid close-g close-j"><thead><tr><th>Account</th><th class="r" style="width:170px">Debit</th><th class="r" style="width:176px">Credit</th></tr></thead><tbody>${J.map((r, i) => `<tr class="iso${i % 2 ? '' : ' n'}" id="j${i}"><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join('')}<tr class="iso tot" id="jt"><td>Total</td><td class="r" id="jd"><span id="jdt">0.00</span></td><td class="r" id="jc"><span id="jct">0.00</span></td></tr></tbody></table>` });
-  k.cut('chain', b(52)); done(2, b(52.25), ''); run(3, b(52.25)); light(3, b(52.75)); dive('#jv', 3, b(53)); k.push('#jv', b(53), { z: 1.3, pad: 34 });
+  k.cut('chain', b(52)); done(2, b(52.25), ''); run(3, b(52.25)); light(3, b(52.75)); dive('#jv', 3, b(53)); k.push('#jv', b(53), { z: 1.3, pad: 24 });
   J.forEach((_, i) => { tl.fromTo('#j' + i, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' }, b(54 + Math.floor(i / 2) * 0.5) + (i % 2) * 0.06); if (!(i % 2)) k.hear('row', b(54 + i * 0.25), { i, of: 8 }); });
   k.count('#jdt', 0, 177959, b(55.75), { d: b(1.25), f: money }); k.count('#jct', 0, 177959, b(55.75), { d: b(1.25), f: money, quiet: true }); k.pen('#jd', b(57), { cls: 'green', quiet: true }); k.pen('#jc', b(57), { cls: 'green', quiet: true }); const eq = k.tick('#jc', b(57), { dx: 2, dy: 2 });
   // the whole chain once more, in one sweep: four files, one refresh
