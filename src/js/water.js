@@ -27,7 +27,8 @@ export const water = (zone) => {
   const boot = () => {
     if (gl || dead) return;
     try {
-      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, desynchronized: true, powerPreference: 'low-power' });
+      // solid, with the paper painted in: some phones show a see-through canvas as black
+      gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
       ext = gl.getExtension('ANGLE_instanced_arrays');
       if (!ext) throw new Error('old graphics');
       shade = program(VS1, FS1); marks = program(VS2, FS2);
@@ -37,7 +38,7 @@ export const water = (zone) => {
       each = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, each); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0);
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; cancelAnimationFrame(raf); raf = 0; zone.classList.remove('wet'); });
       size();
     } catch (e) { dead = true; gl = null; }
@@ -82,6 +83,8 @@ export const water = (zone) => {
       const i = cell[n], a = A[i], sx = A[i + 1] - A[i - 1], sy = A[i + gw] - A[i - gw];
       inst[k] = base[j] + sx * 2.4; inst[k + 1] = base[j + 1] + sy * 2.4; inst[k + 2] = sx; inst[k + 3] = Math.min(1, Math.abs(a) * 0.09 + Math.sqrt(sx * sx + sy * sy) * 0.07);
     }
+    // the same paper as the page behind it (--paper in site.css)
+    if (night) gl.clearColor(8 / 255, 26 / 255, 85 / 255, 1); else gl.clearColor(251 / 255, 241 / 255, 225 / 255, 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.useProgram(shade); gl.disableVertexAttribArray(1);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gw, gh, gl.RGBA, gl.UNSIGNED_BYTE, px);
@@ -101,21 +104,21 @@ export const water = (zone) => {
     if (!seen || dead) { rest(); return; }
     const gone = last ? t - last : 16.7;
     acc += Math.min(50, gone); last = t;
-    let e = 1, n = 0;
-    while (acc >= 16.6 && n < 3) { e = step(); acc -= 16.6; n++; }
-    if (n) draw();
     // too slow for this phone: draw it at a lower resolution from now on
     late += gone > 26 ? 1 : -0.5; if (late < 0) late = 0;
-    if (late > 10 && !level) { level = 1; late = 0; const a = A, b = B; size(); A = a; B = b; }
+    let e = 1, n = 0;
+    if (late > 10 && !level) { level = 1; late = 0; const a = A, b = B; size(); A = a; B = b; n = 1; }
+    while (acc >= 16.6 && n < 3) { e = step(); acc -= 16.6; n++; }
+    if (n) draw();
     if (e > 0.004 || performance.now() - touched < 250) raf = requestAnimationFrame(loop); else rest();
   };
   const drop = (x, y, force, wide) => {
     const cx = x / S + 1.5, cy = y / S + 1.5, R = Math.ceil(wide);
     for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const d = Math.hypot(i, j); if (d > wide) continue; const gx = Math.round(cx + i), gy = Math.round(cy + j); if (gx < 1 || gy < 1 || gx >= gw - 1 || gy >= gh - 1) continue; A[gy * gw + gx] += force * (0.5 + 0.5 * Math.cos((Math.PI * d) / wide)); }
     touched = performance.now();
-    if (!raf) { zone.classList.add('wet'); last = 0; acc = 16.6; raf = requestAnimationFrame(loop); }
+    if (!raf) { draw(); zone.classList.add('wet'); last = 0; acc = 16.6; raf = requestAnimationFrame(loop); }
   };
-  const ready = () => { boot(); if (dead) return false; if (stale) size(); return seen; };
+  const ready = () => { boot(); if (dead) return false; if (stale) { size(); draw(); } return seen; };
 
   let from = null, box = null;
   const at = (e) => { box = box || zone.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top]; };
