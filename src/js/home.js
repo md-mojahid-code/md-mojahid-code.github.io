@@ -71,10 +71,15 @@ const views = async () => {
     const r = await fetch(`https://abacus.jasoncameron.dev/${old ? 'get' : 'hit'}/md-mojahid-code/site-views`, { cache: 'no-store' }), v = +(await r.json()).value;
     if (!r.ok || !isFinite(v)) return;
     try { sessionStorage.setItem('mmCounted', '1'); } catch (e) { /* private window */ }
-    const out = $('#vcount'), t0 = performance.now();
-    $('#views').hidden = false;
-    const f = (t) => { const k = Math.min(1, (t - t0) / 900); out.textContent = Math.round(v * (1 - (1 - k) ** 3)).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(f); };
-    if (reduce) out.textContent = v.toLocaleString('en-US'); else requestAnimationFrame(f);
+    const out = $('#vcount'), say = (n) => Math.round(n).toLocaleString('en-US'), v0 = Math.min(v, 10 ** (String(v).length - 1)), t0 = performance.now();
+    out.textContent = out.dataset.all = say(v);
+    // the theme wave's copy of the page shows the whole number at once
+    for (const box of [$('#views'), $('.wv .views')]) if (box) { box.hidden = false; box.lastElementChild.textContent = say(v); }
+    if (reduce) return;
+    // counted from the first number with as many digits, in a box as wide as the last one, so the eye beside it stays still
+    out.style.width = `${out.getBoundingClientRect().width}px`;
+    const f = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 900)); out.textContent = say(v - (v - v0) * (1 - k) ** 3); if (k < 1) requestAnimationFrame(f); else out.style.width = ''; };
+    f(t0);
   } catch (e) { /* the counter is asleep: nothing is shown */ }
 };
 

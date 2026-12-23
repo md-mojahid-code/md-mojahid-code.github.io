@@ -59,6 +59,7 @@ export const themeWave = () => {
   };
   for (const el of main.children) { if (el.getBoundingClientRect().top > Math.min(h, y + R)) break; body.append(twin(el)); }
   copy.append(twin($('.top')), body);
+  const seen = $('#vcount'); if (seen && seen.dataset.all) copy.querySelector('.views b').textContent = seen.dataset.all;
 
   const round = document.createElement('div'), still = document.createElement('div');
   round.className = 'wv'; still.className = 'wv-in';

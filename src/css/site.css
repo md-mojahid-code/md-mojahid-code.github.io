@@ -151,6 +151,7 @@ kbd{font:600 .82rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 .name{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:.55rem}
 .name h1{font-size:1.5rem;letter-spacing:-.02em}
 .views{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.97rem}
+.views b{text-align:right;white-space:nowrap}
 .eye{width:26px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;overflow:visible}
 .eye g{fill:currentColor;stroke:none}
 .words h2{font-size:min(12.15vw,3.9rem);line-height:.97;letter-spacing:-.034em;white-space:nowrap}
