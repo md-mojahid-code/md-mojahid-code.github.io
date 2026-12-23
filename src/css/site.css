@@ -140,6 +140,7 @@ kbd{font:600 .82rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 /* the other theme opens out of its button and closes again. Two transforms, nothing else moves */
 .wv{position:fixed;z-index:21;overflow:hidden;border-radius:50%;pointer-events:none;will-change:transform;contain:strict}
 .wv-in{position:absolute;overflow:hidden;background:var(--page);color:var(--ink);will-change:transform;contain:strict}
+.at-home .wv-in{background:var(--sky)}
 .wv *,.wv *::before,.wv *::after{animation:none!important;transition:none!important}
 
 /* ---------- the poster ---------- */
@@ -401,12 +402,14 @@ kbd{font:600 .82rem var(--sans);border-radius:5px;padding:2px 6px;background:var
   .about{grid-template-columns:minmax(0,7fr) minmax(0,4.2fr);gap:5vw;padding-top:clamp(5rem,8vw,10rem)}
   .lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.2fr);gap:5vw;align-items:end}
   .lead p{margin:0 0 .5rem}
+  .lead h2{font-size:clamp(3rem,5.7vw,7.6rem)}
   .job{display:grid;grid-template-columns:clamp(17rem,24vw,30rem) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:3.4vw;padding-left:var(--px)}
   .job header{padding:0;grid-column:1}
+  .job h3{font-size:clamp(2.2rem,3.35vw,4.6rem)}
   .job header p{font-size:1.1rem}
   .job .film{grid-column:2;grid-row:1/4;align-self:start;width:100%;max-height:calc(100vh - var(--top) - 40px)}
-  .parts{display:block;margin:1.3rem 0 1.5rem;align-self:start}
-  .parts button{position:relative;display:flex;gap:.55rem;width:100%;padding:.24rem 0;text-align:left;font-weight:500;line-height:1.35;color:var(--soft);transition:color .15s}
+  .parts{display:block;margin:1.1rem 0 1.2rem;align-self:start}
+  .parts button{position:relative;display:flex;gap:.55rem;width:100%;padding:.17rem 0;text-align:left;font-weight:500;line-height:1.35;color:var(--soft);transition:color .15s}
   .parts button b{min-width:1ch;font-weight:700}
   .parts button:hover{color:var(--ink)}
   .parts .on{color:var(--print);font-weight:700}
@@ -418,6 +421,7 @@ kbd{font:600 .82rem var(--sans);border-radius:5px;padding:2px 6px;background:var
   .job.solo .parts{margin:0;font-size:1.15rem}
 
   .ref{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6vw}
+  .ref h2{font-size:clamp(3rem,5.3vw,7rem)}
   .life{grid-template-columns:minmax(0,7fr) minmax(0,4.2fr);gap:5vw}
   .say2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4.2fr);grid-template-rows:1fr auto auto auto;column-gap:5vw;padding-bottom:clamp(1.6rem,2.6vw,3rem)}
   .say2 h2{grid-row:1/5;font-size:clamp(3rem,5.3vw,7rem)}

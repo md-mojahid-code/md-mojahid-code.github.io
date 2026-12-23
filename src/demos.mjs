@@ -14,7 +14,7 @@ export const DEMO = {
     <p class="say" role="status" aria-live="polite"></p></div>
   <div class="form" aria-hidden="true"><div class="dh"><b>The SAP screen</b><span>F-02</span></div>
     <div class="fg">${field('Document date', 'date')}${field('Type', 'type', 's')}${field('Company', 'company', 's')}${field('Period', 'per', 's')}${field('Currency', 'cur', 's')}${field('Reference', 'ref')}</div>
-    <div class="fg two">${field('Posting key', 'key', 's')}${field('Account', 'acc')}${field('Amount', 'amt')}${field('Text', 'txt', 'w')}</div>
+    <div class="fg two">${field('Key', 'key', 's')}${field('Account', 'acc')}${field('Amount', 'amt')}${field('Text', 'txt', 'w')}</div>
     <p class="stop">Stopped for review</p></div>
 </div>`,
 

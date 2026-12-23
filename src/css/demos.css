@@ -19,7 +19,7 @@
 .bad{color:var(--bad)}
 .wd{display:none}
 .dt{white-space:nowrap}
-.sheet2 input{width:100%;min-width:76px;height:40px;padding:0 8px;border:0;border-radius:7px;background:var(--page);color:inherit;font:600 1rem var(--sans);text-align:right}
+.sheet2 input{width:100%;min-width:5.7rem;height:40px;padding:0 8px;border:0;border-radius:7px;background:var(--page);color:inherit;font:600 1rem var(--sans);text-align:right}
 .sheet2 .at td{background:color-mix(in srgb,var(--sun) 46%,var(--page))}
 .sheet2 .ok td{background:color-mix(in srgb,var(--ok) 13%,var(--page))}
 .sheet2 .ok.at td{background:color-mix(in srgb,var(--sun) 46%,var(--page))}
@@ -33,7 +33,7 @@
 .fg.two{margin-top:20px}
 .fg.two>div:nth-child(2){grid-column:span 3}
 .fg.two>div:nth-child(3){grid-column:1/-1}
-.fg span{display:block;margin-bottom:3px;font-size:.86rem;color:var(--soft);white-space:nowrap}
+.fg span{display:block;margin-bottom:3px;font-size:.84rem;color:var(--soft);white-space:nowrap}
 .fg output{display:block;height:38px;padding:0 10px;overflow:hidden;border-radius:3px;background:var(--page);font-weight:600;font-size:1rem;line-height:38px;white-space:nowrap}
 .fg .typing{box-shadow:inset 0 0 0 2px var(--sun)}
 .stop{display:inline-block;margin-top:18px;padding:10px 16px;border-radius:6px;background:var(--sun);color:#0b2064;font-weight:600;opacity:0;transform:scale(.9);transition:opacity .2s,transform .3s cubic-bezier(.2,1.5,.4,1)}
@@ -51,17 +51,25 @@
 .roll .in{color:var(--ok);font-weight:600}
 .roll .d2{display:none}
 .mute{color:var(--soft)}
-@media(max-width:480px){
+/* the tables look at the room they have, not at the screen */
+.sheet2,.clean,.form{container-type:inline-size}
+@container(min-width:600px){.wd{display:table-cell;white-space:nowrap}}
+@container(max-width:479px){
+  .yr{display:none}
   .demo table{font-size:.93rem}
   .demo td,.demo th{padding-inline:6px}
   .demo td:first-child,.demo th:first-child{padding-left:10px}
   .roll td:last-child,.roll th:last-child,.roll td:nth-child(2),.roll th:nth-child(2){display:none}
   .roll .d2{display:block;font-weight:400}
   .roll td:nth-last-child(2){border-radius:0 9px 9px 0}
-  .sheet2 input{min-width:74px;padding:0 6px;font-size:.93rem}
-  .yr{display:none}
 }
-@media(max-width:350px){.sheet2 input{min-width:60px;padding:0 3px;font-size:.86rem}.demo td,.demo th{padding-inline:4px}}
+@container(max-width:419px){
+  .demo .sheet2 table,.sheet2 table{font-size:.88rem}
+  .sheet2 input{min-width:70px;padding:0 5px;font-size:.88rem}
+  .sheet2 td,.sheet2 th{padding-inline:5px}
+}
+@media(max-width:350px){.btabs{gap:0}.btabs button{padding:0 10px;gap:6px;font-size:.93rem}.fg span{font-size:.78rem}}
+@container(max-width:309px){.sheet2 table{font-size:.8rem}.sheet2 input{min-width:58px;padding:0 3px;font-size:.8rem}.sheet2 td,.sheet2 th{padding-inline:4px}.sheet2 td:first-child,.sheet2 th:first-child{padding-left:7px}}
 
 /* ---------- the resume: one sheet of paper ---------- */
 .cvbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;max-width:56rem;margin:0 auto;padding:14px var(--px) 0}
@@ -86,12 +94,13 @@
 @media(max-width:479px){.job1{grid-template-columns:1fr}}
 @media(min-width:700px){.sheet .two{display:grid;grid-template-columns:1fr 1.35fr;gap:0 2.6rem}}
 @media(min-width:1024px){
-  .wd{display:table-cell;white-space:nowrap}
-  .demo{gap:3rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .sap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-  .form{padding:12px 22px 22px}
   .raw textarea{height:19rem}
   .sheet{padding-top:2.4rem}
+}
+@media(min-width:1200px){
+  .demo{gap:2.6rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .form{padding:12px 22px 22px}
 }
 @media print{
   @page{margin:13mm 15mm}

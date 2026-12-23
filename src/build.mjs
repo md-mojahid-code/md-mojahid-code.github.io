@@ -184,7 +184,7 @@ const job = (p, i) => `
     <header><h3><a href="${url(p)}">${p.title}</a></h3><p>${esc(p.lead)}</p></header>
     ${film(p, i === 0)}
     ${partList(p)}
-    <footer><p>${esc(p.made)}</p><div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="lnk" href="${url(p)}">The full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div></footer>
+    <footer><p>${esc(p.made)}</p><div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="lnk" href="${url(p)}">Full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div></footer>
   </article>`.replace(/<a class="lnk" data-repo=""[^>]*>Code<\/a>/, '');
 const role = (r) => `<article class="role"><h3>${r.title}</h3><p class="when">${r.at}, ${r.when}</p>${r.parts.map(([h, li]) => `${h ? `<h4>${h}</h4>` : ''}<ul>${li.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</article>`;
 
