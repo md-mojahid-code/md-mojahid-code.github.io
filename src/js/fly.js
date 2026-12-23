@@ -10,6 +10,7 @@ const smooth = (a, b, x) => { const t = min(1, max(0, (x - a) / (b - a))); retur
 const LIGHT = [-0.34, -0.5, 0.8];
 
 let print = '';
+export const inked = () => print.startsWith('url');
 export const ink = () => { if (print) return; print = 'none'; const p = document.createElement('picture'), im = new Image(); p.innerHTML = '<source type="image/avif" srcset="/assets/docs.avif">'; p.append(im); im.src = '/assets/docs.webp'; im.decode().then(() => { print = `url(${im.currentSrc})`; ink.kept = im; }).catch(() => { print = ''; }); };
 
 /* from: the middle of the screen, top: how far away the sheet turns round, side: how far it swings out, w: its width when it is nearest */

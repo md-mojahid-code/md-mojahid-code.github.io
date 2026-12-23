@@ -1,5 +1,5 @@
 import { $, $$, root, reduce, fine, lite, esc } from './util.js';
-import { fly, ink, swish, FLIGHT } from './fly.js';
+import { fly, ink, inked, swish, FLIGHT } from './fly.js';
 
 /*
  * One laptop shows the films of all projects. It stays where it is while the page moves on; the landscape behind it, the words
@@ -83,12 +83,12 @@ export const stage = () => {
   const dress = (i, d) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); const had = acts.some((a, k) => k !== i && a.contains(document.activeElement)); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('fore', k === i && d > 0); a.classList.toggle('aft', k === i && d < 0); a.inert = k !== i; }); if (had) { const b = $('.of', acts[i]); if (b) b.focus({ preventScroll: true }); } part = -1; strip(i); paint(cur < 0); dispatchEvent(new Event('tone')); };
   /* ---------- the sheet that goes from one project to the next ---------- */
   const paper = (a, b, d) => {
-    if (lite()) return;                       // two sheets may be in the air at once: the newest one starts the film when it lands
+    if (lite() || !inked()) return;                       // two sheets may be in the air at once: the newest one starts the film when it lands
     const S = st.getBoundingClientRect(), r = scr.getBoundingClientRect(), y = r.top + r.height / 2 - S.top, x = r.left + r.width / 2 - S.left, flat = lap.offsetWidth < S.width * 0.8;
     // upright: up into the sky above the laptop. Lying: a wide round over the landscape
     const w = Math.round(Math.min(flat ? r.width * 0.27 : r.width * 0.46, 236)), up = bar.offsetHeight + w * 0.74 - y;
     const f = fly(st, { a: P[a].w, b: P[b].w, d, w, from: [x, y], top: flat ? [S.width * 0.34 - x, up * 0.62] : [0, up], side: flat ? [0, r.height * -0.3] : [S.width * 0.2, 0] });
-    air = f; if (loud && ear) swish(ear, ear.destination, ear.currentTime + 0.01, d);
+    air = f; if (loud && ear) try { swish(ear, ear.destination, ear.currentTime + 0.01, d); } catch (e) { ear = null; }
     f.done.then(() => { f.e.remove(); if (air !== f) return; air = null; start(); }).catch(() => {});
     lap.animate([{ translate: '0 0' }, { translate: '0 5px', offset: 0.3 }, { translate: '0 -1px', offset: 0.7 }, { translate: '0 0' }], { duration: 330, delay: FLIGHT - 50, easing: 'ease-out' });
   };
@@ -97,7 +97,8 @@ export const stage = () => {
     const old = cur, d = i > old ? 1 : -1; clearTimeout(wait); v.pause(); cur = i;
     const swap = () => { scr.classList.remove('live'); pics.forEach((p, k) => p.classList.toggle('on', k === i)); };
     if (soft || old < 0 || reduce) { swap(); dress(i, 0); lands.forEach((l, k) => l.classList.toggle('on', k === i)); return; }
-    busy = true; paper(old, i, d); const to = lands[i], from = lands[old], time = { duration: TURN, easing: EASE, fill: 'both' };
+    busy = true; try { paper(old, i, d); } catch (e) { air = null; }     // it is only an extra: the page goes on without it
+    const to = lands[i], from = lands[old], time = { duration: TURN, easing: EASE, fill: 'both' };
     // the next landscape is uncovered by an edge that moves over the old one: two transforms that cancel each other out
     to.classList.add('go'); const a = to.animate([{ transform: `translateY(${d * 100}%)` }, { transform: 'none' }], time), b = to.firstElementChild.animate([{ transform: `translateY(${d * -100}%)` }, { transform: 'none' }], time);
     lid.animate([{ transform: 'rotateX(0deg)', easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: 'rotateX(-52deg)', offset: 0.42, easing: 'cubic-bezier(.16,.9,.3,1)' }, { transform: 'rotateX(0deg)' }], { duration: TURN + 60 });
