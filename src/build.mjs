@@ -18,8 +18,10 @@ const exists = (f) => fs.existsSync(path.join(root, f));
 const css = (await transform(read(here, 'css/site.css') + read(here, 'css/demos.css'), { loader: 'css', minify: true, charset: 'utf8' })).code.trim();
 const js = (await build({ entryPoints: [path.join(here, 'js/main.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', charset: 'utf8', legalComments: 'none', write: false })).outputFiles[0].text;
 const tag = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 8);
-fs.readdirSync(path.join(root, 'assets')).filter((f) => /^app\..*\.js$/.test(f)).forEach((f) => fs.unlinkSync(path.join(root, 'assets', f)));
 const app = `/assets/app.${tag(js)}.js`;
+// the script of the last release stays, for visitors whose browser still holds the last page
+const olds = fs.readdirSync(path.join(root, 'assets')).filter((f) => /^app\..*\.js$/.test(f) && '/assets/' + f !== app).map((f) => [f, fs.statSync(path.join(root, 'assets', f)).mtimeMs]).sort((a, b) => b[1] - a[1]);
+olds.slice(1).forEach(([f]) => fs.unlinkSync(path.join(root, 'assets', f)));
 write(app.slice(1), js);
 
 // Each page carries only the styles it can use: a rule stays when all its class names are in the page or in the scripts
