@@ -1,7 +1,7 @@
 // Offline support. Pages: network first, the saved copy only when offline, so a new release shows on the next open.
 // Files with a version in their name: saved copy first. Pictures and fonts: saved copy at once, refreshed behind it.
 // Video is never touched, so playback and looping stay native.
-const CACHE = 'mm-f5b2ef65';
+const CACHE = 'mm-5e17a8c7';
 const CORE = ['/', '/assets/app.bc7f008a.js', '/assets/fonts/commissioner-display.woff2', '/assets/fonts/commissioner.woff2', '/assets/bay-p.avif', '/assets/ice-p.avif', '/assets/face.webp', '/assets/av-hello.webp', '/assets/icon-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
