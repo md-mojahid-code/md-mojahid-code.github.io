@@ -60,7 +60,7 @@ export const isOpen = async (repo) => {
     return r.ok || r.status === 403 || r.status === 429;       // asked too often: then the link is given the benefit of the doubt
   } catch (e) { return false; }
 };
-const codeLinks = () => $$('[data-repo]').forEach(async (a) => { if (await isOpen(a.dataset.repo)) { a.hidden = false; $$('[data-soon]').forEach((x) => { x.hidden = true; }); } });
+const codeLinks = () => $$('[data-repo]').forEach(async (a) => { if (await isOpen(a.dataset.repo)) { a.hidden = false; $$('[data-soon]').forEach((x) => { x.hidden = false; }); } });
 
 /* ---------- search ---------- */
 const out = (u) => () => window.open(u, '_blank', 'noopener');

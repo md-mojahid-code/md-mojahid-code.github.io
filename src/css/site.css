@@ -142,7 +142,7 @@ html:not(.stuck) .at-home .me>i{box-shadow:0 0 0 2.2px var(--sky)}
 .pfoot{display:flex;justify-content:space-between;gap:10px;padding:8px 16px 12px;font-size:.89rem;color:var(--soft)}
 .pfoot .kk{display:none}
 kbd{font:600 .89rem var(--sans);border-radius:5px;padding:2px 6px;background:var(--tint2);color:var(--ink)}
-@media(hover:hover) and (pointer:fine){.pfoot .kk{display:inline}.pfoot .tt{display:none}}
+@media(hover:hover) and (pointer:fine){.pfoot .kk{display:inline}.pres{padding-bottom:18px;-webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent)}}
 .keys{padding:12px 20px}
 .keys li{display:flex;justify-content:space-between;gap:12px;padding:8px 0}
 
@@ -258,9 +258,8 @@ kbd{font:600 .89rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 .prj{visibility:hidden;opacity:0}
 .prj.on{visibility:visible;opacity:1}
 .prj header{position:absolute;left:var(--px);right:var(--px);top:calc(var(--top) + .5rem);color:var(--wi)}
-.prj.on header>*,.prj.on .cta{animation:risein .5s var(--land) backwards;animation-delay:.26s}
-.back .prj.on header>*,.back .prj.on .cta{animation-name:sinkin}
-.still .prj.on header>*,.still .prj.on .cta{animation:none}
+.prj.up header>*,.prj.up .cta{animation:risein .5s var(--land) .26s backwards}
+.prj.dn header>*,.prj.dn .cta{animation:sinkin .5s var(--land) .26s backwards}
 @keyframes risein{from{opacity:0;transform:translateY(16px)}}
 @keyframes sinkin{from{opacity:0;transform:translateY(-16px)}}
 .prj h3{padding-right:4.2rem}
@@ -321,6 +320,13 @@ kbd{font:600 .89rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 .cur svg{position:absolute;left:-4px;top:-2.5px;width:27px;height:32px;overflow:visible;transform-origin:4px 2.5px}
 .cur path{fill:#0b1334;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke}
 .cur i i{position:absolute;left:-26px;top:-26px;width:52px;height:52px;border-radius:50%;background:#ffb52e;opacity:0}
+/* the sheet that flies from project to project: five strips that hang on each other, so that it bends */
+.fly{position:absolute;z-index:5;pointer-events:none;transform-style:preserve-3d}
+.fly i{position:absolute;left:0;right:0;top:0;height:20%;transform-style:preserve-3d;transform-origin:50% 0}
+.fly i i{top:100%;height:100%}
+.fly b{position:absolute;inset:0 0 -1.6px;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fffaf0 var(--docs) calc(var(--a)*33.3334%) calc(var(--k)*var(--h)/-5)/400% var(--h)}
+.fly b+b{transform:rotateY(180deg);background-position-x:calc(var(--b)*33.3334%)}
+.fly s{position:absolute;inset:0;background:#0b2064;opacity:0}
 /* the whole screen for the film */
 .scr:fullscreen{display:grid;place-items:center;width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;background:#050b26}
 .scr:fullscreen img,.scr:fullscreen video{inset:auto;position:absolute;width:min(100vw,160vh);height:auto;aspect-ratio:16/10}

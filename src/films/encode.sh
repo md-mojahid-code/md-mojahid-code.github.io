@@ -9,7 +9,9 @@ one "$out" 24 null 4.2 128k; one "$out-s" 24 "scale=960:600:flags=lanczos" 3.2 1
 ffmpeg -v error -y -i "$out.mp4" -frames:v 1 "$out.png"
 python3 - "$out" <<'PY'
 import sys; from PIL import Image
-p=sys.argv[1]; i=Image.open(p+'.png').convert('RGB').resize((960,600),Image.LANCZOS); i.save(p+'.avif',quality=62,speed=2); i.save(p+'.webp',quality=84,method=6)
+p=sys.argv[1]; i=Image.open(p+'.png').convert('RGB').resize((960,600),Image.LANCZOS); i.save(p+'.webp',quality=84,method=6)
+# this format takes two steps of blue out of the cream, which would show when the film takes over from its picture
+i.point([min(255,v+(2 if k==2 else 0)) for k in range(3) for v in range(256)]).save(p+'.avif',quality=62,speed=4)
 PY
 rm "$out.png"; python3 -c "import json;j=json.load(open('$in.json'));json.dump({'dur':j['dur'],'chapters':j['chapters']},open('$out.json','w'),ensure_ascii=False)"
 echo "$3: laptop $(($(stat -c%s "$out.mp4")/1024)) KB, phone $(($(stat -c%s "$out-s.mp4")/1024)) KB, first picture $(($(stat -c%s "$out.avif")/1024)) KB"

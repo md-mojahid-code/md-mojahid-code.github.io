@@ -161,7 +161,7 @@ ${main}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="pal" id="keys" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" tabindex="-1"><ul class="keys"><li><span>Search</span><span><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd></span></li><li><span>Switch between day and night</span><kbd>T</kbd></li><li><span>Next or previous project</span><span><kbd>Right</kbd> <kbd>Left</kbd></span></li><li><span>This list</span><kbd>?</kbd></li><li><span>Close</span><kbd>Esc</kbd></li></ul></div></div>
-<div class="pal" id="pal" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Search" tabindex="-1"><div class="psearch">${ln('search')}<input id="pq" type="text" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="pres" aria-label="Search"><button type="button" class="pclose" id="pclose">Close</button></div><div class="pchips" id="pchips" role="group" aria-label="Narrow the results"></div><ul class="pres" id="pres" role="listbox" aria-label="Results"></ul><div class="pfoot"><span id="pcount"></span><span><span class="kk"><kbd>Up</kbd> <kbd>Down</kbd> to move, <kbd>Enter</kbd> to open</span><span class="tt">Tap a result to open it</span></span></div></div></div>
+<div class="pal" id="pal" hidden><div class="pbox" role="dialog" aria-modal="true" aria-label="Search" tabindex="-1"><div class="psearch">${ln('search')}<input id="pq" type="text" placeholder="Search the site" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-expanded="true" aria-controls="pres" aria-label="Search"><button type="button" class="pclose" id="pclose">Close</button></div><div class="pchips" id="pchips" role="group" aria-label="Narrow the results"></div><ul class="pres" id="pres" role="listbox" aria-label="Results"></ul><div class="pfoot"><span id="pcount"></span><span><span class="kk"><kbd>Up</kbd> <kbd>Down</kbd> to move, <kbd>Enter</kbd> to open</span></span></div></div></div>
 <script type="application/json" id="data">${data}</script>
 </body>
 </html>
@@ -257,7 +257,7 @@ PROJECTS.forEach((p, i) => {
     ['example', 'An example', example(p.id)],
     ['rules', 'The rules it keeps', `<div class="rules">${p.rules.map(([b, s]) => `<div><h3>${esc(b)}</h3><p>${esc(s)}</p></div>`).join('')}</div>`],
     ['log', 'What broke on the way', `<div class="log">${p.log.map(([t, a, b, c], k) => `<details><summary><h3>${esc(t)}</h3>${plus}</summary><div><p>${esc(a)} ${esc(b)}</p><p><b>What I did:</b> ${esc(c)}</p></div></details>`).join('')}</div>`],
-    ['code', 'The code', p.repo ? `<p>${esc(p.code)}</p><div class="cta"><a class="btn" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>${fill('github')}Read it on GitHub</a><span class="small" data-soon>It opens on GitHub soon.</span></div>` : '<p>I built this one in my previous role, so its code is not public. The film and the example show what it did.</p>']
+    ['code', 'The code', p.repo ? `<p>${esc(p.code)}</p><div class="cta"><a class="btn" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>${fill('github')}Read it on GitHub</a></div>` : '<p>I built this one in my previous role, so its code is not public. The film and the example show what it did.</p>']
   ];
   page({
     file: `work/${p.id}/index.html`, at: 'work', kind: 'article', image: `/assets/og/${p.id}.jpg`,
@@ -265,9 +265,9 @@ PROJECTS.forEach((p, i) => {
     main: `<main id="main" class="case">
 ${stage([p], `<header><a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>
       <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>`)}
-<div class="c-body"><nav class="toc" aria-label="On this page">${secs.map(([id, t]) => `<a href="#${id}" data-sec="${id}">${t}</a>`).join('')}</nav>
-<div class="c-main">${secs.map(([id, t, h]) => `<section class="sec" id="${id}" aria-labelledby="h-${id}"><h2 id="h-${id}">${t}</h2>${h}</section>`).join('\n')}</div></div>
-<nav class="nextp" aria-label="Other automations"><a class="lnk" href="${url(prev)}" data-prev>Back to ${prev.title}</a><a class="nx w${PROJECTS.indexOf(next)}" href="${url(next)}" data-next><span>Next</span><b>${next.title}</b><em>${esc(next.lead)}</em>${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/w-${next.id}-p${n}.avif"><img src="/assets/w-${next.id}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`).join('')}</a></nav>
+<div class="c-body"><nav class="toc" aria-label="On this page">${secs.map(([id, t]) => `<a href="#${id}" data-sec="${id}"${id === 'code' && p.repo ? ' data-soon hidden' : ''}>${t}</a>`).join('')}</nav>
+<div class="c-main">${secs.map(([id, t, h]) => `<section class="sec" id="${id}"${id === 'code' && p.repo ? ' data-soon hidden' : ''} aria-labelledby="h-${id}"><h2 id="h-${id}">${t}</h2>${h}</section>`).join('\n')}</div></div>
+<nav class="nextp" aria-label="Other automations"><a class="lnk" href="${url(prev)}" data-prev>Previous: ${prev.title}</a><a class="nx w${PROJECTS.indexOf(next)}" href="${url(next)}" data-next><span>Next</span><b>${next.title}</b><em>${esc(next.lead)}</em>${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/w-${next.id}-p${n}.avif"><img src="/assets/w-${next.id}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`).join('')}</a></nav>
 </main>`
   });
 });

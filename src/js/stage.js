@@ -1,4 +1,5 @@
 import { $, $$, root, reduce, fine, lite, esc } from './util.js';
+import { fly, ink, swish, FLIGHT } from './fly.js';
 
 /*
  * One laptop shows the films of all projects. It stays where it is while the page moves on; the landscape behind it, the words
@@ -14,7 +15,7 @@ export const stage = () => {
   const st = $('.stage', show), acts = $$('.prj', st), lands = $$('.wld', st), pics = $$('.scr img', st), scr = $('.scr', st), v = $('video', scr), lap = $('.lap', st), tilt = $('.tilt', st), lid = $('.lid', st), say = $('.cp', st), segs = $('.segs', st), snd = $('.sound', st), full = $('.big2', st), bar = $('.top');
   const P = acts.map((a) => ({ w: a.dataset.w, base: a.dataset.film, dur: +a.dataset.dur, parts: JSON.parse(a.dataset.parts) }));
   const marks = $$('.mk', show), wide = matchMedia('(min-width:700px)');
-  let cur = -1, part = -1, fills = [], stopped = calm, near = false, covered = false, busy = false, moved = 0, loaded = '', raf = 0, wait = 0, loud = false;
+  let cur = -1, part = -1, fills = [], stopped = calm, near = false, covered = false, busy = false, moved = 0, loaded = '', raf = 0, wait = 0, loud = false, air = null, ear = null;
 
   /* ---------- the marks and the words under the laptop ---------- */
   const words = (i, n, soft) => {
@@ -52,7 +53,7 @@ export const stage = () => {
   /* ---------- the film ---------- */
   const live = () => { scr.classList.add('live'); };
   const load = () => { const p = P[cur]; if (loaded === p.base) return; scr.classList.remove('live'); loaded = p.base; v.preload = 'auto'; v.src = p.base + (wide.matches ? '' : '-s') + '.mp4'; };
-  const wanted = () => near && !busy && !stopped && !covered && !document.hidden;
+  const wanted = () => near && !busy && !air && !stopped && !covered && !document.hidden;
   const start = () => {
     clearTimeout(wait); if (!wanted()) { if (!v.paused) v.pause(); return; }
     const rest = REST - (performance.now() - moved); if (rest > 0 && v.paused) { wait = setTimeout(start, rest + 10); return; }
@@ -65,7 +66,7 @@ export const stage = () => {
   // no network: the play sign comes back, and a tap or the network itself tries again
   v.addEventListener('error', () => { if (!loaded) return; loaded = ''; scr.classList.remove('live'); stopped = true; st.classList.add('wait'); });
   addEventListener('online', () => { if (!loaded && stopped && !calm) { stopped = false; st.classList.remove('wait'); start(); } });
-  const hear = (on) => { loud = on; v.muted = !on; snd.setAttribute('aria-pressed', on); $('.tx', snd).textContent = on ? 'Sound on' : 'Sound'; };
+  const hear = (on) => { loud = on; if (on && !ear && P.length > 1) try { ear = new AudioContext(); } catch (e) { /* no sound for the paper */ } if (ear) ear[on ? 'resume' : 'suspend'](); v.muted = !on; snd.setAttribute('aria-pressed', on); $('.tx', snd).textContent = on ? 'Sound on' : 'Sound'; };
   v.addEventListener('playing', () => { st.classList.remove('wait'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(live); else setTimeout(live, 90); if (!raf) raf = requestAnimationFrame(tick); });
   v.addEventListener('timeupdate', () => { if (!raf) paint(); }); v.addEventListener('seeked', () => paint());
   snd.addEventListener('click', () => { hear(!loud); if (loud && (stopped || v.paused)) { stopped = false; moved = 0; start(); } });
@@ -79,17 +80,30 @@ export const stage = () => {
   });
 
   /* ---------- from one project to the next ---------- */
-  const dress = (i) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); const had = acts.some((a, k) => k !== i && a.contains(document.activeElement)); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.inert = k !== i; }); if (had) { const b = $('.of', acts[i]); if (b) b.focus({ preventScroll: true }); } part = -1; strip(i); paint(cur < 0); dispatchEvent(new Event('tone')); };
+  const dress = (i, d) => { const w = 'w' + P[i].w; st.className = st.className.replace(/\bw\d\b/, w); bar.classList.remove('w0', 'w1', 'w2', 'w3'); bar.classList.add(w); const had = acts.some((a, k) => k !== i && a.contains(document.activeElement)); acts.forEach((a, k) => { a.classList.toggle('on', k === i); a.classList.toggle('up', k === i && d > 0); a.classList.toggle('dn', k === i && d < 0); a.inert = k !== i; }); if (had) { const b = $('.of', acts[i]); if (b) b.focus({ preventScroll: true }); } part = -1; strip(i); paint(cur < 0); dispatchEvent(new Event('tone')); };
+  /* ---------- the sheet that goes from one project to the next ---------- */
+  const paper = (a, b, d) => {
+    if (lite()) return;                       // two sheets may be in the air at once: the newest one starts the film when it lands
+    const S = st.getBoundingClientRect(), r = scr.getBoundingClientRect(), y = r.top + r.height / 2 - S.top, x = r.left + r.width / 2 - S.left, flat = lap.offsetWidth < S.width * 0.8;
+    // upright: up into the sky above the laptop. Lying: a wide round over the landscape
+    const w = Math.round(Math.min(flat ? r.width * 0.27 : r.width * 0.46, 236)), up = bar.offsetHeight + w * 0.74 - y;
+    const f = fly(st, { a: P[a].w, b: P[b].w, d, w, from: [x, y], top: flat ? [S.width * 0.34 - x, up * 0.62] : [0, up], side: flat ? [0, r.height * -0.3] : [S.width * 0.2, 0] });
+    air = f; if (loud && ear) swish(ear, ear.destination, ear.currentTime + 0.01, d);
+    f.done.then(() => { f.e.remove(); if (air !== f) return; air = null; start(); }).catch(() => {});
+    lap.animate([{ translate: '0 0' }, { translate: '0 5px', offset: 0.3 }, { translate: '0 -1px', offset: 0.7 }, { translate: '0 0' }], { duration: 330, delay: FLIGHT - 50, easing: 'ease-out' });
+  };
   const turn = (i, soft) => {
     if (i === cur || busy) return;
-    const old = cur, d = i > old ? 1 : -1; clearTimeout(wait); v.pause(); st.classList.toggle('back', d < 0); st.classList.toggle('still', soft || old < 0); cur = i;
+    const old = cur, d = i > old ? 1 : -1; clearTimeout(wait); v.pause(); cur = i;
     const swap = () => { scr.classList.remove('live'); pics.forEach((p, k) => p.classList.toggle('on', k === i)); };
-    if (soft || old < 0 || reduce) { swap(); dress(i); lands.forEach((l, k) => l.classList.toggle('on', k === i)); return; }
-    busy = true; const to = lands[i], from = lands[old], time = { duration: TURN, easing: EASE, fill: 'both' };
+    if (soft || old < 0 || reduce) { swap(); dress(i, 0); lands.forEach((l, k) => l.classList.toggle('on', k === i)); return; }
+    busy = true; paper(old, i, d); const to = lands[i], from = lands[old], time = { duration: TURN, easing: EASE, fill: 'both' };
     // the next landscape is uncovered by an edge that moves over the old one: two transforms that cancel each other out
     to.classList.add('go'); const a = to.animate([{ transform: `translateY(${d * 100}%)` }, { transform: 'none' }], time), b = to.firstElementChild.animate([{ transform: `translateY(${d * -100}%)` }, { transform: 'none' }], time);
     lid.animate([{ transform: 'rotateX(0deg)', easing: 'cubic-bezier(.5,0,.8,.6)' }, { transform: 'rotateX(-52deg)', offset: 0.42, easing: 'cubic-bezier(.16,.9,.3,1)' }, { transform: 'rotateX(0deg)' }], { duration: TURN + 60 });
-    setTimeout(() => { swap(); dress(i); }, TURN * 0.42);
+    // the old words go before the new ones come
+    $$('header,.cta', acts[old]).forEach((e) => e.animate([{ opacity: 1 }, { opacity: 0, offset: 0.7 }, { opacity: 0 }], { duration: TURN * 0.42 + 70 }));
+    setTimeout(() => { swap(); dress(i, d); }, TURN * 0.42);
     a.onfinish = () => { to.classList.add('on'); to.classList.remove('go'); from.classList.remove('on'); a.cancel(); b.cancel(); busy = false; const n = here(); if (n !== cur) turn(n); else start(); };
     if (navigator.vibrate && !fine) try { navigator.vibrate(5); } catch (e) { /* not allowed */ }
   };
@@ -110,8 +124,8 @@ export const stage = () => {
   });
   turn(here(), true); look();
 
-  new IntersectionObserver((es) => { near = es[0].intersectionRatio > 0.72; start(); }, { threshold: [0, 0.5, 0.72, 0.85, 1] }).observe(scr);
-  document.addEventListener('visibilitychange', start);
+  new IntersectionObserver((es) => { near = es[0].intersectionRatio > 0.72; if (near && P.length > 1 && !reduce) ink(); start(); }, { threshold: [0, 0.5, 0.72, 0.85, 1] }).observe(scr);
+  document.addEventListener('visibilitychange', () => { if (ear && loud) ear[document.hidden ? 'suspend' : 'resume'](); start(); });
   addEventListener('covered', () => { covered = true; start(); }); addEventListener('uncovered', () => { covered = false; start(); });
   if (stopped) st.classList.add('wait');
 
