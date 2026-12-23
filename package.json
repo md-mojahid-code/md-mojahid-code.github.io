@@ -1,0 +1,7 @@
+{
+  "name": "md-mojahid-code.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node src/build.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

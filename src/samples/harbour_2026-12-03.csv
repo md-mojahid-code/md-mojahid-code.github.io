@@ -1,0 +1,8 @@
+Account statement,,,,,
+Account,NL00HARB0000000001,,,,
+Booking date,Reference,Description,Amount,Currency,Balance
+2026-12-01,TRF/20417,"Orchard & Vane, invoice 3310",-1240.00,EUR,48760.00
+2026-12-01,CARD/7731,Card terminal fee,-2.50,EUR,48757.50
+2026-12-01,CARD/7731,Card terminal fee,-2.50,EUR,48755.00
+2026-12-02,RCV/88102,Pebble Lane Studio,3600.00,EUR,52355.00
+2026-12-03,TRF/20433,Payroll run December part 1,-18250.75,EUR,34104.25

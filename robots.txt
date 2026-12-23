@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://md-mojahid-code.github.io/sitemap.xml

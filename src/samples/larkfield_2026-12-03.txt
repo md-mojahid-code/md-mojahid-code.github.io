@@ -1,0 +1,6 @@
+LARKFIELD BANK          STATEMENT OF ACCOUNT          PAGE 1
+DATE        REFERENCE     DETAILS                          AMOUNT
+01/12/2026  CHQ 004512    CHEQUE DEPOSIT                   2,500.00 CR
+02/12/2026  DD 77120      WATER AND POWER                    318.40 DR
+03/12/2026  FT 90031      BRIGHTWATER SUPPLIES             7,045.00 DR
+CLOSING BALANCE                                           15,136.60 CR

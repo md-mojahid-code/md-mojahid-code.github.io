@@ -1,0 +1,8 @@
+[
+  { "name": "Harbour Bank", "file": "harbour", "separator": ",", "dates": "ymd", "decimal": ".", "currency": "EUR",
+    "columns": { "date": "Booking date", "ref": "Reference", "text": "Description", "amount": "Amount", "currency": "Currency", "balance": "Balance" } },
+  { "name": "Tilia Bank", "file": "tilia", "separator": ";", "dates": "dmy", "decimal": ",", "currency": "EUR",
+    "columns": { "date": "Date", "text": "Details", "debit": "Out", "credit": "In", "balance": "Balance" } },
+  { "name": "Larkfield Bank", "file": "larkfield", "separator": "spaces", "dates": "dmy", "decimal": ".", "currency": "GBP", "closing": "closing balance",
+    "columns": { "date": 1, "ref": 2, "text": 3, "amount": 4 } }
+]

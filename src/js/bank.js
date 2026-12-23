@@ -1,0 +1,28 @@
+import { $, $$, esc, money, copy } from './util.js';
+import { runStatements } from './bank-engine.js';
+
+/* The engine from the repository, on three sample statements that can be edited */
+const FILES = JSON.parse($('#bank-files') ? $('#bank-files').textContent : '[]');
+const day = (d) => +d.slice(8) + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+d.slice(5, 7) - 1];
+
+export const bankDemo = (box) => {
+  const banks = FILES.map((f) => f.bank), area = $('textarea', box), out = $('tbody', box), sum = $('.sum', box), tabs = $('.btabs', box);
+  let text, at = 0, last = null;
+  const table = (rows) => rows.map((r) => `<tr><td class="b">${esc(r.bank.replace(' Bank', ''))}</td><td class="dt">${day(r.date)}</td><td><span>${esc(r.text)}</span>${r.ref ? `<small>${esc(r.ref)}</small>` : ''}</td><td class="n${r.cents < 0 ? '' : ' in'}">${money(r.cents / 100)}</td><td>${esc(r.currency)}</td></tr>`).join('');
+  const read = () => {
+    last = runStatements(FILES.map((f, i) => ({ name: f.name, text: text[i] })), banks, [], { 'Larkfield Bank': FILES[2].before });
+    out.innerHTML = table(last.fresh.slice().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))) || '<tr><td colspan="5" class="mute">No bank adds up, so the list stays empty.</td></tr>';
+    tabs.innerHTML = FILES.map((f, i) => `<button type="button" role="tab" data-b="${i}" aria-selected="${i === at}"><i class="${last.report[i].ok ? 'ok' : 'no'}"></i>${esc(f.bank.name.replace(' Bank', ''))}</button>`).join('');
+    const r = last.report[at], p = r.problems.map((x) => ` Line ${x.line}, ${x.why}: ${x.text}`).join('');
+    sum.className = 'sum ' + (r.ok ? 'good' : 'bad'); sum.textContent = (r.ok ? r.added + ' lines. ' : 'This bank waits. ') + r.text + p;
+    $('.tot', box).textContent = last.fresh.length + ' lines from ' + last.report.filter((x) => x.ok).length + ' of 3 banks';
+  };
+  const show = (i) => { at = i; area.value = text[i]; read(); };
+  const reset = () => { text = FILES.map((f) => f.text); show(at); };
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-b]'); if (b) show(+b.dataset.b); });
+  area.addEventListener('input', () => { text[at] = area.value; read(); });
+  $('[data-cut]', box).addEventListener('click', () => { const l = text[at].trimEnd().split('\n'), i = l.length - (FILES[at].bank.closing ? 2 : 2); if (l.length > 4) { l.splice(i, 1); text[at] = l.join('\n') + '\n'; show(at); } });
+  $('[data-reset]', box).addEventListener('click', reset);
+  $('[data-csv]', box).addEventListener('click', () => copy(['Bank,Date,Reference,Text,Amount,Currency', ...last.fresh.map((r) => [r.bank, r.date, r.ref, r.text, (r.cents / 100).toFixed(2), r.currency].map((v) => (/[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v)).join(','))].join('\n'), 'Copied ' + last.fresh.length + ' lines as CSV'));
+  reset();
+};
