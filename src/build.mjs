@@ -223,7 +223,7 @@ page({
     ${scene('ice', 'night')}
     ${scene('blue', 'blue')}
     <canvas class="water" aria-hidden="true"></canvas>
-    <div class="av" role="img" aria-label="Avatar of Md Mojahid"><img src="/assets/av-hello.webp" alt="" width="512" height="552" fetchpriority="high" decoding="async"></div>
+    <div class="av" role="img" aria-label="Avatar of Md Mojahid"><img src="/assets/av-man.webp" alt="" width="512" height="552" fetchpriority="high" decoding="async"></div>
   </div>
   ${RIDGE}
 </section>

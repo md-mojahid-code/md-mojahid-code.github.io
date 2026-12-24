@@ -1,4 +1,5 @@
 import { $, $$, reduce, lite, rolling } from './util.js';
+import { beat } from './beat.js';
 
 /*
  * The upper sky. By night the southern lights rise from behind the ice up to the bar: three curtains of light that fold and
@@ -38,7 +39,7 @@ void main(){
 export const lights = (poster) => {
   if (!poster) return { set() {} };
   const cv = document.createElement('canvas'); cv.className = 'sk'; cv.setAttribute('aria-hidden', 'true');
-  let gl = null, dead = false, U = {}, on = false, mode = '', raf = 0, was = 0, clock = 40 + Math.random() * 200, seen = true, glints = [], fall = null, W = 0, H = 0;
+  let gl = null, dead = false, U = {}, on = false, mode = '', clock = 40 + Math.random() * 200, seen = true, glints = [], fall = null, W = 0, H = 0;
 
   const boot = () => {
     if (gl || dead) return !dead;
@@ -59,15 +60,10 @@ export const lights = (poster) => {
     gl.uniform2f(U.R, W, H); gl.uniform3f(U.Z, wide ? 4.2 : 1.9, wide ? 0.16 : 0.1, wide ? 0.24 : 0.27); gl.uniform1f(U.M, mode === 'blue' ? Math.max(1, k) : 0); gl.uniform4f(U.Q, right / W, 1 - low / H, 1 - top / H, wide ? 0.42 : 0.36); return true;
   };
   const draw = () => { gl.uniform1f(U.T, clock); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 2 * (COLS + 1)); };
-  // some thirty pictures a second are plenty for something that drifts, and twenty while the page rolls. Between two of them nothing runs.
-  // A phone that comes too late again and again gets half of them, and if that is still too much, the lights stand still
-  let nap = 0, slow = 0, level = lite() ? 1 : 0;
-  const loop = (t) => {
-    raf = 0; const d = t - was, want = Math.max(level ? 60 : 30, rolling(120) ? 46 : 0); was = t; clock += Math.min(0.1, d / 1000) * 1.5; draw();
-    slow = Math.max(0, slow + (d > want + 34 ? 1 : -0.5)); if (slow > 16) { slow = 0; if (++level > 1 + lite()) { on = 'still'; return; } }
-    nap = setTimeout(() => { raf = requestAnimationFrame(loop); }, want - 10);
-  };
-  const stop = () => { clearTimeout(nap); cancelAnimationFrame(raf); raf = nap = 0; }, go = () => { if (on === true && gl && !dead && seen && !document.hidden && !reduce && !raf && !nap) { was = performance.now(); slow = 0; raf = requestAnimationFrame(loop); } };
+  // light drifts slowly: while the page rolls, or on a phone that is short of breath, every other picture is enough. If that is still too much, the lights stand still
+  let odd = false, owed = 0;
+  const job = (s) => { owed += s; odd = !odd; if (odd && (beat.tired || rolling(120))) return; clock += owed * 1.5; owed = 0; draw(); if (beat.tired > 1) { on = 'still'; stop(); } };
+  const stop = () => beat.drop(job), go = () => { if (on === true && gl && !dead && seen && !reduce) beat.add(job); };
 
   /* in the blue print: stars that glint, and one that falls */
   const spark = () => {
@@ -78,7 +74,6 @@ export const lights = (poster) => {
       fall = m.animate([{ opacity: 0, transform: at(0, 0.1) }, { opacity: 1, transform: at(L * 0.35, 1), offset: 0.3 }, { opacity: 0.9, transform: at(L * 0.75, 1), offset: 0.65 }, { opacity: 0, transform: at(L, 0.5) }], { duration: 760, delay: 2600 + Math.random() * 5200, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'both' }); fall.onfinish = shoot; }; shoot();
   };
   new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; poster.classList.toggle('off', !seen); if (seen) go(); else stop(); }).observe(poster);
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : go()));
   let w0 = 0; new ResizeObserver(() => { const w = poster.clientWidth; if (on && gl && Math.abs(w - w0) > 1) { w0 = w; if (size()) { draw(); spark(); } } }).observe(poster);
 
   return {

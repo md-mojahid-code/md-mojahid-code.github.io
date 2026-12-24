@@ -182,7 +182,7 @@ kbd{font:600 .89rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 @keyframes chout{to{opacity:0;transform:translateY(-5px)}}
 @keyframes chin{from{opacity:0;transform:translateY(6px)}}
 .words .cta{margin-top:.75rem;gap:8px}
-.world{position:relative;flex:1;min-height:210px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.world{position:relative;flex:1;min-height:210px;-webkit-user-select:none;user-select:none}
 .scene{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
 .scene.day{display:var(--day);height:min(calc(100% - 12vw),104vw)}
 .scene.night{display:var(--black);height:min(80%,82vw)}
@@ -193,14 +193,12 @@ kbd{font:600 .89rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 .disc{position:absolute;left:50%;border-radius:50%;background:var(--disc);width:var(--dw);height:var(--dw);left:var(--dl);top:var(--dt)}
 [data-theme=light]{--dw:39vw;--dl:13vw;--dt:max(4vw,calc(100% - min(100% - 12vw,104vw)*.9 - 23vw))}
 [data-theme=dark]{--dw:30vw;--dl:9vw;--dt:max(10px,calc(100% - min(80%,82vw) - 13vw))}
-.water{position:absolute;left:0;visibility:hidden;pointer-events:none}
-.wet .water{visibility:visible}
-.drop{position:absolute;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid #fbe9d2;opacity:0;pointer-events:none;animation:drop .9s ease-out}
-@keyframes drop{from{transform:scale(.1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.water{position:absolute;left:0;opacity:0;pointer-events:none;transition:opacity .9s}
+.wet .water{opacity:1}
 .av{position:absolute;z-index:3;right:0;bottom:0;width:min(62vw,20rem);aspect-ratio:540/582;pointer-events:none}
 .av>*{position:absolute;inset:0;width:100%;height:100%}
 .av video{opacity:0}
-.av .in{opacity:1}
+.av.live video{opacity:1}
 .av.live img{visibility:hidden}
 /* the picture lives a little: gulls by day, stars by night */
 .gull{display:var(--day);position:absolute;z-index:1;left:-9%;top:14%;width:22px;animation:glide 34s linear infinite}

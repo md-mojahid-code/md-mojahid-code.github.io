@@ -18,7 +18,8 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - `src/content.mjs` holds every fact once, so the home page, the project pages and the resume never disagree.
 - `src/build.mjs` writes the pages. Each one carries only the styles it uses.
 - One layout for phones, tablets, laptops and large screens, from 320 to 3440 pixels wide. On a phone, tables become cards.
-- The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it, reaches between the penguins and round the floes, and goes on while the page scrolls.
+- The water in the first picture is worked out anew for every picture (`src/js/water.js`): gusts of wind go over it, a slight current carries its strokes along, low waves run through them, sun and moon lie on it in broken lines, and at the beach small waves leave their foam. One draw call on the graphics chip, no picture of water anywhere. An outline (`sea-*.webp`) keeps it off the sand, the ice and the penguins.
+- Everything that drifts runs on one clock (`src/js/beat.js`), some thirty pictures a second, and only while somebody can see it.
 - The four films lie one under the other, as in a feed, each a laptop screen as wide as the phone, in a landscape of its own. The page scrolls freely past them: one film plays at a time, the next one is already on its way, and the rest are not in the page at all.
 - The words above a film follow it, letter by letter (`src/js/follow.js`), and pages fly out of the picture and back into it (`src/js/papers.js`). A sheet is five strips that hang on each other, so it bends like paper, and it leaves the film at the very moment, place and speed at which the one in the film reaches the edge.
 - Three themes: day, night, and one all in blue.

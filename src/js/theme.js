@@ -53,16 +53,13 @@ export const themeWave = () => {
   const p = page.getBoundingClientRect(), copy = page.cloneNode(false), body = main.cloneNode(false), one = main.children[0], at = one.getBoundingClientRect().top - parseFloat(getComputedStyle(one).marginTop);
   copy.style.cssText = `position:absolute;left:${p.left}px;top:0;width:${p.width}px;height:${h}px;min-height:0;margin:0`;
   body.style.cssText = `position:absolute;left:0;right:0;top:${at}px`;
-  // the video stays one video: its twin is a picture of the frame it shows now
-  const film = $('.av .in');
-  const frozen = (v) => {
-    const c = document.createElement('canvas'); c.width = 405; c.height = 436;
-    try { if (v === film && film.readyState >= 2) c.getContext('2d').drawImage(film, 0, 0, 405, 436); } catch (e) { /* then an empty picture */ }
-    return c;
-  };
+  // there is one avatar, inside the wave as well: there he is drawn after the clip, frame by frame, wherever the wave gets as far as him
+  const man = $('.av'), twinMan = document.createElement('canvas'), ink = twinMan.getContext('2d'); twinMan.width = 405; twinMan.height = 436;
+  const trace = () => { const v = $('.av.live video') || $('.av img'); try { ink.clearRect(0, 0, 405, 436); ink.drawImage(v, 0, 0, 405, 436); } catch (e) { /* not there yet */ } if (wave && near) (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(trace) : requestAnimationFrame(trace)); };
+  const m = man && man.getBoundingClientRect(), near = m && Math.hypot(Math.max(0, m.left - x, x - m.right), Math.max(0, m.top - y, y - m.bottom)) < R;
   const twin = (n) => {
-    if (n.nodeName === 'VIDEO') { const c = frozen(n); if (n === film) c.className = 'in'; return c; }
     const c = n.cloneNode(false);
+    if (n === man) { c.classList.remove('live'); c.append(twinMan); return c; }
     if (n.nodeName === 'IMG') { c.loading = 'eager'; c.decoding = 'sync'; }
     if (n.nodeType === 1) { if (!/^(clipPath|g)$/i.test(n.nodeName)) c.removeAttribute('id'); if (n.nodeName !== 'CANVAS') for (const k of n.childNodes) c.append(twin(k)); }
     return c;
@@ -87,6 +84,6 @@ export const themeWave = () => {
   const a = round.animate(big, time); still.animate(small, time);
   const end = () => { if (!wave) return; wave = null; ['wheel', 'scroll', 'resize'].forEach((t) => removeEventListener(t, stop)); round.remove(); };
   const stop = () => { if (!wave) return; const f = round.animate({ opacity: [1, 0] }, { duration: 120, fill: 'forwards' }); f.onfinish = end; };
-  wave = end; a.onfinish = end; a.oncancel = end;
+  wave = end; a.onfinish = end; a.oncancel = end; trace();
   ['wheel', 'scroll', 'resize'].forEach((t) => addEventListener(t, stop, { passive: true }));
 };

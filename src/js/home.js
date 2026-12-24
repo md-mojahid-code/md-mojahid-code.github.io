@@ -1,41 +1,36 @@
-import { $, $$, root, reduce, esc, onLoad, idle, rolling } from './util.js';
+import { $, root, reduce, esc, onLoad, idle, rolling } from './util.js';
 import { water } from './water.js';
 import { flip } from './theme.js';
 import { day, night } from './scene.js';
 import { lights } from './sky.js';
 
 /* ---------- the avatar ---------- */
-// He stands free in the picture: clips with a see-through background. A short hello with the sunglasses on arrival, then
-// a calm loop. The loop waits underneath and shows its first frame before the hello leaves, so he never blinks out.
+// He stands free in the picture: one clip with a see-through background that begins with the sunglasses and runs round and round.
+// There is one of him, never two: either the still picture is to be seen or the clip, and the style sheet makes sure of it.
 // He never stops while he can be seen, and rests when he is off screen or the tab is hidden. A browser that cannot do see-through video shows a moving picture instead
 const avatar = () => {
   const box = $('.av'), still = $('.av img');
   if (!box || reduce) return;
-  let cur = null, next = null, near = true, blocked = false, covered = false, sure = false, dead = false;
-  const clip = (name, loop) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop, disablePictureInPicture: true, disableRemotePlayback: true }); v.setAttribute('aria-hidden', 'true'); v.addEventListener('error', other); v.addEventListener('playing', () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(() => shown(v)) : setTimeout(() => shown(v), 80))); v.src = '/assets/' + name + '.webm'; box.append(v); return v; };
-  const play = () => { if (dead || !cur || !near || covered || document.hidden) return; const p = cur.play(); if (p) p.then(() => { blocked = false; }, (e) => { if (e && e.name === 'NotAllowedError') blocked = true; }); };
-  const other = () => { if (dead) return; dead = true; $$('video', box).forEach((v) => v.remove()); box.classList.remove('live'); const i = new Image(); i.onload = () => { still.src = i.src; }; i.src = '/assets/av-loop.avif'; };
+  let v = null, near = true, blocked = false, covered = false, dead = false;
+  const play = () => { if (dead || !v || !near || covered || document.hidden) return; const p = v.play(); if (p) p.then(() => { blocked = false; }, (e) => { if (e && e.name === 'NotAllowedError') blocked = true; }); };
+  const stop = () => { if (v) v.pause(); };
+  const other = () => { if (dead) return; dead = true; box.classList.remove('live'); if (v) v.remove(); const i = new Image(); i.onload = () => { still.src = i.src; }; i.src = '/assets/av-man.avif'; };
   // is the corner of the first frame really empty?
-  const clear = (v) => { try { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.drawImage(v, 0, 0, 12, 12, 0, 0, 4, 4); return x.getImageData(1, 1, 1, 1).data[3] < 40; } catch (e) { return false; } };
-  const shown = (v) => {
-    if (dead) return;
-    if (!sure) { if (!clear(v)) { other(); return; } sure = true; }
-    v.classList.add('in'); box.classList.add('live');
-    if (next && v === next) { const old = $$('video', box).filter((x) => x !== v); next = null; requestAnimationFrame(() => requestAnimationFrame(() => old.forEach((x) => { x.remove(); x.removeAttribute('src'); x.load(); }))); }
-  };
-  const poke = () => { if (blocked) { blocked = false; play(); } };
-  ['pointerdown', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, poke, { passive: true }));
-  const stop = () => { if (cur) cur.pause(); };
+  const clear = () => { try { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.drawImage(v, 0, 0, 12, 12, 0, 0, 4, 4); return x.getImageData(1, 1, 1, 1).data[3] < 40; } catch (e) { return false; } };
+  const shown = () => { if (dead || box.classList.contains('live')) return; if (clear()) box.classList.add('live'); else other(); };
+  ['pointerdown', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, () => { if (blocked) { blocked = false; play(); } }, { passive: true }));
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
   addEventListener('covered', () => { covered = true; stop(); });
   addEventListener('uncovered', () => { covered = false; play(); });
-  new IntersectionObserver((es) => { near = es[0].isIntersecting; if (near) play(); else stop(); }).observe(box);
+  new IntersectionObserver((es) => { near = es[es.length - 1].isIntersecting; if (near) play(); else stop(); }).observe(box);
   // the pictures and the text go first
   onLoad(() => {
-    if (!document.createElement('video').canPlayType('video/webm; codecs="vp9"')) { other(); return; }
-    cur = clip('av-hello', false); play();
-    cur.addEventListener('playing', () => setTimeout(() => { if (!dead) next = clip('av-loop', true); }, 1500), { once: true });
-    cur.addEventListener('ended', () => { if (dead) return; cur = next || (next = clip('av-loop', true)); play(); });
+    v = document.createElement('video');
+    if (!v.canPlayType('video/webm; codecs="vp9"')) { v = null; other(); return; }
+    Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop: true, disablePictureInPicture: true, disableRemotePlayback: true }); v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('error', other); v.addEventListener('playing', () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(shown) : setTimeout(shown, 80)), { once: true });
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 0.05 && v.readyState > 1) shown(); });      // for a browser that says nothing about single pictures
+    v.src = '/assets/av-man.webm'; box.append(v); play();
   });
 };
 
