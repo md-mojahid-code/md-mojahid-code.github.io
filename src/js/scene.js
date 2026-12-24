@@ -162,17 +162,19 @@ export const night = (poster) => {
   const box = document.createElement('div'); box.className = 'sc-night'; box.setAttribute('aria-hidden', 'true'); poster.prepend(box);
   const sky = el('sc-sky', box, 'canvas'), lights = el('sc-lights', box), halo = el('sc-halo', box), moon = pic('sc-moon', file('moon.webp'), 420, 420, box);
   const milky = new Image(); milky.src = file('milky.webp');
-  let moves = [], fall = null, last = '';
+  let moves = [], fall = null, last = '', built = '', turn = 0;
 
   const picture = () => [...poster.querySelectorAll('img')].find(i => !box.contains(i) && i.naturalWidth && i.offsetWidth && /ice/.test(i.currentSrc || i.src));
 
-  function build() {
-    const img = picture(), W = poster.clientWidth, H = poster.clientHeight; if (!img || !W) return;
+  /* The sky is drawn in small bites, on a sheet of its own: whatever else moves on the page meanwhile keeps its rhythm */
+  async function build() {
+    const img = picture(), W = poster.clientWidth, H = poster.clientHeight; if (!img || !W) return false;
     const at = lies(img, poster), k = at.h / 644, big = at.ratio > 2.5;
     const mx = at.x + (big ? 1338 : 199) * k, my = at.y + (big ? 120 : 14) * k, mr = (big ? 112 : 107) * k;
     moon.style.cssText = `left:${mx - mr}px;top:${my - mr}px;width:${2 * mr}px;height:${2 * mr}px`;
     halo.style.cssText = `left:${mx - 4 * mr}px;top:${my - 4 * mr}px;width:${8 * mr}px;height:${8 * mr}px`;
-    const key = [W, Math.round(H / 60), big].join(); if (key === last) return; last = key;
+    const key = [W, Math.round(H / 60), big].join(); if (key === last) return built === key; last = key;
+    const me = ++turn; let t0 = performance.now(); const late = () => performance.now() - t0 > 6, pause = async () => { await new Promise(ok => setTimeout(ok)); t0 = performance.now(); return me === turn; };
     moves.forEach(end); moves = []; end(fall); lights.textContent = '';
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, between = (a, b) => a + (b - a) * rnd();
 
@@ -194,25 +196,25 @@ export const night = (poster) => {
     const loud = (x, y) => (behind(x, y) ? .32 : 1 - .42 * calmer(x, y)) * (1 - .75 * step(mr * 2.5, mr * 1.1, Math.hypot(x - mx, y - my)));
 
     /* ---- everything that stands still, drawn once */
-    const dpr = Math.min(devicePixelRatio || 1, 2.625, Math.sqrt(4.2e6 / (W * H))), g = sky.getContext('2d', { alpha: false }); sky.width = Math.round(W * dpr); sky.height = Math.round(H * dpr); g.scale(dpr, dpr);
+    const dpr = Math.min(devicePixelRatio || 1, 2.625, Math.sqrt(4.2e6 / (W * H))), sheet = document.createElement('canvas'), g = sheet.getContext('2d', { alpha: false }); sheet.width = Math.round(W * dpr); sheet.height = Math.round(H * dpr); g.scale(dpr, dpr);
     const top = Math.max(0, horizon - Math.min(H * .40, 330)), paper = g.createLinearGradient(0, top, 0, horizon); for (let i = 0; i <= 12; i++) { const q = Math.pow(i / 12, 2.6); paper.addColorStop(i / 12, `rgb(${5 * q},${19 * q},${58 * q})`); }
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = paper; g.fillRect(0, top, W, H - top);
     const lum = new Float32Array(1), S = 3, mw = Math.ceil(W / S), mh = Math.ceil(Math.min(H, horizon + 6) / S); let bright = lum;
     if (milky.naturalWidth) {
       const c = document.createElement('canvas'); c.width = milky.naturalWidth; c.height = milky.naturalHeight; const q = c.getContext('2d', { willReadFrequently: true }); q.drawImage(milky, 0, 0); const src = q.getImageData(0, 0, c.width, c.height).data, ppd = c.width / 172;
       const o = document.createElement('canvas'); o.width = mw; o.height = mh; const p = o.getContext('2d'), out = p.createImageData(mw, mh); bright = new Float32Array(mw * mh);
-      for (let j = 0, n = 0; j < mh; j++) for (let i = 0; i < mw; i++, n++) {
+      for (let j = 0, n = 0; j < mh; j++) { if (late() && !(await pause())) return false; for (let i = 0; i < mw; i++, n++) {
         const x = (i + .5) * S, y = (j + .5) * S, [az, alt] = back(x, y), u = (az - 44) * ppd - .5, v = (76 - alt) * ppd - .5; if (u < 0 || v < 0 || u >= c.width - 1 || v >= c.height - 1) continue;
         const u0 = u | 0, v0 = v | 0, a = u - u0, b = v - v0, z = (v0 * c.width + u0) * 4, zz = z + c.width * 4, low = .30 + .70 * step(0, 14, alt), l = (1 - .90 * calmer(x, y)) * low * (1 - .8 * step(mr * 3.2, mr, Math.hypot(x - mx, y - my)));
         let s = 0; for (let ch = 0; ch < 3; ch++) { const val = ((src[z + ch] * (1 - a) + src[z + 4 + ch] * a) * (1 - b) + (src[zz + ch] * (1 - a) + src[zz + 4 + ch] * a) * b) * l; s += val; out.data[n * 4 + ch] = 255 * Math.min(1, val / 210); }
         bright[n] = s / 765; const m = Math.max(out.data[n * 4], out.data[n * 4 + 1], out.data[n * 4 + 2]) || 1; for (let ch = 0; ch < 3; ch++) out.data[n * 4 + ch] = out.data[n * 4 + ch] / m * 255; out.data[n * 4 + 3] = m < 3 ? 0 : Math.min(255, m * .31 + rnd() * 1.5);
-      }
+      } }
       p.putImageData(out, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(o, 0, 0, mw * S, mh * S);
       /* the band dissolves into dust: thousands of suns too faint to name */
-      for (let i = 0, n = W * H / 26; i < n; i++) { const x = rnd() * W, y = rnd() * horizon, b = bright[(y / S | 0) * mw + (x / S | 0)] || 0; if (rnd() > .05 + b * 2.4 || hidden(x, y)) continue; const a = between(.10, .34) * (.6 + b * 1.6) * loud(x, y), r = between(.22, .46); g.fillStyle = rgba(hue(between(-.1, 1.1)), a.toFixed(3)); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+      for (let i = 0, n = W * H / 26; i < n; i++) { if (i % 60 === 0 && late() && !(await pause())) return false; const x = rnd() * W, y = rnd() * horizon, b = bright[(y / S | 0) * mw + (x / S | 0)] || 0; if (rnd() > .05 + b * 2.4 || hidden(x, y)) continue; const a = between(.10, .34) * (.6 + b * 1.6) * loud(x, y), r = between(.22, .46); g.fillStyle = rgba(hue(between(-.1, 1.1)), a.toFixed(3)); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     }
     { const c = document.createElement('canvas'), n = c.width = c.height = 256, p = c.getContext('2d'), d = p.createImageData(n, n); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = 90; d.data[i + 1] = 120; d.data[i + 2] = 190; d.data[i + 3] = rnd() * 5.5; }
-      p.putImageData(d, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(c, 'repeat'); g.fillRect(0, (top + (horizon - top) * .30) * dpr, sky.width, (horizon - top) * dpr); g.restore(); }   // fine grain, so that the dark shows no steps
+      p.putImageData(d, 0, 0); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(c, 'repeat'); g.fillRect(0, (top + (horizon - top) * .30) * dpr, sheet.width, (horizon - top) * dpr); g.restore(); }   // fine grain, so that the dark shows no steps
 
     const dot = (x, y, m, c, f) => { const h = hue(c), r = heart(m) * (f < .5 ? .85 : 1), R = wide(m), a = f * Math.min(1, m > 3.4 ? 1.02 - .235 * (m - 3.4) : 1); 
       if (m < 4.4) { const q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, rgba(h, .42 * a)); q.addColorStop(.3, rgba(h, .13 * a)); q.addColorStop(1, rgba(h, 0)); g.fillStyle = q; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); }
@@ -224,13 +226,14 @@ export const night = (poster) => {
     const soft = (list, ease = 'ease-in-out') => list.map(q => { const [o, s, t] = [].concat(q); return { opacity: o, transform: `scale(${s ?? 1})`, easing: ease, ...(t === undefined ? {} : { offset: t }) }; });
     const spot = (n) => { const s = NAMED[n], [x, y] = place(s[0], s[1]); return { n, x, y, m: s[2], c: s[3], free: !hidden(x, y) && !behind(x, y) && y > 60 }; };
     const taken = new Set(), first = (...names) => { const s = names.map(spot).find(q => q.free && !taken.has(q.n)); if (s) taken.add(s.n); return s; };
-    const field = each(); let s;
+    if (!(await pause())) return false; const field = each(); if (!(await pause())) return false; let s;
     if (s = first('gacrux', 'betelgeuse', 'suhail')) { dot(s.x, s.y, s.m + .6, s.c, .8);                                                  // red giant: swells like a slow breath
       beat(lamp(s.x, s.y, 27, `radial-gradient(closest-side,rgba(255,92,54,.62),rgba(255,70,44,.26) 34%,rgba(255,60,40,.07) 68%,transparent)`), soft([[.34, .55], [1, 1.12], [.34, .55]]), 9.4);
       beat(lamp(s.x, s.y, 11, glow([255, 138, 88], 17, .7)), soft([[.72, .9], [1, 1.12], [.72, .9]]), 9.4); }
     if (s = first('betelgeuse', 'suhail', 'atria')) { dot(s.x, s.y, s.m + .8, s.c, .7); beat(lamp(s.x, s.y, 15, glow([255, 122, 66], 11, .55)), soft([[.25, .8], [.95, 1.05, .22], [.5, .92, .36], [1, 1.12, .52], [.25, .8]]), 7.6); }   // an ember: two breaths, then rest
     if (s = first('acrux', 'rigel', 'hadar', 'mimosa')) { dot(s.x, s.y, s.m + 1, s.c, .6);                                              // hot blue-white star: quick, nervous sparkle
       beat(lamp(s.x, s.y, 14, glow([150, 186, 255], 12, .62)), soft(Array.from({ length: 23 }, (_, i, a) => [i % 2 ? between(.72, 1) : between(.18, .55), i % 2 ? between(1, 1.12) : between(.78, .92)]).map((q, i, a) => i === 22 ? a[0] : q), 'linear'), 3.7); }
+    if (late() && !(await pause())) return false;
     if (s = first('sirius') || lowest()) low(s);
     function lowest() { return field.filter(q => q.m < 2.8 && q.free && !taken.has(q.n) && !solid(q.x, q.y + 11) && q.x > 14 && q.x < W - 14 && Math.hypot(q.x - mx, q.y - my) > mr * 2).sort((a, b) => b.y - a.y)[0]; }
     function low(q) { taken.add(q.n); q.out = true; dot(q.x, q.y, q.m + .8, .1, .5); const R = big ? 15 : 13;                       // low over the ice the air splits its light: red, blue, green
@@ -241,6 +244,7 @@ export const night = (poster) => {
     if (s = first('canopus')) { dot(s.x, s.y, s.m + .8, s.c, .7);                                                                           // the lighthouse of the south: long, calm, with fine rays
       beat(lamp(s.x, s.y, 21, glow([236, 240, 255], 9, .5)), soft([[.5, .84], [1, 1.04, .3], [.72, .92, .6], [1, 1, .78], [.5, .84]]), 6.8);
       beat(lamp(s.x, s.y, 24, 'linear-gradient(90deg,transparent,rgba(226,234,255,.75) 50%,transparent) 50% 50%/100% .8px no-repeat,linear-gradient(transparent,rgba(226,234,255,.75) 50%,transparent) 50% 50%/.8px 100% no-repeat'), soft([[0, .3], [.85, 1, .3], [.12, .5, .6], [.55, .8, .78], [0, .3]]), 6.8); }
+    if (late() && !(await pause())) return false;
     if (s = first('etaCar')) beat(lamp(s.x, s.y, big ? 24 : 22, 'radial-gradient(closest-side,rgba(255,128,150,.50),rgba(250,92,130,.27) 20%,rgba(236,80,124,.13) 44%,rgba(214,70,124,.045) 70%,transparent)'), soft([[.35, .86], [1, 1.12], [.35, .86]]), 12.5);      // the great nebula of the southern sky
     if (s = first('lCar')) { dot(s.x, s.y, s.m, s.c, .5); beat(lamp(s.x, s.y, 10, glow([255, 216, 148], 13, .6)), soft([[.12, .75], [1, 1.12, .14], [.62, 1, .42], [.3, .86, .75], [.12, .75]]), 7.3); }                    // a true Cepheid: up fast, down slowly
     if (s = first('deltaVel')) { dot(s.x, s.y, s.m + 1, s.c, .5); beat(lamp(s.x, s.y, 12, glow([214, 226, 255], 13, .55)), soft([[1, 1], [1, 1, .62], [.10, .8, .70], [.10, .8, .75], [1, 1, .83], [1, 1]]), 8.1); }              // eclipsed by its companion: steady, then a dip
@@ -250,19 +254,22 @@ export const night = (poster) => {
     for (const q of field) if (taken.has(q.n)) q.out = true;
     const lively = field.filter(q => !q.out && !hidden(q.x, q.y) && !behind(q.x, q.y)).sort((a, b) => a.m - b.m).slice(0, (big ? 59 : 46) - lights.childElementCount);
     const busy = new Set(lively);
-    for (const q of field) { if (q.out || hidden(q.x, q.y)) continue; const f = loud(q.x, q.y); dot(q.x, q.y, q.m, q.c, busy.has(q) ? f * .42 : f); }
-    for (const q of lively) { const f = loud(q.x, q.y), R = Math.max(5, heart(q.m) * 7.2), e = lamp(q.x, q.y, R, glow(hue(q.c), 14.5, q.c > 1.1 ? .68 : .56)), lo = between(.04, .30) * f, n = 5 + (rnd() * 3 | 0);
+    for (const q of field) { if (late() && !(await pause())) return false; if (q.out || hidden(q.x, q.y)) continue; const f = loud(q.x, q.y); dot(q.x, q.y, q.m, q.c, busy.has(q) ? f * .42 : f); }
+    for (const q of lively) { if (late() && !(await pause())) return false; const f = loud(q.x, q.y), R = Math.max(5, heart(q.m) * 7.2), e = lamp(q.x, q.y, R, glow(hue(q.c), 14.5, q.c > 1.1 ? .68 : .56)), lo = between(.04, .30) * f, n = 5 + (rnd() * 3 | 0);
       const F = Array.from({ length: n }, (_, i) => i % 2 ? [between(.82, 1) * f, 1.06] : [lo * between(.7, 1.6), .84]); if (n % 2 === 0) F.push([lo, .84]); F[F.length - 1] = F[0]; beat(e, soft(F), between(5.2, 11.5)); }
+
+    sky.width = sheet.width; sky.height = sheet.height; sky.getContext('2d', { alpha: false }).drawImage(sheet, 0, 0);
 
     /* ---- now and then a shooting star, thin and quick */
     if (!calm.matches) { const m = el('sc-fall', lights), shoot = () => { end(fall); const left = Math.random() < .5 ? 1 : -1, a = (18 + Math.random() * 26) * RAD, x = W * (left > 0 ? .10 + Math.random() * .35 : .55 + Math.random() * .38), y = mix(foot + 4, Math.max(foot + 30, at.y + (big ? 20 : 30) * k), Math.random()), L = (big ? 230 : 130) * (.7 + Math.random() * .6), turn = left > 0 ? a : Math.PI - a, t = (d, s) => `translate(${x + Math.cos(turn) * d}px,${y + Math.sin(turn) * d}px) rotate(${turn}rad) scaleX(${s})`;
         fall = run(m, [{ opacity: 0, transform: t(0, .1) }, { opacity: 1, transform: t(L * .35, 1), offset: .3 }, { opacity: .9, transform: t(L * .75, 1), offset: .65 }, { opacity: 0, transform: t(L, .55) }], { duration: 620 + Math.random() * 320, delay: 7000 + Math.random() * 5000, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'both' }); fall.onfinish = shoot; }; shoot(); }
+    built = key; return true;
 
     function each() { const o = []; for (let i = 0; i < STARS.length; i += 6) { const v = (j) => CODE.indexOf(STARS[i + j]) * CODE.length + CODE.indexOf(STARS[i + j + 1]), mc = v(4), [x, y] = place(v(0) / 40 + 44, v(2) / 40 - 1); o.push({ n: i, x, y, m: Math.floor(mc / 26) / 10 - 2, c: (mc % 26 - 5) / 10, free: !hidden(x, y) && !behind(x, y) }); }
       for (const n in NAMED) if (n !== 'etaCar') { const p = spot(n); o.push(p); } return o; }
   }
 
-  const ready = () => { if (picture() && milky.complete) { build(); box.classList.add('on'); } };
+  const ready = () => { if (picture() && milky.complete) build().then((done) => { if (done) box.classList.add('on'); }); };
   poster.addEventListener('load', ready, true); milky.onload = milky.onerror = () => { last = ''; ready(); };
   const watch = new ResizeObserver(ready); watch.observe(poster); poster.querySelectorAll('img').forEach(i => watch.observe(i));
   calm.addEventListener?.('change', () => { last = ''; ready(); }); ready();
