@@ -1,7 +1,8 @@
 import { $, $$, reduce } from './util.js';
 
 /*
- * The films, one under the other, as in a feed. The page scrolls freely past them: nothing is pinned and nothing waits.
+ * The films, one under the other, as in a feed, or the one at the top of a project page. The page scrolls freely past them:
+ * nothing is pinned and nothing waits.
  * The film that is most in view plays at once, without sound; the others rest on their picture. The next one is already on its way.
  * A tap shows a film on the whole screen, with sound. The button in its corner turns the sound on right here.
  */
@@ -50,6 +51,8 @@ export const feed = () => {
     };
     if (rest) c.classList.add('rest');
   });
+  // on the way to its page a film takes its place at the top there (view transitions)
+  $$('.post a[href^="/work/"]').forEach((l) => l.addEventListener('click', () => { const me = l.closest('.post'); $$('.post').forEach((x) => { $('.film', x).style.viewTransitionName = x === me ? 'lap' : ''; $('h3', x).style.viewTransitionName = x === me ? 'ttl' : ''; }); }));
   // the phone is turned: the film one was looking at stays in view
   let flat = innerWidth > innerHeight; addEventListener('resize', () => { const f = innerWidth > innerHeight; if (f === flat) return; flat = f; const i = cur; if (i >= 0 && !full) setTimeout(() => cards[i].scrollIntoView({ block: 'center', behavior: 'instant' }), 120); });
   document.addEventListener('visibilitychange', run); addEventListener('covered', () => { veiled = true; run(); }); addEventListener('uncovered', () => { veiled = false; run(); });

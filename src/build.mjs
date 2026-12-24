@@ -78,30 +78,22 @@ const set = (n, w, ext) => w.map((x) => `/assets/${n}-${x}.${ext} ${x}w`).join('
 const SCENE = { bay: { f: 'bay-clean', r: [2378, 936], avif: 1, alt: 'Blue ink drawing of a sea road along a bay, with a palm tree and a car driving by' }, ice: { f: 'ice-night', r: [2574, 644], alt: 'Blue ink drawing of penguins on the ice in the moonlight' } };
 const scene = (n, cls) => { const s = SCENE[n], f = '/assets/scene/' + s.f; return `<picture class="scene ${cls}">${s.avif ? `<source media="(max-width:479px)" type="image/avif" srcset="${f}-p.avif">` : ''}<source media="(max-width:479px)" type="image/webp" srcset="${f}-p.webp">${s.avif ? `<source type="image/avif" srcset="${f}.avif">` : ''}<img src="${f}.webp" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async"${cls === 'night' ? ' loading="lazy"' : ''}></picture>`; };
 
-/* ---------- the work on its laptop ---------- */
-// Every film has a .json next to it, written by src/films: how long it is, and what each part of it shows
+/* ---------- the films and their landscapes ---------- */
+// What each step of a project looks like: src/films wrote a .json next to every film, with the second at which a step begins
 const PARTS = Object.fromEntries(PROJECTS.map((p) => { const j = JSON.parse(read(root, `assets/films/${p.id}.json`)); return [p.id, { dur: j.dur, parts: j.chapters.map((c) => ({ t: c.t, n: c.n, h: c.title, s: c.text })) }]; }));
 const WIDE = '(min-width:1024px),(min-width:560px) and (max-height:520px)';
-const land = (p, i, on) => `<div class="wld w${i}${on ? ' on' : ''}"><div class="wi">${['', 'n'].map((n) => { const f = `/assets/w-${p.id}`; return `<picture class="${n ? 'nt' : 'dy'}"><source media="${WIDE}" type="image/avif" srcset="${f}-w${n}.avif"><source media="${WIDE}" srcset="${f}-w${n}.webp"><source type="image/avif" srcset="${f}-p${n}.avif"><img src="${f}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`; }).join('')}</div></div>`;
+const land = (p) => `<div class="wi" aria-hidden="true">${['', 'n'].map((n) => { const f = `/assets/w-${p.id}`; return `<picture class="${n ? 'nt' : 'dy'}"><source media="${WIDE}" type="image/avif" srcset="${f}-w${n}.avif"><source media="${WIDE}" srcset="${f}-w${n}.webp"><source type="image/avif" srcset="${f}-p${n}.avif"><img src="${f}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`; }).join('')}</div>`;
 const strip = (id) => `<span class="rl" aria-hidden="true">${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/r-${id}${n}.avif"><img src="/assets/r-${id}${n}.webp" alt="" width="940" height="200" loading="lazy" decoding="async"></picture>`).join('')}</span>`;
 const goTo = (p) => `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="${p.demo || TRY[p.id] ? 'lnk' : 'btn'}" href="${url(p)}">Full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div>`.replace(/<a class="lnk" data-repo=""[^>]*>Code<\/a>/, '');
-const stage = (list, solo = '') => `<div class="show${solo ? ' solo' : ''}" style="--n:${list.length}">
-<div class="stage w${PROJECTS.indexOf(list[0])}">
-  <div class="worlds" aria-hidden="true">${list.map((p, i) => land(p, PROJECTS.indexOf(p), i === 0)).join('')}</div>
-  <div class="in2">
-    ${list.map((p, i) => { const f = PARTS[p.id]; return `<article class="prj${i ? '' : ' on'}" data-w="${PROJECTS.indexOf(p)}" data-film="/assets/films/${p.id}" data-dur="${f.dur.toFixed(2)}" data-parts="${esc(JSON.stringify(f.parts))}">
-      ${solo || `<header><h3><a href="${url(p)}">${p.title}</a></h3><button type="button" class="of" data-turn="${i + 1}" aria-label="Project ${i + 1} of ${list.length}, go to the next one">${i + 1} of ${list.length}${ln('chev')}</button><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>${goTo(p)}`}
-    </article>`; }).join('\n    ')}
-    <div class="lap"><div class="tilt"><div class="lid"><div class="scr">
-      ${list.map((p, i) => { const said = PARTS[p.id].parts.map((x) => (x.n ? 'Step ' + x.n + ', ' + x.h[0].toLowerCase() + x.h.slice(1) : x.h) + '. ' + x.s).join(' '); return `<picture><source type="image/avif" srcset="/assets/films/${p.id}.avif"><img${i ? '' : ' class="on"'} src="/assets/films/${p.id}.webp" alt="Film about ${esc(p.title)}. ${esc(said)}" width="1440" height="900" decoding="async" loading="lazy"></picture>`; }).join('\n      ')}
-      <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
-      <button type="button" class="pp" aria-label="Play or pause the film"><span>${fill('play')}</span></button>
-    </div></div><div class="base"></div></div></div>
-    <div class="cap"><div class="segs" role="group" aria-label="Parts of the film"></div><div class="tools"><button type="button" class="tl sound" aria-pressed="false" aria-label="Sound of the film">${ln('mute')}<span class="bars2" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx">Sound</span></button><button type="button" class="tl big2" aria-label="Show the film on the whole screen">${ln('expand')}</button></div><p class="cp"><b>The problem</b><span>${esc(PARTS[list[0].id].parts[0].s)}</span></p></div>
-  </div>
-</div>
-${solo ? '' : list.map((p, i) => `<i class="mk" id="job-${p.id}" style="--i:${i}"></i>`).join('')}
-</div>`;
+// a film is a laptop screen, as wide as the phone: a tap shows it on the whole screen, the button in its corner turns the sound on
+const film = (p, first) => `<div class="film" data-film="/assets/films/v4/${p.id}"><img src="/assets/films/v4/${p.id}.webp" alt="Film about ${esc(p.title)}: ${esc(p.short)}" width="1280" height="720" decoding="async"${first ? '' : ' loading="lazy"'}><button type="button" class="wide1" aria-label="Show the film about ${esc(p.title)} on the whole screen, with sound"><span aria-hidden="true">${fill('play')}</span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound of the film about ${esc(p.title)}">${ln('mute')}${ln('loud')}</button></div>`;
+const front = (p) => { const f = PARTS[p.id]; return `<section class="front w${PROJECTS.indexOf(p)}" aria-label="${esc(p.title)}">
+  <article class="prj" data-film="/assets/films/${p.id}" data-dur="${f.dur.toFixed(2)}" data-parts="${esc(JSON.stringify(f.parts))}">
+    <header><a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>
+    <div class="fw">${land(p)}${film(p, true)}</div>
+    <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>
+  </article>
+</section>`; };
 const bars = (t) => `<figure class="scale"><dl>${t.rows.map(([who, what, share, sure], i) => `<div${i ? ' class="now2"' : ''}><dt>${who}</dt><dd>${what}</dd><i style="--w:${(share * 100).toFixed(2)}%${sure ? `;--s:${sure * 100}%` : ''}"></i></div>`).join('')}</dl><figcaption>${esc(t.note)}</figcaption></figure>`;
 
 /* ---------- the frame of every page ---------- */
@@ -175,7 +167,7 @@ ${main}
 const feed = (list) => `<div class="feed">${list.map((p) => `
   <article class="post" id="job-${p.id}">
     <div class="ptx"><h3><a href="${url(p)}">${p.title}</a></h3><p>${esc(p.lead)}</p></div>
-    <div class="film" data-film="/assets/films/v4/${p.id}"><img src="/assets/films/v4/${p.id}.webp" alt="Film about ${esc(p.title)}: ${esc(p.short)}" width="1280" height="720" decoding="async" loading="lazy"><button type="button" class="wide1" aria-label="Show the film about ${esc(p.title)} on the whole screen, with sound"><span aria-hidden="true">${fill('play')}</span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound of the film about ${esc(p.title)}">${ln('mute')}${ln('loud')}</button></div>
+    ${film(p)}
     <div class="pac"><p class="made">${esc(p.made)}</p>${goTo(p)}</div>
   </article>`).join('')}
 </div>`;
@@ -278,8 +270,7 @@ PROJECTS.forEach((p, i) => {
     file: `work/${p.id}/index.html`, at: 'work', kind: 'article', image: `/assets/og/${p.id}.jpg`,
     title: `${p.title}, by Md Mojahid`, desc: p.lead + ' ' + p.short,
     main: `<main id="main" class="case">
-${stage([p], `<header><a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>
-      <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>`)}
+${front(p)}
 <div class="c-body"><nav class="toc" aria-label="On this page">${secs.map(([id, t]) => `<a href="#${id}" data-sec="${id}"${id === 'code' && p.repo ? ' data-soon hidden' : ''}>${t}</a>`).join('')}</nav>
 <div class="c-main">${secs.map(([id, t, h]) => `<section class="sec" id="${id}"${id === 'code' && p.repo ? ' data-soon hidden' : ''} aria-labelledby="h-${id}"><h2 id="h-${id}">${t}</h2>${h}</section>`).join('\n')}</div></div>
 <nav class="nextp" aria-label="Other automations"><a class="lnk" href="${url(prev)}" data-prev>Previous: ${prev.title}</a><a class="nx w${PROJECTS.indexOf(next)}" href="${url(next)}" data-next><span>Next</span><b>${next.title}</b><em>${esc(next.lead)}</em>${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/w-${next.id}-p${n}.avif"><img src="/assets/w-${next.id}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`).join('')}</a></nav>

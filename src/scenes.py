@@ -2,7 +2,7 @@
 
 Phones get the middle of a drawing; its lower edge fades out, so the picture melts into the plain ground the page draws under it. Wide
 screens get a panorama: the whole drawing, carried on to the right with its own quiet side, turned round and back again so no seam
-shows. Where the laptop stands the foreground calms down to plain ground, so it has something to stand on and nothing repeats at its
+shows. Where the film stands the foreground calms down to plain ground, so it has something to stand on and nothing repeats at its
 feet. The sky stays see-through. Writes assets/w-<project>-p and -w as avif and webp, and -pn and -wn for the night, a narrow strip
 of each land for the rows further down (r-<project>), and the last picture: the rider, printed in the same ink as everything else.
 """
@@ -44,7 +44,7 @@ def ground(im):
 
 
 def calm(im, tone, start):
-    """under the laptop, from start pixels on, the foreground melts into the plain ground"""
+    """under the film, from start pixels on, the foreground melts into the plain ground"""
     a = np.asarray(im).astype(float).copy(); h, w = a.shape[:2]; ease = lambda t: (lambda c: c * c * (3 - 2 * c))(np.clip(t, 0, 1))
     m = (ease((np.arange(w) - start) / 420)[None] * ease((np.arange(h) / h - 0.66) / 0.2)[:, None])[..., None]; a[..., :3] = a[..., :3] * (1 - m) + tone * m; return Image.fromarray(a.round().astype(np.uint8))
 

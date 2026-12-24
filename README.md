@@ -19,11 +19,11 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - `src/build.mjs` writes the pages. Each one carries only the styles it uses.
 - One layout for phones, tablets, laptops and large screens, from 320 to 3440 pixels wide. On a phone, tables become cards.
 - The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it.
-- The four projects share one laptop. It stays in place while the page moves on, and the landscape behind it, the words and the film change. There is only one video in the page, and it starts when the page has come to rest, so a small phone never decodes two at once.
-- Between two projects a sheet of paper flies out of the laptop as an invoice and comes back as a journal: `src/js/fly.js` works the flight out once and leaves the rest to the graphics chip, `src/docs.py` prints the sheets.
+- The four films lie one under the other, as in a feed, each a laptop screen as wide as the phone. The page scrolls freely past them: one film plays at a time, the next one is already on its way, and the rest are not in the page at all.
+- The first screen is alive: by day a car drives along the bay in slow motion (`src/js/scene.js`), by night the sky is the one over the southern ice, with stars that dim and glow in their own colours.
+- What I think about a problem is written letter by letter, on two small canvases, so that a slow phone keeps up.
 - By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
-- The scroll itself moves things: the laptop opens when it comes up and folds shut when the work is done, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From page to page the laptop travels along (view transitions).
-- When a film is over, its pointer leaves the screen once and presses the button on the page.
+- The scroll itself moves things: the sun goes down, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From the home page to the page of a project its film travels along (view transitions).
 - On the page of a project every step is a picture from its film. A tap plays just that step, right there.
 - The bar of the browser takes the colour of the landscape on screen.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
@@ -31,7 +31,7 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 
 ### The films
 
-Every automation has a short film: the problem, each step, the result. They are not recordings of a screen. Each film is a web page with one clock (`src/films`), so a script can ask for any moment and shoot sixty even frames a second, with the motion blur of a real camera. Everything sits on a beat: cuts, clicks and landings fall on it.
+Every automation has two. The one at the top is a laptop at work: IC Invoice Desk is the real program with invented data, the others are drawn. The second one goes through it step by step, and its parts play in the pictures under "How it works". None of them is a recording of a screen: each film is a web page with one clock, so a script can ask for any moment and shoot sixty even frames a second. Everything sits on a beat: cuts, clicks and landings fall on it. The code for the step films is in `src/films`; the ones at the top were made with a later version of it that is not in here.
 
 The sound is made the same way. While a film is drawn, it writes down what can be heard, and `sound.py` synthesises a beat of its own for every film, with each click and key exactly where the picture has it. No samples, no borrowed music.
 

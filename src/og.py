@@ -1,5 +1,5 @@
 # The pictures shown when a link is shared: python3 src/og.py <address of a local copy>
-# The home page shows its poster, each project the laptop in its landscape at a good moment of the film. Both without bar and buttons.
+# The home page shows its poster, each project its film in its landscape, at a good moment. Both without bar and buttons.
 import io, os, sys
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -8,8 +8,8 @@ here = os.path.dirname(os.path.abspath(__file__)); out = os.path.join(here, '..'
 HOME = """.top,.words .cta,.now,.views,.gull{display:none!important}.poster{height:630px!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important}
 .words{padding:46px 60px 0!important}.name{margin-bottom:14px!important}.name h1{font-size:36px!important}.words h2{font-size:78px!important}.who{margin-top:20px!important;font-size:28px!important}
 .world{margin-top:26px!important}.disc{left:930px!important;top:-250px!important;width:230px!important;height:230px!important}.av{right:0!important;width:400px!important}"""
-WORK = """.top,.cta,.cap,.up,.made{display:none!important}.show,.stage{height:630px!important;min-height:0!important;margin:0!important}.show{--px:52px!important;--top:30px!important;--lw:660px!important;--lt:130px!important;--gh:300px!important;--cw:430px!important}.prj h1{font-size:62px!important}.prj header p{font-size:23px!important;margin-top:20px!important;line-height:1.4!important}"""
-GOOD = {'ic-invoice-desk': 0.652, 'sap-journal-poster': 0.53, 'bank-statement-standardiser': 0.5, 'close-suite': 0.608}   # share of the film
+WORK = """.top,.prj .cta,.up,.prj .made,.snd{display:none!important}.front{height:630px!important;min-height:0!important;margin:0!important;padding:0!important;--px:48px!important;--lw:680px!important;--gh:300px!important}.prj{min-height:630px!important;height:630px!important;column-gap:40px!important}.prj header{padding-top:58px!important}.prj h1{font-size:58px!important}.prj header p{font-size:22px!important;margin-top:20px!important;line-height:1.4!important}"""
+GOOD = {'ic-invoice-desk': 0.6, 'sap-journal-poster': 0.655, 'bank-statement-standardiser': 0.81, 'close-suite': 0.596}   # share of the film
 
 
 def save(im, name):
@@ -22,6 +22,6 @@ with sync_playwright() as p:
     g.goto(url); g.add_style_tag(content=HOME); g.wait_for_timeout(1500); save(Image.open(io.BytesIO(g.screenshot())), 'home')
     for pid, share in GOOD.items():
         g.goto(url + 'work/' + pid + '/'); g.add_style_tag(content=WORK); g.wait_for_timeout(900)
-        g.evaluate("""async (k) => { const v = document.querySelector('.scr video'), s = document.querySelector('.scr'); v.preload = 'auto'; v.src = document.querySelector('.prj').dataset.film + '.mp4'; await new Promise((ok) => v.addEventListener('loadeddata', ok, { once: true })); v.currentTime = v.duration * k; await new Promise((ok) => v.addEventListener('seeked', ok, { once: true })); s.classList.add('live'); document.querySelector('.pp').remove(); }""", share)
+        g.evaluate("""async (k) => { const c = document.querySelector('.film'); document.querySelectorAll('.film video').forEach((v) => v.remove()); const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = c.dataset.film + '.mp4'; c.prepend(v); c.querySelector('img').remove(); await new Promise((ok) => v.addEventListener('loadeddata', ok, { once: true })); v.currentTime = v.duration * k; await new Promise((ok) => v.addEventListener('seeked', ok, { once: true })); c.classList.add('live'); c.querySelector('.wide1').remove(); }""", share)
         g.wait_for_timeout(400); save(Image.open(io.BytesIO(g.screenshot())), pid)
     b.close()
