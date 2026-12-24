@@ -1,10 +1,10 @@
 /*
  * Paper that leaves a film. In the film a sheet rises to the upper edge of the picture and is gone; at that very moment this one
  * comes up from behind the edge, at the same place, at the same speed, and flies on over the landscape. Others sail in and dive
- * into the film. A sheet is made of five strips that hang on each other, so it bends like paper, and every strip gets its own
- * light. A flight is worked out once, before it starts, and then runs on the graphics chip.
+ * into the film. A sheet is made of five strips that hang on each other, or three on a slow phone, so it bends like paper, and
+ * every strip gets its own light. A flight is worked out once, before it starts, and then runs on the graphics chip.
  */
-const FOLDS = 5, N = 42, TAU = Math.PI * 2, { sin, cos, min, max, exp } = Math, LIGHT = [-0.34, -0.5, 0.8];
+const N = 42, TAU = Math.PI * 2, { sin, cos, min, max, exp } = Math, LIGHT = [-0.34, -0.5, 0.8];
 const smooth = (a, b, x) => { const t = min(1, max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, rad = (d) => d * TAU / 360;
 export const AIR = 2.5;                                     // seconds in the open air
 
@@ -12,10 +12,10 @@ let print = null;
 export const ink = () => print || (print = new Promise((ok) => { const p = document.createElement('picture'), im = new Image(); p.innerHTML = '<source type="image/avif" srcset="/assets/docs.avif">'; p.append(im); im.src = '/assets/docs.webp'; im.decode().then(() => { ink.url = `url(${im.currentSrc})`; ink.kept = im; ok(true); }).catch(() => ok(false)); }));
 
 /* x, y: where on the edge it crosses. w: its width there. speed: in pixels a second. up: how high its middle rises. big: its size up there. side: -1 or 1, where it goes, and how far */
-export const flight = (box, { doc, back = doc, x, y, w, speed, up, big, side, far, turn, into, delay }) => {
+export const flight = (box, { doc, back = doc, x, y, w, speed, up, big, side, far, turn, into, delay, folds: FOLDS = 5 }) => {
   const h = w * 1.3, T0 = h / 2 / speed + 0.06, y1 = speed * 0.12, k = speed / max(8, up - y1);
   let html = ''; for (let n = FOLDS; n--;) html = `<i style="--k:${n}"><b><s></s></b><b><s></s></b>${html}</i>`;
-  const e = document.createElement('div'); e.className = 'fly'; e.style.cssText = `--a:${doc};--b:${back};--h:${h}px;--docs:${ink.url};width:${w}px;height:${h}px;left:${x - w / 2}px;top:${y - h / 2}px`; e.innerHTML = html;
+  const e = document.createElement('div'); e.className = 'fly'; e.style.cssText = `--n:${FOLDS};--a:${doc};--b:${back};--h:${h}px;--docs:${ink.url};width:${w}px;height:${h}px;left:${x - w / 2}px;top:${y - h / 2}px`; e.innerHTML = html;
   const way = [], bend = [...Array(FOLDS)].map(() => []), front = bend.map(() => []), rear = bend.map(() => []);
   for (let n = 0; n <= N; n++) {
     const u = n / N, t = (into ? 1 - u : u) * (T0 + AIR) - T0, a = smooth(0.05, 0.6, t), go = min(1, max(0, (t - 1.25) / (AIR - 1.25)));
