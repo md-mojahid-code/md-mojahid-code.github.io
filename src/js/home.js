@@ -1,4 +1,4 @@
-import { $, $$, root, reduce, esc, onLoad, idle } from './util.js';
+import { $, $$, root, reduce, esc, onLoad, idle, rolling } from './util.js';
 import { water } from './water.js';
 import { flip } from './theme.js';
 import { day, night } from './scene.js';
@@ -55,14 +55,17 @@ const status = () => {
   let i = 0;
   const paint = (t, c) => { el.innerHTML = [...t].map((x, k) => `<span style="--i:${k}">${x === ' ' ? ' ' : esc(x)}</span>`).join(''); el.className = 'rot ' + c; };
   setInterval(() => {
-    if (document.hidden || root.classList.contains('away')) return;
+    if (document.hidden || root.classList.contains('away') || rolling(500)) return;
     if (reduce) { i = (i + 1) % SAY.length; el.textContent = SAY[i]; return; }
     const n = SAY[i].length; paint(SAY[i], 'out');
     setTimeout(() => { i = (i + 1) % SAY.length; paint(SAY[i], 'in'); }, 300 + n * 18);
   }, 3600);
   const eye = $('.eye');
   if (reduce && eye.pauseAnimations) eye.pauseAnimations();
-  new IntersectionObserver((es) => { const out = !es[0].isIntersecting; root.classList.toggle('away', out); if (!reduce && eye.pauseAnimations) { if (out) eye.pauseAnimations(); else eye.unpauseAnimations(); } }).observe($('.words'));
+  // the eye rests while the page rolls, and when the words are out of sight
+  let gone = false, roll = 0; const look = () => { roll = 0; if (!gone) eye.unpauseAnimations(); };
+  if (!reduce && eye.pauseAnimations) addEventListener('scroll', () => { if (roll) clearTimeout(roll); else eye.pauseAnimations(); roll = setTimeout(look, 160); }, { passive: true });
+  new IntersectionObserver((es) => { gone = !es[0].isIntersecting; root.classList.toggle('away', gone); if (!reduce && eye.pauseAnimations) { if (gone) eye.pauseAnimations(); else if (!roll) eye.unpauseAnimations(); } }).observe($('.words'));
 };
 
 // counted once per visit, with the free Abacus counter

@@ -25,3 +25,6 @@ export const copy = async (text, said) => {
   toast(ok ? said : text);
 };
 export const money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// does the page roll right now, or did it within the last moments? Then everything that only decorates waits
+let rolled = -1e9; addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true });
+export const rolling = (ms) => performance.now() - rolled < ms;

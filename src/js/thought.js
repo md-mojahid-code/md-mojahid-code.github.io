@@ -1,4 +1,4 @@
-import { $, $$, reduce } from './util.js';
+import { $, $$, reduce, rolling } from './util.js';
 
 /*
  * How I think, written letter by letter as it comes into view, the way the line "Building something" changes on the first
@@ -8,11 +8,10 @@ import { $, $$, reduce } from './util.js';
  */
 export const thought = () => {
   const box = $('#thought'), text = box && $('div', box); if (!box || reduce || !document.fonts) return;
-  const LIFE = 400, ease = (x) => 1 - (1 - x) ** 3; let on = false, done = false, all = [], still, move, a, b, k = 1, n = 0, first = 0, last = 0, t = 0, dirty = null, moved = 0;
-  const rolls = () => { moved = performance.now(); };
+  const LIFE = 400, ease = (x) => 1 - (1 - x) ** 3; let on = false, done = false, all = [], still, move, a, b, k = 1, n = 0, first = 0, last = 0, t = 0, dirty = null;
   text.style.opacity = 0;
 
-  const finish = () => { if (done) return; done = true; text.style.opacity = ''; [still, move].forEach((c) => c && c.remove()); removeEventListener('resize', finish); removeEventListener('scroll', rolls); all = []; };
+  const finish = () => { if (done) return; done = true; text.style.opacity = ''; [still, move].forEach((c) => c && c.remove()); removeEventListener('resize', finish); all = []; };
   const measure = () => {
     const at = text.getBoundingClientRect(), r = document.createRange(); let due = 0;
     $$('p', text).forEach((p, l) => {
@@ -25,7 +24,7 @@ export const thought = () => {
   const step = (now) => {
     if (done) return;
     // while the page rolls, every second frame belongs to the scrolling alone
-    if (last && now - last < (now - moved < 140 ? 29 : 12)) { requestAnimationFrame(step); return; }
+    if (last && now - last < (rolling(140) ? 29 : 12)) { requestAnimationFrame(step); return; }
     if (last) t += Math.min(50, now - last); last = now;
     while (n < all.length && all[n].due <= t) n++;
     if (dirty) { b.clearRect(...dirty); dirty = null; } let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
@@ -40,7 +39,7 @@ export const thought = () => {
     await document.fonts.ready; if (done) return; const w = text.offsetWidth, h = text.offsetHeight; k = Math.min(devicePixelRatio || 1, 2.5); const color = getComputedStyle(text).color;
     [still, move] = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = Math.round((w + 20) * k); c.height = Math.round((h + 24) * k); c.setAttribute('aria-hidden', 'true'); c.style.cssText = `position:absolute;left:${text.offsetLeft - 10}px;top:${text.offsetTop - 4}px;width:${w + 20}px;height:${h + 24}px;pointer-events:none`; box.append(c); return c; });
     [a, b] = [still, move].map((c) => { const g = c.getContext('2d'); g.scale(k, k); g.translate(10, 4); g.fillStyle = color; g.textBaseline = 'alphabetic'; return g; });
-    measure(); addEventListener('resize', finish); addEventListener('scroll', rolls, { passive: true }); requestAnimationFrame(step);
+    measure(); addEventListener('resize', finish); requestAnimationFrame(step);
   };
   new IntersectionObserver((es, o) => { const e = es[es.length - 1]; if (done) { o.disconnect(); return; } if (e.isIntersecting && e.intersectionRatio > 0.12) { if (!on) { on = true; start(); } } else if (e.boundingClientRect.bottom < 80) finish(); }, { threshold: [0, 0.12, 0.3, 0.6] }).observe(box);
 };

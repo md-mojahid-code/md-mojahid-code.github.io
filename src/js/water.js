@@ -1,4 +1,4 @@
-import { $, root, reduce, lite, idle, onLoad } from './util.js';
+import { $, root, reduce, lite, idle, onLoad, rolling } from './util.js';
 
 /*
  * The sea in the picture is water. Touch it and the ink itself ripples: a small wave simulation on the processor (a few
@@ -81,6 +81,8 @@ export const water = (zone) => {
   // the water moves in steps of a sixtieth of a second, so a 120 Hz phone does not work twice as hard as a 60 Hz one
   const loop = (t) => {
     if (!seen || dead || stale) { rest(); return; }
+    // while the page rolls every frame belongs to the scrolling: the waves wait and then go on
+    if (rolling(110)) { last = 0; raf = requestAnimationFrame(loop); return; }
     const gone = last ? t - last : 16.7; acc += Math.min(50, gone); last = t;
     // too slow for this phone: a coarser picture from now on
     late += gone > 26 ? 1 : -0.5; if (late < 0) late = 0;
