@@ -230,31 +230,55 @@ kbd{font:600 .89rem var(--sans);border-radius:5px;padding:2px 6px;background:var
 .lead{padding:0 var(--px) 1.3rem}
 .lead h2,.ref h2,.life h2,.contact h2{font-size:clamp(1.72rem,1.05rem + 2.9vw,4.4rem);color:var(--print)}
 .lead p{margin-top:.5rem;max-width:36rem}
-.w0{--ws:#01379b;--wi:#fbe9d2;--wl:#f7e3ca;--k:1.62;--fx:.503;--cr:2.69;--gu:4.33;--sh:.24}
-.w1{--ws:#0636b7;--wi:#fbe9d2;--wl:#e4d0b8;--k:1.82;--fx:.5;--cr:2.16;--gu:3.486;--sh:.27}
-.w2{--ws:#ede6d0;--wi:#0b2064;--wl:#f0ebd7;--k:2.75;--fx:.49;--cr:1.477;--gu:2.381;--sh:0}
-.w3{--ws:#fbe7cf;--wi:#0b2064;--wl:#f3f0ea;--k:2.9;--fx:.5;--cr:1.597;--gu:2.576;--sh:0}
+.w0{--no:#ffb52e;--ws:#01379b;--wi:#fbe9d2;--wl:#f7e3ca;--k:1.62;--fx:.503;--cr:2.69;--gu:4.33;--sh:.24;--wr:9.12}
+.w1{--no:#ffb52e;--ws:#0636b7;--wi:#fbe9d2;--wl:#e4d0b8;--k:1.82;--fx:.5;--cr:2.16;--gu:3.486;--sh:.27;--wr:7.23}
+.w2{--no:#0a3fd0;--ws:#b9ceff;--wi:#0b2064;--wl:#f0ebd7;--k:2.75;--fx:.49;--cr:1.477;--gu:2.381;--sh:0;--wr:5.58}
+.w3{--no:#0a3fd0;--ws:#ffb93c;--wi:#0b2064;--wl:#f3f0ea;--k:2.9;--fx:.5;--cr:1.597;--gu:2.576;--sh:0;--wr:6.04}
 [data-theme=dark] .w0{--ws:#071a5c;--wi:#e9eeff;--wl:#d0dbfa}
 [data-theme=dark] .w1{--ws:#0a1f6e;--wi:#e9eeff;--wl:#adbded}
+[data-theme=dark] .front{--no:#ffc04d}
 [data-theme=dark] .w2{--ws:#0d2676;--wi:#e9eeff;--wl:#d5dffc}
 [data-theme=dark] .w3{--ws:#091c5f;--wi:#e9eeff;--wl:#d6e0fc}
 .prj .up svg{width:17px;height:17px}
-/* the top of a project page: its words in the sky, its film in the landscape. The film is as wide as the phone */
-.front{position:relative;overflow:hidden;margin-top:calc(-1*var(--top));padding-top:calc(var(--top) + .5rem);background:var(--ws);color:var(--wi);--band:clamp(5.4rem,29vw,15rem);--lh:calc((100vw - 16px)*9/16);--hh:max(var(--band)*var(--k),100vw/var(--cr))}
-.prj header{position:relative;z-index:2;padding:0 var(--px)}
-.prj h1{font-size:min(1.86rem,6.9vw);letter-spacing:-.024em;view-transition-name:ttl}
-.prj header p{margin-top:.36rem;max-width:36rem;font-size:1.08rem;line-height:1.4}
-.prj header .made{margin-top:.3rem;font-weight:600;font-size:.98rem}
+/* a project in its landscape: its words in the sky, its film on the ground, and room in between for the papers. The film is as wide as the phone */
+.front{position:relative;overflow:hidden;padding-top:1.9rem;background:var(--ws);color:var(--wi);--band:41vw;--lh:calc((100vw - 16px)*9/16);--hh:max(var(--band)*var(--k),100vw/var(--cr))}
+.case .front{margin-top:calc(-1*var(--top));padding-top:calc(var(--top) + .5rem)}
+.prj header{position:relative;z-index:3;padding:0 var(--px)}
+.prj h1,.prj h3{font-size:min(1.86rem,6.9vw);letter-spacing:-.024em}
+.prj h3 a{text-decoration:none}
+.prj h1{view-transition-name:ttl}
+.tell{min-height:4.85rem;margin-top:.4rem;max-width:36rem;font-size:1.1rem;font-weight:600;line-height:1.4}
+.tell b{display:block;font:800 1.26rem/1.3 var(--show);letter-spacing:-.015em}
+.tell b i{margin-right:.45em;font-style:normal;color:var(--no)}
+.tell .sn,.tell>p,.tell>span{display:block;margin-top:.08rem;text-wrap:balance}
+.tell .lw,.tell .lt,.tell .sw{display:inline-block}
+.tell .lt{animation:chin .44s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i)*26ms)}
+.tell .sw{animation:chin .44s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--d) + var(--i)*48ms)}
 .fw{position:relative;margin-top:var(--band)}
-.wi{position:absolute;left:0;right:0;top:calc(-1*var(--band));bottom:-20rem}
+.wi{position:absolute;left:0;right:0;top:calc(-1*var(--band));bottom:-24rem}
 .wi::before{content:"";position:absolute;inset:calc(var(--hh)*.64) 0 0;background:var(--wl)}
 .wi img{position:absolute;max-width:none;left:50%;top:0;width:auto;height:var(--hh);transform:translateX(calc(var(--fx)*-100%))}
 .wi::after{content:"";position:absolute;inset:calc(var(--band) + var(--lh) - 1.6rem) 0 0;background:linear-gradient(color-mix(in srgb,var(--wl) 0%,transparent),var(--wl) 2.1rem)}
 .wi .dy{display:var(--day)}
 .wi .nt{display:var(--night)}
-.front .film{z-index:2;margin:0 8px;box-shadow:0 1.1rem 2.2rem -1rem rgba(4,12,50,.62);view-transition-name:lap}
-.prj .cta{position:relative;z-index:2;padding:1.15rem var(--px) 1.8rem;color:#0b2064}
+.front .film{z-index:2;margin:0 8px;box-shadow:0 1.1rem 2.2rem -1rem rgba(4,12,50,.62)}
+.case .front .film{view-transition-name:lap}
+/* how far the film is. A tap on a part jumps there */
+.marks{position:relative;z-index:2;display:flex;gap:3px;margin:.35rem 12px 0}
+.marks button{position:relative;flex:1 1 0;min-width:0;height:22px;-webkit-tap-highlight-color:transparent}
+.marks button::before,.marks i{content:"";position:absolute;left:0;right:0;top:9.500px;height:3px;border-radius:2px;background:rgba(11,32,100,.22)}
+.marks i{background:#0a3fd0;transform-origin:0 50%;transform:scaleX(0)}
+.marks .full i{transform:none}
+.front .pac{position:relative;z-index:2;padding:.5rem var(--px) 2rem;color:#0b2064}
+.front .pac .made{color:inherit;opacity:.86}
 .prj .btn{background:#0a3fd0;color:#fff}
+/* the sheet: five strips that hang on each other, so that it bends. It comes up from behind the film */
+.fly{position:absolute;z-index:1;pointer-events:none;transform-style:preserve-3d}
+.fly i{position:absolute;left:0;right:0;top:0;height:20%;transform-style:preserve-3d;transform-origin:50% 0}
+.fly i i{top:100%;height:100%}
+.fly b{position:absolute;inset:0 0 -1px;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fffaf0 var(--docs) calc(var(--a)*33.3334%) calc(var(--k)*var(--h)/-5)/400% var(--h)}
+.fly b+b{transform:rotateY(180deg);background-position-x:calc(var(--b)*33.3334%)}
+.fly s{position:absolute;inset:0;background:#0b2064;opacity:0}
 html:not(.js) .snd,html:not(.js) .wide1,html:not(.js) .demo,html:not(.js) .prj .cta .lnk{display:none}
 
 /* ---------- 49 pages ---------- */
@@ -424,26 +448,29 @@ html:not(.js) .snd,html:not(.js) .wide1,html:not(.js) .demo,html:not(.js) .prj .
 
 /* a phone lying on its side, and every wide screen: words on the left, the film on the right, the landscape along the ground */
 @media(min-width:1024px),(min-width:560px) and (max-height:520px){
-  .front{--gh:min(46svh,23vw);--lw:min(60vw,calc((100svh - var(--top) - 4.4rem)*16/9));padding-top:var(--top)}
-  .prj{display:grid;grid-template:"h f" auto "c f" 1fr/minmax(0,1fr) var(--lw);column-gap:3.4vw;min-height:calc(100vh - var(--top));min-height:calc(max(100svh,30rem) - var(--top));padding:0 var(--px)}
-  .prj header{grid-area:h;padding:3.2svh 0 0}
-  .prj h1{font-size:clamp(1.7rem,min(3.5vw,7.4svh),4.4rem);line-height:1}
-  .prj header p{margin-top:.8rem;line-height:1.45}
-  .prj header .made{margin-top:.55rem;font-size:1rem}
-  .fw{grid-area:f;position:static;margin:0;align-self:center}
-  .front .film{margin:0}
+  .front,.case .front{--gh:max(min(46svh,23vw),calc(100vw/var(--wr)));--lw:min(58vw,calc((100svh - var(--top) - 14.600rem)*16/9));padding-top:0}
+  .prj{display:grid;grid-template:"h f" auto "c f" 1fr/minmax(0,1fr) var(--lw);column-gap:3.4vw;min-height:100vh;min-height:max(100svh,34rem);padding:0 var(--px)}
+  .prj header{grid-area:h;padding:calc(var(--top) + 6svh) 0 0}
+  .post .prj{min-height:calc(100vh - var(--top));min-height:max(calc(100svh - var(--top)),32rem)}.post .prj header{padding-top:8svh}
+  .case .prj header{padding-top:calc(var(--top) + 3.2svh)}
+  .prj h1,.prj h3{font-size:clamp(1.7rem,min(3.5vw,7.4svh),4.4rem);line-height:1}
+  .tell{margin-top:1.1rem;min-height:6.6rem;font-size:1.24rem;line-height:1.42}.tell b{font-size:1.7rem;line-height:1.2}.tell .sn{margin-top:.35rem}
+  .fw{grid-area:f;position:static;margin:0 0 2.2rem;align-self:end}
+  .front .film{margin:0}.marks{margin:.5rem 2px 0}
   .wi{top:auto;bottom:0;height:var(--gh)}
   .wi::before,.wi::after{display:none}
   .wi img{left:calc(var(--gh)*var(--gu)*var(--sh)*-1);top:auto;bottom:0;height:var(--gh);transform:none}
-  .prj .cta{grid-area:c;align-self:start;padding:1rem 0 0;color:var(--wi)}
-  .w0 .prj .btn,.w1 .prj .btn,[data-theme=dark] .prj .btn{background:#fbe9d2;color:#0b2064}
+  .front .pac{grid-area:c;align-self:start;padding:.6rem 0 0;color:var(--wi)}
+  .w0 .btn,.w1 .btn,[data-theme=dark] .prj .btn{background:#fbe9d2;color:#0b2064}
 }
+@media(min-width:1024px) and (max-width:1120px){.tell{min-height:8rem}}
 @media(min-width:560px) and (max-height:520px) and (max-width:1023px){
   :root{--px:20px;--top:44px}
-  .front{--gh:29svh;--lw:min(57vw,calc((100svh - var(--top) - 2rem)*16/9))}
-  .prj{min-height:calc(100svh - var(--top))}
-  .prj header .made{display:none}
-  .prj header p{font-size:1rem}
+  .front,.case .front{--gh:max(29svh,calc(100vw/var(--wr)));--lw:min(57vw,calc((100svh - var(--top) - 5.600rem)*16/9))}
+  .prj{min-height:100svh}.prj header,.case .prj header{padding-top:calc(var(--top) + .8rem)}.post .prj{min-height:calc(100svh - var(--top))}.post .prj header{padding-top:.8rem}
+  .front .made{display:none}
+  .tell{margin-top:.5rem;min-height:4.8rem;font-size:1rem}.tell b{font-size:1.16rem}
+  .fw{margin-bottom:.4rem}
   .words h2{font-size:min(5.2vw,14vh)}
   .poster{height:auto;max-height:none}
   .world{flex:none;height:46vw;margin-top:14px}
@@ -560,12 +587,8 @@ html:not(.js) .snd,html:not(.js) .wide1,html:not(.js) .demo,html:not(.js) .prj .
 .about{padding-top:2.2rem}
 
 /* the films, one under the other. Laptop pictures, edge to edge, with the sound in the corner */
-.work{padding-top:3.8rem;padding-bottom:4.2rem}
-.feed{display:grid;gap:3.7rem;margin-top:2.6rem}
-.ptx{padding:0 var(--px)}
-.post h3{font-size:1.86rem;letter-spacing:-.024em}
-.post h3 a{text-decoration:none}
-.ptx p{margin-top:.42rem;font-size:1.14rem;line-height:1.42}
+.work{padding-top:3rem}
+.feed{margin-top:1.6rem}
 .film{position:relative;margin:.95rem 8px 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;isolation:isolate;background:#e3e9f0}
 .film::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(11,32,100,.16);pointer-events:none}
 .film>img,.film>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -589,13 +612,10 @@ html:not(.js) .snd,html:not(.js) .wide1,html:not(.js) .demo,html:not(.js) .prj .
   .top{padding:0 3vw}.brand{font-size:1.5rem}
   .at-home .brand{opacity:1!important;visibility:visible!important}
   .now .views{margin-left:1.4rem}
-  .feed{gap:6.4rem;margin:3.2rem 0 0;padding:0 var(--px)}
   .thought{padding:clamp(4.6rem,7.4vw,8rem) var(--px)}.thought>div{margin:0;max-width:78rem;gap:1.6rem}.thought p{text-wrap:balance}
   .th2{font-size:clamp(3.4rem,5.35vw,6.6rem)}
-  .post{display:grid;grid-template:"f t" 1fr "f a" 1fr/minmax(0,calc(74vh*16/9)) minmax(17rem,1fr);column-gap:3.2rem}
-  .film{grid-area:f;margin:0;border-radius:20px}
-  .ptx{grid-area:t;align-self:end;padding:0}.post h3{font-size:2.7rem}.ptx p{font-size:1.3rem;margin-top:.8rem}
-  .pac{grid-area:a;align-content:start;padding:1.2rem 0 0;gap:1rem 1.4rem}
+  .film{border-radius:20px}
+  .pac{gap:.7rem 1.4rem}
   .snd{right:14px;bottom:14px;width:40px;height:40px}.snd svg{width:20px;height:20px}
 }
 

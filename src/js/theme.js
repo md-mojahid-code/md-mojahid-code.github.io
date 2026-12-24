@@ -17,7 +17,7 @@ const apply = (soft) => {
 };
 // the bar of the browser takes the colour of what is under the header: the first sky, the sky of a project, or the page
 const tone = () => {
-  const m = $('meta[name=theme-color]'), st = $('.front'), c = root.classList; if (!m) return;
+  const m = $('meta[name=theme-color]'), st = $('.case .front'), c = root.classList; if (!m) return;
   m.content = c.contains('over') && st ? getComputedStyle(st).getPropertyValue('--ws').trim() : c.contains('stuck') ? PLAIN[now()] : BAR[now()];
 };
 addEventListener('tone', tone);

@@ -82,18 +82,23 @@ const scene = (n, cls) => { const s = SCENE[n], f = '/assets/scene/' + s.f, far 
 /* ---------- the films and their landscapes ---------- */
 // What each step of a project looks like: src/films wrote a .json next to every film, with the second at which a step begins
 const PARTS = Object.fromEntries(PROJECTS.map((p) => { const j = JSON.parse(read(root, `assets/films/${p.id}.json`)); return [p.id, { dur: j.dur, parts: j.chapters.map((c) => ({ t: c.t, n: c.n, h: c.title, s: c.text })) }]; }));
+// what goes with the big film: how long it is, the words above it, and the papers that fly out of it (films5/export.py)
+const PLAY = Object.fromEntries(PROJECTS.map((p) => [p.id, JSON.parse(read(root, `assets/films/v5/${p.id}.json`))]));
 const WIDE = '(min-width:1024px),(min-width:560px) and (max-height:520px)';
 const land = (p) => `<div class="wi" aria-hidden="true">${['', 'n'].map((n) => { const f = `/assets/w-${p.id}`; return `<picture class="${n ? 'nt' : 'dy'}"><source media="${WIDE}" type="image/avif" srcset="${f}-w${n}.avif"><source media="${WIDE}" srcset="${f}-w${n}.webp"><source type="image/avif" srcset="${f}-p${n}.avif"><img src="${f}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`; }).join('')}</div>`;
 const strip = (id) => `<span class="rl" aria-hidden="true">${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/r-${id}${n}.avif"><img src="/assets/r-${id}${n}.webp" alt="" width="940" height="200" loading="lazy" decoding="async"></picture>`).join('')}</span>`;
 const goTo = (p) => `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Live demo</a>` : TRY[p.id] ? `<a class="btn" href="${url(p)}#try">${TRY[p.id]}</a>` : ''}<a class="${p.demo || TRY[p.id] ? 'lnk' : 'btn'}" href="${url(p)}">Full story</a><a class="lnk" data-repo="${p.repo || ''}" hidden ${out(GITHUB + '/' + (p.repo || ''))}>Code</a></div>`.replace(/<a class="lnk" data-repo=""[^>]*>Code<\/a>/, '');
 // a film is a laptop screen, as wide as the phone: a tap shows it on the whole screen, the button in its corner turns the sound on
-const film = (p, first) => `<div class="film" data-film="/assets/films/v4/${p.id}"><img src="/assets/films/v4/${p.id}.webp" alt="Film about ${esc(p.title)}: ${esc(p.short)}" width="1280" height="720" decoding="async"${first ? '' : ' loading="lazy"'}><button type="button" class="wide1" aria-label="Show the film about ${esc(p.title)} on the whole screen, with sound"><span aria-hidden="true">${fill('play')}</span></button><button type="button" class="lsc" aria-label="Watch the film about ${esc(p.title)} in landscape">${ln('turn')}</button><button type="button" class="snd" aria-pressed="false" aria-label="Sound of the film about ${esc(p.title)}">${ln('mute')}${ln('loud')}</button></div>`;
-const front = (p) => { const f = PARTS[p.id]; return `<section class="front w${PROJECTS.indexOf(p)}" aria-label="${esc(p.title)}">
-  <article class="prj" data-film="/assets/films/${p.id}" data-dur="${f.dur.toFixed(2)}" data-parts="${esc(JSON.stringify(f.parts))}">
-    <header><a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1><p>${esc(p.lead)}</p><p class="made">${esc(p.made)}</p></header>
-    <div class="fw">${land(p)}${film(p, true)}</div>
-    <div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>
-  </article>
+const film = (p, first) => `<div class="film" data-film="/assets/films/v5/${p.id}" data-play="${esc(JSON.stringify(PLAY[p.id]))}"><img src="/assets/films/v5/${p.id}.webp" alt="Film about ${esc(p.title)}. ${esc(PLAY[p.id].say.map((x) => x.h + ': ' + x.s).join(' '))}" width="1280" height="720" decoding="async"${first ? '' : ' loading="lazy"'}><button type="button" class="wide1" aria-label="Show the film about ${esc(p.title)} on the whole screen, with sound"><span aria-hidden="true">${fill('play')}</span></button><button type="button" class="lsc" aria-label="Watch the film about ${esc(p.title)} in landscape">${ln('turn')}</button><button type="button" class="snd" aria-pressed="false" aria-label="Sound of the film about ${esc(p.title)}">${ln('mute')}${ln('loud')}</button></div>`;
+const marks = (p) => { const f = PLAY[p.id]; return `<div class="marks" role="group" aria-label="Parts of the film">${f.say.map((x, i) => `<button type="button" style="flex-grow:${((f.say[i + 1] || { t: f.dur }).t - x.t).toFixed(1)}" aria-label="${esc((x.n ? 'Step ' + x.n + ': ' : '') + x.h)}"><i></i></button>`).join('')}</div>`; };
+// a project in its landscape: its words in the sky, its film on the ground, and room in between for the papers
+const panel = (p, { head, id = '', data = '', cta, first }) => `class="front w${PROJECTS.indexOf(p)}${id ? ' post' : ''}"${id}>
+  <div class="prj"${data}>
+    <header>${head}<div class="tell"><p>${esc(p.lead)}</p></div></header>
+    <div class="fw">${land(p)}${film(p, first)}${marks(p)}</div>
+    <div class="pac"><p class="made">${esc(p.made)}</p>${cta}</div>
+  </div>`;
+const front = (p) => { const f = PARTS[p.id]; return `<section aria-label="${esc(p.title)}" ${panel(p, { first: true, head: `<a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1>`, data: ` data-film="/assets/films/${p.id}" data-dur="${f.dur.toFixed(2)}" data-parts="${esc(JSON.stringify(f.parts))}"`, cta: `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>` })}
 </section>`; };
 const bars = (t) => `<figure class="scale"><dl>${t.rows.map(([who, what, share, sure], i) => `<div${i ? ' class="now2"' : ''}><dt>${who}</dt><dd>${what}</dd><i style="--w:${(share * 100).toFixed(2)}%${sure ? `;--s:${sure * 100}%` : ''}"></i></div>`).join('')}</dl><figcaption>${esc(t.note)}</figcaption></figure>`;
 
@@ -166,10 +171,7 @@ ${main}
 
 /* ---------- the films, one under the other, as in a feed ---------- */
 const feed = (list) => `<div class="feed">${list.map((p) => `
-  <article class="post" id="job-${p.id}">
-    <div class="ptx"><h3><a href="${url(p)}">${p.title}</a></h3><p>${esc(p.lead)}</p></div>
-    ${film(p)}
-    <div class="pac"><p class="made">${esc(p.made)}</p>${goTo(p)}</div>
+  <article ${panel(p, { id: ` id="job-${p.id}"`, head: `<h3><a href="${url(p)}">${p.title}</a></h3>`, cta: goTo(p) })}
   </article>`).join('')}
 </div>`;
 const rosette = (() => { const R = 480, out = []; for (let k = 0; k < 13; k++) { const p = []; for (let i = 0; i <= 360; i += 2) { const t = (i * Math.PI) / 180, q = R * (0.3 + 0.7 * (k / 12)) * (1 + 0.17 * Math.cos(11 * t + k * 0.36)) * 0.85; p.push((500 + q * Math.cos(t)).toFixed(0) + ' ' + (500 + q * Math.sin(t)).toFixed(0)); } out.push('M' + p.join('L') + 'z'); } return `<svg class="rose" viewBox="0 0 1000 1000" aria-hidden="true"><path d="${out.join('')}"/></svg>`; })();

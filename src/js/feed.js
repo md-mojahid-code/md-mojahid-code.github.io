@@ -1,4 +1,5 @@
 import { $, $$, reduce, fine } from './util.js';
+import { follow } from './follow.js';
 
 /*
  * The films, one under the other, as in a feed, or the one at the top of a project page. The page scrolls freely past them:
@@ -8,7 +9,7 @@ import { $, $$, reduce, fine } from './util.js';
  */
 export const feed = () => {
   const cards = $$('.film'); if (!cards.length) return;
-  const save = !!(navigator.connection && navigator.connection.saveData), rest = reduce || save, film = cards.map(() => null), part = cards.map(() => 0);
+  const save = !!(navigator.connection && navigator.connection.saveData), rest = reduce || save, film = cards.map(() => null), part = cards.map(() => 0), along = cards.map(follow);
   let cur = -1, next = -1, wait = 0, still = 0, loud = false, full = null, veiled = false;
 
   const make = (i) => {
@@ -16,10 +17,10 @@ export const feed = () => {
     const c = cards[i], v = document.createElement('video'); film[i] = v;
     Object.assign(v, { muted: !loud, defaultMuted: true, playsInline: true, loop: true, preload: 'auto', disablePictureInPicture: true, disableRemotePlayback: true }); v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
     const shown = () => c.classList.add('live');
-    v.addEventListener('playing', () => { c.classList.remove('rest'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(shown); else setTimeout(shown, 40); setTimeout(() => { if (film[i] === v && i === cur) make(i + 1); }, 700); });
+    v.addEventListener('playing', () => { along[i].play(v); c.classList.remove('rest'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(shown); else setTimeout(shown, 40); setTimeout(() => { if (film[i] === v && i === cur) make(i + 1); }, 700); });
     v.addEventListener('webkitendfullscreen', leave); v.src = c.dataset.film + '.mp4'; c.prepend(v); c.prepend($('img', c)); return v;
   };
-  const drop = (i) => { const v = film[i]; if (!v) return; film[i] = null; cards[i].classList.remove('live'); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); };
+  const drop = (i) => { const v = film[i]; if (!v) return; film[i] = null; along[i].leave(); cards[i].classList.remove('live'); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); };
   const start = (i) => {
     const v = make(i); if (!v) return; v.muted = !loud && v !== full; const p = v.play(); if (!p) return;
     // a phone that saves its battery, or one that wants a finger before it lets sound out

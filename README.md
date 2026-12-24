@@ -19,12 +19,14 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - `src/build.mjs` writes the pages. Each one carries only the styles it uses.
 - One layout for phones, tablets, laptops and large screens, from 320 to 3440 pixels wide. On a phone, tables become cards.
 - The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it.
-- The four films lie one under the other, as in a feed, each a laptop screen as wide as the phone. The page scrolls freely past them: one film plays at a time, the next one is already on its way, and the rest are not in the page at all.
+- The four films lie one under the other, as in a feed, each a laptop screen as wide as the phone, in a landscape of its own. The page scrolls freely past them: one film plays at a time, the next one is already on its way, and the rest are not in the page at all.
+- The words above a film follow it, letter by letter (`src/js/follow.js`), and pages fly out of the picture and back into it (`src/js/papers.js`). A sheet is five strips that hang on each other, so it bends like paper, and it leaves the film at the very moment, place and speed at which the one in the film reaches the edge.
+- Three themes: day, night, and one all in blue.
 - The first screen is alive: by day a car drives along the bay in slow motion (`src/js/scene.js`), by night the sky is the one over the southern ice, with stars that dim and glow in their own colours.
 - What I think about a problem is written letter by letter, on two small canvases, so that a slow phone keeps up.
 - By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
 - The scroll itself moves things: the sun goes down, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From the home page to the page of a project its film travels along (view transitions).
-- On the page of a project every step is a picture from its film. A tap plays just that step, right there.
+- On the page of a project every step is a picture from its step film. A tap plays just that step, right there.
 - The bar of the browser takes the colour of the landscape on screen.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
 - Works offline after the first visit.
