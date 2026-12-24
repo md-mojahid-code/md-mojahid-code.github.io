@@ -1,6 +1,6 @@
 import { $, $$, root, reduce, store, lite, toast } from './util.js';
 
-const PLAIN = { light: '#ffffff', dark: '#050f38' }, BAR = document.getElementById('home') ? { light: '#fae7cf', dark: '#013491' } : PLAIN;
+const PLAIN = { light: '#ffffff', dark: '#05070f' }, BAR = document.getElementById('home') ? { light: '#fae7cf', dark: '#000000' } : PLAIN;
 
 const dark = matchMedia('(prefers-color-scheme: dark)');
 let want = store.get('themePref') || 'light', wave = null, chosen = false;

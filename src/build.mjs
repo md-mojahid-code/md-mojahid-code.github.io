@@ -57,7 +57,7 @@ const only = (sheet, html) => {
 /* ---------- small pieces ---------- */
 const I = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="m6 9 6 6 6-6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
-  pin: '<path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pulse: '<path d="M4 12h3l3-7 4 14 3-7h3"/>', bag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/>', share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>', mute: '<path d="M11 5 6.500 9H3v6h3.500L11 19z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>', expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>', print: '<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>'
+  pin: '<path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pulse: '<path d="M4 12h3l3-7 4 14 3-7h3"/>', bag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/>', share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>', mute: '<path d="M11 5 6.500 9H3v6h3.500L11 19z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>', loud: '<path d="M11 5 6.500 9H3v6h3.500L11 19z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/>', expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>', print: '<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>'
 };
 const ln = (n) => `<svg class="ln" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const solid = { github: '<path d="M12 2a10 10 0 0 0-3.200 19.500c.5.1.7-.2.7-.5v-1.700c-2.800.6-3.400-1.300-3.400-1.300-.4-1.200-1.100-1.500-1.100-1.500-.9-.6.1-.6.1-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.400 1.100 2.900.8.1-.7.4-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5a3.900 3.900 0 0 1 1-2.700c-.1-.3-.4-1.300.1-2.700 0 0 .9-.3 2.800 1a9.600 9.600 0 0 1 5 0c1.900-1.300 2.800-1 2.800-1 .5 1.400.2 2.400.1 2.700a3.900 3.900 0 0 1 1 2.700c0 3.900-2.400 4.700-4.600 5 .4.3.7.9.7 1.900V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>', linkedin: '<path d="M4.980 3.500a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5zM3 9h4v12H3zM9 9h3.800v1.700h.1c.5-1 1.800-2 3.800-2 4 0 4.800 2.600 4.800 6V21h-4v-5.600c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900V21H9z"/>', play: '<path d="M7 4.500v15L19.500 12z"/>' };
@@ -75,8 +75,8 @@ const eye = (() => {
 /* ---------- pictures ---------- */
 // bay: the sea road by day. ice: the penguins by night. field: the rider. All with a see-through sky, so the colour behind them is the page's own
 const set = (n, w, ext) => w.map((x) => `/assets/${n}-${x}.${ext} ${x}w`).join(', ');
-const SCENE = { bay: { w: [1000, 1600, 2378], r: [2378, 936], p: [1200, 936], alt: 'Blue ink drawing of a sea road along a bay, with a palm tree and a small car' }, ice: { w: [1000, 1600, 2574], r: [2574, 644], p: [1150, 644], alt: 'Blue ink drawing of penguins on the ice above a cold sea' } };
-const scene = (n, cls) => { const s = SCENE[n]; return `<picture class="scene ${cls}"><source media="(max-width:479px)" type="image/avif" srcset="/assets/${n}-p.avif"><source media="(max-width:479px)" type="image/webp" srcset="/assets/${n}-p.webp"><source type="image/avif" srcset="${set(n, s.w, 'avif')}" sizes="100vw"><img src="/assets/${n}-1600.webp" srcset="${set(n, s.w, 'webp')}" sizes="100vw" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async" loading="lazy"></picture>`; };
+const SCENE = { bay: { f: 'bay-clean', r: [2378, 936], avif: 1, alt: 'Blue ink drawing of a sea road along a bay, with a palm tree and a car driving by' }, ice: { f: 'ice-night', r: [2574, 644], alt: 'Blue ink drawing of penguins on the ice in the moonlight' } };
+const scene = (n, cls) => { const s = SCENE[n], f = '/assets/scene/' + s.f; return `<picture class="scene ${cls}">${s.avif ? `<source media="(max-width:479px)" type="image/avif" srcset="${f}-p.avif">` : ''}<source media="(max-width:479px)" type="image/webp" srcset="${f}-p.webp">${s.avif ? `<source type="image/avif" srcset="${f}.avif">` : ''}<img src="${f}.webp" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async"${cls === 'night' ? ' loading="lazy"' : ''}></picture>`; };
 
 /* ---------- the work on its laptop ---------- */
 // Every film has a .json next to it, written by src/films: how long it is, and what each part of it shows
@@ -108,7 +108,7 @@ const bars = (t) => `<figure class="scale"><dl>${t.rows.map(([who, what, share, 
 const NAV = [['home', 'Home'], ['work', 'Automations'], ['process', 'Process'], ['experience', 'Experience'], ['contact', 'Contact']];
 const data = JSON.stringify({ site: SITE, email: EMAIL, linkedin: LINKEDIN, github: GITHUB, projects: PROJECTS.map((p) => ({ id: p.id, title: p.title, short: p.short, repo: p.repo || '', words: [...p.tools, p.where, p.status, p.lead, ...p.steps.map((s) => s[0]), ...p.log.map((l) => l[0])].join(' ') })) }).replace(/</g, '\\u003c');
 // before the first paint: the saved theme, the light mode of slow phones, and the right picture on its way
-const early = (home) => `try{var d=document,r=d.documentElement;r.classList.add('js');var t=localStorage.getItem('themePref')||'light';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}${home ? `!function(){var n=document.documentElement.dataset.theme==='dark'?'ice':'bay',w=n==='ice'?2574:2378,l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/avif';l.setAttribute('fetchpriority','high');if(innerWidth<480)l.href='/assets/'+n+'-p.avif';else{l.setAttribute('imagesrcset','/assets/'+n+'-1000.avif 1000w,/assets/'+n+'-1600.avif 1600w,/assets/'+n+'-'+w+'.avif '+w+'w');l.setAttribute('imagesizes','100vw')}document.head.append(l)}()` : ''}`;
+const early = (home) => `try{var d=document,r=d.documentElement;r.classList.add('js');var t=localStorage.getItem('themePref')||'light';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}${home ? `!function(){var n=document.documentElement.dataset.theme==='dark',l=document.createElement('link');l.rel='preload';l.as='image';l.type=n?'image/webp':'image/avif';l.setAttribute('fetchpriority','high');l.href='/assets/scene/'+(n?'ice-night':'bay-clean')+(innerWidth<480?'-p':'')+(n?'.webp':'.avif');document.head.append(l)}()` : ''}`;
 const links = `<ul class="links"><li><a ${out(GITHUB)}>${fill('github')}GitHub</a></li><li><a ${out(LINKEDIN)}>${fill('linkedin')}LinkedIn</a></li><li><a href="mailto:${EMAIL}">${ln('mail')}Email</a></li><li><a href="/resume/">${ln('doc')}Resume</a></li></ul>`;
 
 const sizes = {};
@@ -171,6 +171,16 @@ ${main}
   sizes[file] = mine.length;
 };
 
+/* ---------- the films, one under the other, as in a feed ---------- */
+const feed = (list) => `<div class="feed">${list.map((p) => `
+  <article class="post" id="job-${p.id}">
+    <div class="ptx"><h3><a href="${url(p)}">${p.title}</a></h3><p>${esc(p.lead)}</p></div>
+    <div class="film" data-film="/assets/films/v4/${p.id}"><img src="/assets/films/v4/${p.id}.webp" alt="Film about ${esc(p.title)}: ${esc(p.short)}" width="1280" height="720" decoding="async" loading="lazy"><button type="button" class="wide1" aria-label="Show the film about ${esc(p.title)} on the whole screen, with sound"><span aria-hidden="true">${fill('play')}</span></button><button type="button" class="snd" aria-pressed="false" aria-label="Sound of the film about ${esc(p.title)}">${ln('mute')}${ln('loud')}</button></div>
+    <div class="pac"><p class="made">${esc(p.made)}</p>${goTo(p)}</div>
+  </article>`).join('')}
+</div>`;
+const rosette = (() => { const R = 480, out = []; for (let k = 0; k < 13; k++) { const p = []; for (let i = 0; i <= 360; i += 2) { const t = (i * Math.PI) / 180, q = R * (0.3 + 0.7 * (k / 12)) * (1 + 0.17 * Math.cos(11 * t + k * 0.36)) * 0.85; p.push((500 + q * Math.cos(t)).toFixed(0) + ' ' + (500 + q * Math.sin(t)).toFixed(0)); } out.push('M' + p.join('L') + 'z'); } return `<svg class="rose" viewBox="0 0 1000 1000" aria-hidden="true"><path d="${out.join('')}"/></svg>`; })();
+
 /* ---------- home ---------- */
 // 49 little pages, seven by seven. Their layouts are invented: the real ones belong to the client
 const pages49 = (() => {
@@ -188,7 +198,7 @@ const order = [0, 1, 2, 2, 2, 7, 5, 6, 3, 7, 4, 3, 6, 7, 5, 5, 4, 6, 7, 3, 4, 4,
   kinds.push(b(20, 19, 42, 5).replace('/>', ' fill="#fbe9d2"/>') + b(30, 28, 22, 2.5).replace('/>', ' fill="#fbe9d2" opacity=".6"/>'));
   const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 46" preserveAspectRatio="none" fill="#0a36b8">${kinds.map((k, i) => `<g transform="translate(${i * 82})">${k}</g>`).join('')}</svg>`, r = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
   // where each one lies before it is sorted: anywhere, at any angle, but always the same
-  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows" style="--art:url(&quot;data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}&quot;)">${order.map((k, i) => `<i class="pg${k === 7 ? ' b' : ''}" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14)}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
+  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows" style="--art:url(&quot;data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}&quot;)">${order.map((k, i) => `<i class="pg${k === 7 ? ' b' : ''}" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.max(-34 * Math.floor(i / 7) - 6, Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14))}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
 })();
 const plus = '<i class="plus" aria-hidden="true"></i>';
 const row = (title, when, more, land) => `<details class="row"><summary>${strip(land)}<h3>${title}</h3><span class="when">${when}</span>${plus}</summary><div class="more">${strip(land)}${more}</div></details>`;
@@ -202,10 +212,10 @@ page({
   main: `<main id="main">
 <section class="poster" id="home" aria-label="Introduction">
   <div class="words">
-    <div class="name"><h1>Md Mojahid</h1><span class="views" id="views" hidden title="Site views">${eye}<b id="vcount">0</b></span></div>
+    <h1 class="vh">Md Mojahid</h1>
     <h2>I close the books, <br>then automate the close.</h2>
     <p class="who">Finance automation, Record to Report</p>
-    <p class="now"><i></i><span class="vh">Building something</span><span class="rot" id="rot" aria-hidden="true">Building something</span></p>
+    <p class="now"><i></i><span class="vh">Building something</span><span class="rot" id="rot" aria-hidden="true">Building something</span><span class="views" id="views" hidden title="Site views">${eye}<b id="vcount">0</b></span></p>
     <div class="cta"><a class="btn" href="mailto:${EMAIL}">Say hello</a><button class="btn o" data-act="copy">Copy email</button></div>
   </div>
   <div class="world">
@@ -217,13 +227,18 @@ page({
     <div class="av" role="img" aria-label="Avatar of Md Mojahid"><img src="/assets/av-hello.webp" alt="" width="460" height="496" fetchpriority="high" decoding="async"></div>
   </div>
 </section>
+<section class="thought" id="thought" aria-label="How I think">
+  ${rosette}
+  <div><p class="th1">Somewhere between curiosity and frustration, I usually find a question worth following:</p>
+  <p class="th2">why does this work the way it does, and what would it look like if it were different?</p>
+  <p class="th3">I follow that question until the idea becomes something I can actually build.</p></div>
+</section>
 <section class="about" aria-label="About">
-  <p class="big">Somewhere between curiosity and frustration, I usually find a question worth following: why does this work the way it does, and what would it look like if it were different?</p>
-  <div><p>I follow that question until the idea becomes something I can actually build.</p><p><b>Senior Associate in Record to Report at Genpact.</b> <span id="clock">Based in Kolkata.</span></p>${links}</div>
+  <div><p><b>Senior Associate in Record to Report at Genpact.</b> <span id="clock">Based in Kolkata.</span></p>${links}</div>
 </section>
 <section class="work" id="work" aria-labelledby="h-work">
   <div class="lead"><h2 id="h-work">Each one started as something I did by hand</h2><p>One is in use, one is delivered, one is in testing and one is in progress.</p></div>
-${stage(PROJECTS)}
+${feed(PROJECTS)}
 </section>
 <section class="ref" id="process" aria-labelledby="h-process">
   <div><h2 id="h-process">49 pages, so nobody has to guess</h2><p>Before I automate a process I learn how it really works, and I write it down. For a global life sciences client I wrote the reference for the close and the reconciliations, for a team of 25 in the middle of a transition.</p><p class="small">The document belongs to the client, so only an outline is drawn here.</p></div>

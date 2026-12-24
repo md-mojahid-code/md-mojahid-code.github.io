@@ -1,6 +1,7 @@
 import { $, $$, root, reduce, esc, onLoad, idle } from './util.js';
 import { water } from './water.js';
 import { flip } from './theme.js';
+import { day, night } from './scene.js';
 
 /* ---------- the avatar ---------- */
 // He stands free in the picture: clips with a see-through background. A short hello with the sunglasses on arrival, then
@@ -87,7 +88,10 @@ const views = async () => {
 export const homePage = () => {
   avatar(); status();
   window.__water = water($('.world'));
+  // the road and the sky of the theme one looks at; the other one is built when it is wanted
+  const live = () => (root.dataset.theme === 'dark' ? night($('.poster')) : day($('.world'))); onLoad(live); addEventListener('themed', live);
   onLoad(() => idle(views));
   // touch the sun and it goes down, touch the moon and it is day
   const sky = $('.disc'); sky.style.cursor = 'pointer'; sky.addEventListener('click', flip);
+  $('.world').addEventListener('click', (e) => { const m = root.dataset.theme === 'dark' && $('.sc-moon'); if (!m) return; const r = m.getBoundingClientRect(); if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2) flip(); });
 };
