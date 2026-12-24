@@ -69,7 +69,7 @@ export const day = (world) => {
 
   function build() {
     const img = picture(); if (!img) return;
-    const at = lies(img, world), k = at.h / 936, ox = at.ratio < 1.8 ? 230 : 0;      // the phone picture is the wide one from x = 230 on
+    const at = lies(img, world), far = at.ratio < 1.5, k = at.h / (far ? 1540 : 936), ox = far ? 40 : 0;      // phones see the wide picture from x = 40 on, and more ground below it
     stage.style.transform = `translate(${(at.x - ox * k).toFixed(2)}px,${at.y.toFixed(2)}px) scale(${k.toFixed(5)})`;
     box.style.transform = at.turned ? 'scaleX(-1)' : '';
     const key = [ox, at.turned, Math.round(at.W), Math.round(at.H / 40)].join(); if (key === last) return; last = key;
@@ -87,7 +87,7 @@ export const day = (world) => {
     n = n < 0 ? P.length - 1 : n;
 
     /* speed on the picture: grows gently while the car comes nearer */
-    const v = small ? (s) => table([.23, .36, .55, .8, .97], [36, 38, 42, 45, 49], s) : (s) => table([.23, .36, .55, .8, 1, 1.4], [62, 68, 84, 108, 134, 170], s);
+    const v = small ? (s) => table([.23, .36, .55, .8, .97], [50, 54, 60, 66, 72], s) : (s) => table([.23, .36, .55, .8, 1, 1.4], [62, 68, 84, 108, 134, 170], s);
     const T = [0]; for (let i = 1; i <= n; i++) T[i] = T[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) / v(size((P[i][1] + P[i - 1][1]) / 2));
     const way = Math.min(22, Math.max(at.turned ? 9 : 16, T[n])), all = way + 2.4, f = way / T[n]; for (let i = 0; i <= n; i++) T[i] *= f;
     const now = (t) => { let i = 0; while (i < n - 1 && t > T[i + 1]) i++; const g = Math.min(1, Math.max(0, (t - T[i]) / (T[i + 1] - T[i]))); return [0, 1, 2, 3].map(j => mix(P[i][j], P[i + 1][j], g)); };
@@ -164,13 +164,13 @@ export const night = (poster) => {
   const milky = new Image(); milky.src = file('milky.webp');
   let moves = [], fall = null, last = '', turn = 0;
 
-  const picture = () => [...poster.querySelectorAll('img')].find(i => !box.contains(i) && i.naturalWidth && i.offsetWidth && /ice/.test(i.currentSrc || i.src));
+  const picture = () => [...poster.querySelectorAll('img')].find(i => !box.contains(i) && i.naturalWidth && i.offsetWidth && /ice-night|night-far/.test(i.currentSrc || i.src));
 
   /* The sky is drawn in small bites, on a sheet of its own: whatever else moves on the page meanwhile keeps its rhythm */
   async function build() {
     const img = picture(), W = poster.clientWidth, H = poster.clientHeight; if (!img || !W) return;
-    const at = lies(img, poster), k = at.h / 644, big = at.ratio > 2.5;
-    const mx = at.x + (big ? 1338 : 199) * k, my = at.y + (big ? 120 : 14) * k, mr = (big ? 112 : 107) * k;
+    const at = lies(img, poster), big = at.ratio > 2.5, k = at.h / (big ? 644 : 1430);
+    const mr = (big ? 112 : 128) * k, seen0 = at.x + (big ? 1338 : 1262) * k, off = seen0 > W - mr, mx = off ? W * .78 : seen0, my = at.y + (off ? 66 : big ? 120 : 22) * k;      // over its light on the water, or in the open sky where that part of the picture is out of view
     moon.style.cssText = `left:${mx - mr}px;top:${my - mr}px;width:${2 * mr}px;height:${2 * mr}px`;
     halo.style.cssText = `left:${mx - 4 * mr}px;top:${my - 4 * mr}px;width:${8 * mr}px;height:${8 * mr}px`;
     const key = [W, Math.round(H / 60), big].join(); if (key === last) return; last = key;
@@ -179,7 +179,7 @@ export const night = (poster) => {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, between = (a, b) => a + (b - a) * rnd();
 
     /* the camera: level with the sea, looking south-south-east; on a wide screen Orion and Sirius come in on the left */
-    const horizon = at.y + 255 * k, scale = big ? W * .305 : W * .735, az0 = (big ? 128 : 156.5) * RAD, cx = W * .5;
+    const horizon = at.y + 255 * k, scale = big ? W * .305 : W * .54, az0 = (big ? 128 : 152) * RAD, cx = W * .5;
     const place = (az, alt) => { const d = az * RAD - az0, h = alt * RAD, q = 2 / (1 + Math.cos(h) * Math.cos(d)); return [cx + scale * q * Math.cos(h) * Math.sin(d), horizon - scale * q * Math.sin(h)]; };
     const back = (x, y) => { const X = (x - cx) / scale, Y = (horizon - y) / scale, r = Math.hypot(X, Y) || 1e-6, c = 2 * Math.atan(r / 2), h = Math.asin(Y * Math.sin(c) / r); return [(az0 + Math.atan2(X * Math.sin(c), r * Math.cos(c))) / RAD, h / RAD]; };
 

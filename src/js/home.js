@@ -6,14 +6,13 @@ import { day, night } from './scene.js';
 /* ---------- the avatar ---------- */
 // He stands free in the picture: clips with a see-through background. A short hello with the sunglasses on arrival, then
 // a calm loop. The loop waits underneath and shows its first frame before the hello leaves, so he never blinks out.
-// He moves as long as somebody is watching, and rests when he is off screen, the tab is hidden, or nothing was touched
-// for half a minute. A browser that cannot do see-through video shows a moving picture instead
+// He never stops while he can be seen, and rests when he is off screen or the tab is hidden. A browser that cannot do see-through video shows a moving picture instead
 const avatar = () => {
   const box = $('.av'), still = $('.av img');
   if (!box || reduce) return;
-  let cur = null, next = null, near = true, resting = false, blocked = false, covered = false, sure = false, dead = false, used = Date.now();
+  let cur = null, next = null, near = true, blocked = false, covered = false, sure = false, dead = false;
   const clip = (name, loop) => { const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop, disablePictureInPicture: true, disableRemotePlayback: true }); v.setAttribute('aria-hidden', 'true'); v.addEventListener('error', other); v.addEventListener('playing', () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(() => shown(v)) : setTimeout(() => shown(v), 80))); v.src = '/assets/' + name + '.webm'; box.append(v); return v; };
-  const play = () => { if (dead || !cur || !near || resting || covered || document.hidden) return; const p = cur.play(); if (p) p.then(() => { blocked = false; }, (e) => { if (e && e.name === 'NotAllowedError') blocked = true; }); };
+  const play = () => { if (dead || !cur || !near || covered || document.hidden) return; const p = cur.play(); if (p) p.then(() => { blocked = false; }, (e) => { if (e && e.name === 'NotAllowedError') blocked = true; }); };
   const other = () => { if (dead) return; dead = true; $$('video', box).forEach((v) => v.remove()); box.classList.remove('live'); const i = new Image(); i.onload = () => { still.src = i.src; }; i.src = '/assets/av-loop.avif'; };
   // is the corner of the first frame really empty?
   const clear = (v) => { try { const c = document.createElement('canvas'); c.width = c.height = 4; const x = c.getContext('2d'); x.drawImage(v, 0, 0, 12, 12, 0, 0, 4, 4); return x.getImageData(1, 1, 1, 1).data[3] < 40; } catch (e) { return false; } };
@@ -23,9 +22,8 @@ const avatar = () => {
     v.classList.add('in'); box.classList.add('live');
     if (next && v === next) { const old = $$('video', box).filter((x) => x !== v); next = null; requestAnimationFrame(() => requestAnimationFrame(() => old.forEach((x) => { x.remove(); x.removeAttribute('src'); x.load(); }))); }
   };
-  const poke = (e) => { used = Date.now(); if (blocked && /pointerdown|touchstart|keydown/.test(e.type)) { blocked = false; play(); } if (resting) { resting = false; play(); } };
-  ['scroll', 'wheel', 'pointerdown', 'pointermove', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, poke, { passive: true }));
-  setInterval(() => { if (cur && cur.loop && !resting && !cur.paused && Date.now() - used > 30000 && cur.currentTime < 9) { resting = true; cur.pause(); } }, 1000);
+  const poke = () => { if (blocked) { blocked = false; play(); } };
+  ['pointerdown', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, poke, { passive: true }));
   const stop = () => { if (cur) cur.pause(); };
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
   addEventListener('covered', () => { covered = true; stop(); });
@@ -92,7 +90,7 @@ export const homePage = () => {
   avatar(); status();
   window.__water = water($('.world'));
   // the road and the sky of the theme one looks at; the other one is built when it is wanted
-  const live = () => (root.dataset.theme === 'dark' ? night($('.poster')) : day($('.world'))); onLoad(live); addEventListener('themed', live);
+  const live = () => (root.dataset.tone ? 0 : root.dataset.theme === 'dark' ? night($('.poster')) : day($('.world'))); onLoad(live); addEventListener('themed', live);
   onLoad(() => idle(views));
   // touch the sun and it goes down, touch the moon and it is day
   const sky = $('.disc'); sky.style.cursor = 'pointer'; sky.addEventListener('click', flip);

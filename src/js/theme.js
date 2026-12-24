@@ -1,14 +1,17 @@
 import { $, $$, root, reduce, store, lite, toast } from './util.js';
 
-const PLAIN = { light: '#ffffff', dark: '#05070f' }, BAR = document.getElementById('home') ? { light: '#fae7cf', dark: '#000000' } : PLAIN;
+// day, the black night, and the blue one
+const PLAIN = { light: '#ffffff', dark: '#05070f', blue: '#050f38' }, BAR = document.getElementById('home') ? { light: '#fae7cf', dark: '#000000', blue: '#013491' } : PLAIN;
+const NEXT = { light: 'dark', dark: 'blue', blue: 'light' };
 
 const dark = matchMedia('(prefers-color-scheme: dark)');
 let want = store.get('themePref') || 'light', wave = null, chosen = false;
-const now = () => (want === 'dark' || (want === 'auto' && dark.matches) ? 'dark' : 'light');
-const swap = () => { root.classList.add('notrans'); root.dataset.theme = now(); dispatchEvent(new Event('themed')); tone(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notrans'))); };
+const now = () => (want === 'auto' ? (dark.matches ? 'dark' : 'light') : PLAIN[want] ? want : 'light');
+const wear = (e, t) => { e.dataset.theme = t === 'light' ? 'light' : 'dark'; if (t === 'blue') e.dataset.tone = 'blue'; else delete e.dataset.tone; }, worn = () => root.dataset.tone || root.dataset.theme || 'light';
+const swap = () => { root.classList.add('notrans'); wear(root, now()); dispatchEvent(new Event('themed')); tone(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('notrans'))); };
 
 const apply = (soft) => {
-  if (now() !== root.dataset.theme) { if (soft && !reduce && !lite() && document.startViewTransition) document.startViewTransition(swap); else swap(); }
+  if (now() !== worn()) { if (soft && !reduce && !lite() && document.startViewTransition) document.startViewTransition(swap); else swap(); }
   $$('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.themeSet === want));
   tone();
 };
@@ -19,17 +22,19 @@ const tone = () => {
 };
 addEventListener('tone', tone);
 const set = (t) => { chosen = true; if (wave) wave(); want = t; store.set('themePref', t); apply(true); };
-export const flip = () => set(now() === 'dark' ? 'light' : 'dark');
+export const next = () => set(NEXT[now()]);
+// touch the sun and it goes down, touch a moon and it is day
+export const flip = () => set(now() === 'light' ? 'dark' : 'light');
 
 export const themes = () => {
   apply();
   dark.addEventListener('change', () => want === 'auto' && apply(true));
-  $('#theme').addEventListener('click', flip);
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-theme-set]'); if (b) { set(b.dataset.themeSet); toast({ auto: 'Follows your device', light: 'Day', dark: 'Night' }[b.dataset.themeSet]); } });
+  $('#theme').addEventListener('click', next);
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-theme-set]'); if (b) { set(b.dataset.themeSet); toast({ auto: 'Follows your device', light: 'Day', dark: 'Night', blue: 'Blue' }[b.dataset.themeSet]); } });
 };
 
 /*
- * A hint that there are two themes: on arrival the other one opens out of the theme button, about halfway across
+ * A hint that there are other themes: on arrival the next one opens out of the theme button, about halfway across
  * the screen, and closes into it again. It is a round window that grows while the page inside it shrinks by the same
  * factor, so the page seems to stand still. Only two transforms run, on the graphics chip, so a slow phone that is
  * still busy loading does not make it stutter. Nothing is saved and the page itself is never touched.
@@ -37,7 +42,7 @@ export const themes = () => {
 const curve = (x1, y1, x2, y2) => (x) => { let t = x; for (let i = 0; i < 6; i++) { const u = 1 - t, f = 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t - x, d = 3 * u * u * x1 + 6 * u * t * (x2 - x1) + 3 * t * t * (1 - x2); if (Math.abs(d) < 1e-5) break; t -= f / d; } const u = 1 - t; return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t; };
 
 // the picture of the other theme is fetched quietly, so the wave can show it
-export const otherPicture = () => { const d = root.dataset.theme === 'dark', i = $(d ? '.scene.day img' : '.scene.night img') || $(d ? '.wld.on .dy img' : '.wld.on .nt img'); if (!i) return Promise.resolve(); i.loading = 'eager'; return Promise.race([i.decode(), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {}); };
+export const otherPicture = () => { const n = NEXT[worn()], i = $({ light: '.scene.day img', dark: '.scene.night img', blue: '.scene.blue img' }[n]) || $(n === 'light' ? '.wi .dy img' : '.wi .nt img'); if (!i) return Promise.resolve(); i.loading = 'eager'; return Promise.race([i.decode(), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {}); };
 
 export const themeWave = () => {
   if (reduce || chosen || document.hidden || !root.animate || scrollY > innerHeight * 0.4) return;
@@ -68,7 +73,7 @@ export const themeWave = () => {
 
   const round = document.createElement('div'), still = document.createElement('div');
   round.className = 'wv'; still.className = 'wv-in';
-  round.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  wear(round, NEXT[worn()]);
   round.setAttribute('aria-hidden', 'true'); round.inert = true;
   round.style.cssText = `left:${x - R}px;top:${y - R}px;width:${2 * R}px;height:${2 * R}px`;
   still.style.cssText = `left:${R - x}px;top:${R - y}px;width:${w}px;height:${h}px;transform-origin:${x}px ${y}px`;

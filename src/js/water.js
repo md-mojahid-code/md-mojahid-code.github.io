@@ -8,8 +8,8 @@ import { $, root, reduce, lite, idle, onLoad, rolling } from './util.js';
 const small = innerWidth < 700, S = small ? 4 : 6, EDGE = 8, TAP = small ? 7 : 10, MOVE = small ? 1.5 : 1.9;
 // the shore, as [height, left end, right end] in shares of the whole picture, from the horizon down
 const SEA = {
-  day: { top: 0.2205, cut: [0.0967, 0.6013], shore: [[0.2205, 0.56, 1], [0.235, 0.4, 1], [0.25, 0.345, 1], [0.27, 0.297, 1], [0.3, 0.252, 1], [0.34, 0.243, 1], [0.4, 0.262, 1], [0.45, 0.274, 1], [0.48, 0.302, 1], [0.55, 0.398, 1], [0.6, 0.48, 1], [0.65, 0.588, 1], [0.7, 0.722, 1], [0.75, 0.862, 1], [0.795, 1, 1]] },
-  night: { top: 0.405, cut: [0.0389, 0.4856], shore: [[0.405, 0.332, 1], [0.64, 0.336, 1], [0.67, 0.45, 1], [0.7, 0.474, 1], [0.82, 0.474, 1], [0.845, 0.567, 1], [0.9, 0.577, 1], [0.92, 0.647, 1], [0.97, 0.662, 1], [1, 0.7, 1]] }
+  day: { top: 0.2205, cut: [0.0168, 0.614], far: 936 / 1540, shore: [[0.2205, 0.56, 1], [0.235, 0.4, 1], [0.25, 0.345, 1], [0.27, 0.297, 1], [0.3, 0.252, 1], [0.34, 0.243, 1], [0.4, 0.262, 1], [0.45, 0.274, 1], [0.48, 0.302, 1], [0.55, 0.398, 1], [0.6, 0.48, 1], [0.65, 0.588, 1], [0.7, 0.722, 1], [0.75, 0.862, 1], [0.795, 1, 1]] },
+  night: { top: 0.405, cut: [0.0155, 0.5983], far: 644 / 1430, shore: [[0.405, 0.332, 1], [0.64, 0.336, 1], [0.67, 0.45, 1], [0.7, 0.474, 1], [0.82, 0.474, 1], [0.845, 0.567, 1], [0.9, 0.577, 1], [0.92, 0.647, 1], [0.97, 0.662, 1], [1, 0.7, 1]] }
 };
 const VS = 'attribute vec2 q;varying vec2 v;void main(){v=vec2(q.x*.5+.5,.5-q.y*.5);gl_Position=vec4(q,0.,1.);}';
 // the slopes bend the picture and shade it a little, the crests are drawn as fine lines, like everything else in this print
@@ -40,11 +40,11 @@ export const water = (zone) => {
   // lay the canvas over the picture from the horizon down, with the very same pixels in it
   const size = () => {
     mood = root.dataset.theme === 'dark' ? 'night' : 'day';
-    const frame = $('.scene.' + mood, zone), img = $('img', frame), sea = SEA[mood];
+    const frame = $('.scene.' + (root.dataset.tone || mood), zone), img = $('img', frame), sea = SEA[mood];
     if (!img.complete || !img.naturalWidth) return false;
     const z = zone.getBoundingClientRect(), b = frame.getBoundingClientRect(), [ox, oy] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100), flip = new DOMMatrix(getComputedStyle(frame).transform).a < 0;
-    const k = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k, x0 = (b.width - w) * ox, y0 = b.top - z.top + (b.height - h) * oy, part = /-p\.\w+$/.test(img.currentSrc) ? sea.cut : [0, 1];
-    top = Math.max(0, y0 + h * sea.top); W = b.width; H = z.height - top;
+    const k = Math.max(b.width / img.naturalWidth, b.height / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k, x0 = (b.width - w) * ox, y0 = b.top - z.top + (b.height - h) * oy, far = /-far\.\w+$/.test(img.currentSrc), part = far ? sea.cut : [0, 1], full = far ? h * sea.far : h;      // the height the wide picture would have
+    top = Math.max(0, y0 + full * sea.top); W = b.width; H = z.height - top;
     const dpr = level ? 1 : Math.min(devicePixelRatio || 1, 2);
     cv.width = pic.width = Math.round(W * dpr); cv.height = pic.height = Math.round(H * dpr); cv.style.cssText = `top:${top}px;width:${W}px;height:${H}px`;
     const c = pic.getContext('2d'); c.imageSmoothingQuality = 'high'; c.setTransform(flip ? -dpr : dpr, 0, 0, dpr, flip ? pic.width : 0, 0); c.drawImage(img, x0, y0 - top, w, h);
@@ -53,7 +53,7 @@ export const water = (zone) => {
     A = new Float32Array(gw * gh); B = new Float32Array(gw * gh); D = new Float32Array(gw * gh); px = new Uint8Array(gw * gh * 4).fill(128);
     const line = (v) => { const s = sea.shore; if (v < s[0][0] || v > s[s.length - 1][0]) return null; let i = 1; while (s[i][0] < v) i++; const p = (v - s[i - 1][0]) / (s[i][0] - s[i - 1][0]); return [s[i - 1][1] + (s[i][1] - s[i - 1][1]) * p, 1]; };
     for (let y = 1; y < gh - 1; y++) {
-      const r = line(((y - 1) * S + top - y0) / h); if (!r) continue;
+      const r = line(((y - 1) * S + top - y0) / full); if (!r) continue;
       for (let x = 1; x < gw - 1; x++) {
         let X = (x - 1) * S; if (flip) X = W - X; const u = part[0] + ((X - x0) / w) * (part[1] - part[0]); if (u < r[0] || u > r[1]) continue;
         const d = Math.min(x, gw - 1 - x, gh - 1 - y); D[y * gw + x] = 0.974 * (d >= EDGE ? 1 : 0.8 + 0.2 * Math.sin((Math.PI / 2) * (d / EDGE)));      // open sides soak the waves up

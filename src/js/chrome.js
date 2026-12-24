@@ -1,5 +1,5 @@
 import { $, $$, root, reduce, fine, esc, copy, toast, store } from './util.js';
-import { flip } from './theme.js';
+import { next } from './theme.js';
 
 const DATA = JSON.parse($('#data').textContent);      // projects, email and links, written by the build
 const home = !!$('#home');
@@ -76,7 +76,7 @@ const ITEMS = [
   { t: 'Copy email address', d: DATA.email, g: 'Actions', k: 'Action', run: () => hide(act.copy) },
   { t: 'Save contact card', d: 'Adds me to your phone contacts', g: 'Actions', k: 'Action', run: () => hide(vcard) },
   { t: 'Share this page', d: 'Send the link to someone', g: 'Actions', k: 'Action', run: () => hide(share) },
-  { t: 'Switch between day and night', d: 'Also on the T key', g: 'Actions', k: 'Action', run: () => hide(flip) },
+  { t: 'Next theme: day, night or blue', d: 'Also on the T key', g: 'Actions', k: 'Action', run: () => hide(next) },
   { t: 'Open LinkedIn', d: 'linkedin.com/in/md-mojahid-code', g: 'Links', k: 'Link', run: out(DATA.linkedin) },
   { t: 'Open GitHub', d: 'github.com/md-mojahid-code', g: 'Links', k: 'Link', run: out(DATA.github) }
 ];
@@ -137,7 +137,7 @@ export const chrome = () => {
     }
     if (typing || open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '?') show('keys');
-    else if (e.key === 't' || e.key === 'T') flip();
+    else if (e.key === 't' || e.key === 'T') next();
     else { const n = e.key === 'ArrowRight' ? $('[data-next]') : e.key === 'ArrowLeft' ? $('[data-prev]') : null; if (n && !e.target.closest('video')) location.href = n.href; }
   });
 

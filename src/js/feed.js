@@ -1,4 +1,4 @@
-import { $, $$, reduce } from './util.js';
+import { $, $$, reduce, fine } from './util.js';
 
 /*
  * The films, one under the other, as in a feed, or the one at the top of a project page. The page scrolls freely past them:
@@ -41,14 +41,25 @@ export const feed = () => {
 
   // sound, here and on the whole screen
   const say = () => $$('.snd').forEach((b) => b.setAttribute('aria-pressed', loud));
-  function leave() { if (!full) return; const v = full; full = null; v.controls = false; v.muted = !loud; next = -2; if (rest) v.pause(); setTimeout(pick, 60); }
+  const lay = () => { if (full) full.closest('.film').classList.toggle('lying', !fine && !!document.fullscreenElement && innerHeight > innerWidth * 1.05); };
+  addEventListener('resize', () => { if (full) setTimeout(lay, 60); });
+  function leave() { if (!full) return; const v = full; full = null; v.controls = false; cards.forEach((c) => c.classList.remove('whole', 'lying')); v.muted = !loud; next = -2; say(); if (rest) v.pause(); setTimeout(pick, 60); }
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) leave(); });
   cards.forEach((c, i) => {
-    $('.snd', c).onclick = () => { loud = !loud; say(); film.forEach((v) => { if (v) v.muted = !loud; }); if (loud && cur !== i) { next = i; turn(i); } else if (loud) start(i); };
-    $('.wide1', c).onclick = async () => {
-      const v = make(i); cur = next = i; film.forEach((x) => { if (x && x !== v) x.pause(); }); full = v; v.controls = true; start(i);
-      try { if (v.requestFullscreen) { await v.requestFullscreen({ navigationUI: 'hide' }); if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); else leave(); } catch (e) { leave(); }
+    $('.snd', c).onclick = () => { if (full) { full.muted = !full.muted; $('.snd', c).setAttribute('aria-pressed', !full.muted); return; } loud = !loud; say(); film.forEach((v) => { if (v) v.muted = !loud; }); if (loud && cur !== i) { next = i; turn(i); } else if (loud) start(i); };
+    const open = async () => {
+      const v = make(i); cur = next = i; film.forEach((x) => { if (x && x !== v) x.pause(); }); full = v; start(i); $('.snd', c).setAttribute('aria-pressed', true);
+      try {
+        if (c.requestFullscreen) {
+          await c.requestFullscreen({ navigationUI: 'hide' }); c.classList.add('whole'); let turned = false;
+          try { await screen.orientation.lock('landscape'); turned = true; } catch (e) { /* this browser does not turn the screen */ }
+          // still upright after that? Then the picture lies down on its own
+          setTimeout(lay, turned ? 700 : 200);
+        } else if (v.webkitEnterFullscreen) { v.controls = true; v.webkitEnterFullscreen(); } else leave();
+      } catch (e) { leave(); }
     };
+    $('.wide1', c).onclick = () => { if (!full) open(); else if (full.paused) full.play(); else full.pause(); };
+    $('.lsc', c).onclick = () => { if (full && document.fullscreenElement) document.exitFullscreen(); else open(); };
     if (rest) c.classList.add('rest');
   });
   // on the way to its page a film takes its place at the top there (view transitions)
