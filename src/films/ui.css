@@ -1,0 +1,74 @@
+/* whole program windows, edge to edge, on a laptop screen of 1280 x 720 */
+.scr{position:absolute;left:0;top:0;width:100%;height:100%;background:#fff;overflow:hidden;font:400 13px/1.2 Inter,sans-serif;color:#1f2328;display:flex;flex-direction:column}
+.scr svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* a spreadsheet, as in Excel */
+.xl .top{height:40px;background:#107c41;color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;flex:none}
+.xl .top .ic{width:20px;height:20px;border-radius:4px;background:rgba(255,255,255,.2);display:grid;place-items:center}.xl .top .ic svg{width:14px;height:14px}
+.xl .top b{font-weight:600;font-size:13.500px}.xl .top .se{margin-left:auto;width:150px;height:24px;border-radius:5px;background:rgba(255,255,255,.18);font-size:12px;display:flex;align-items:center;padding:0 10px;color:rgba(255,255,255,.86)}
+.xl .top .wb{display:flex;gap:16px;margin-left:12px;opacity:.9}.xl .top .wb svg{width:12px;height:12px}
+.rib{flex:none;background:#f5f5f5;border-bottom:1px solid #dcdcdc}
+.rib nav{display:flex;gap:18px;padding:0 14px;height:32px;align-items:center;font-size:13px;color:#444}.rib nav b{font-weight:600;color:#0e6b38;box-shadow:0 2.500px 0 #107c41;padding:6px 0}
+.rib .gr{display:flex;height:70px;margin:0 8px 8px;background:#fff;border-radius:7px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:7px 4px;align-items:stretch}
+.rib .g{display:flex;gap:4px;padding:0 9px;border-right:1px solid #e4e4e4;align-items:flex-start}.rib .g:last-child{border:0}
+.rib .big{min-width:58px;white-space:nowrap;display:grid;justify-items:center;gap:5px;font-size:11px;line-height:1.1;text-align:center;color:#333;padding:4px 2px;border-radius:5px}.rib .big svg{width:24px;height:24px;color:#0e6b38}
+.rib .big.on{background:#d9efe2}
+.rib .sm{display:grid;gap:7px;font-size:11.500px;color:#444;padding:4px 2px}.rib .sm span{display:flex;gap:6px;align-items:center;white-space:nowrap}.rib .sm i{width:12px;height:12px;border-radius:3px;border:1.500px solid #7a7a7a}
+.fx{flex:none;display:flex;height:28px;border-bottom:1px solid #d6d6d6;background:#fff;align-items:center;font-size:12.500px}.fx b{width:74px;font-weight:500;padding-left:12px;border-right:1px solid #d6d6d6;height:100%;display:flex;align-items:center}.fx i{font:italic 600 13px Georgia,serif;color:#777;padding:0 12px;border-right:1px solid #e2e2e2}.fx span{padding-left:10px}
+.gridw{flex:1;overflow:hidden;position:relative}
+.gt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;font-variant-numeric:tabular-nums}
+.gt th{background:#f3f3f3;color:#555;font-weight:500;font-size:12px;border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;height:23px;text-align:center;padding:0}
+.gt td{border-right:1px solid #e1e1e1;border-bottom:1px solid #e1e1e1;height:26px;padding:0 7px;white-space:nowrap;overflow:hidden;position:relative;background:#fff}
+.gt td.r{text-align:right}.gt td.c{text-align:center}.gt td.b{font-weight:600}.gt td.m{color:#70757d}
+.gt td.h{background:#0f3d8c;color:#fff;font-weight:600;border-color:#0b2f6d}
+.gt td.k{background:#e8f1fb;font-weight:600}.gt td.y{background:#fff4d6}
+.gt td.nb{border-color:transparent}
+.gt tr.hot td{background:#e6f4ea}.gt tr.bad td{background:#fde7e2}.gt tr.sel td{background:#eaf2ff}
+.gt .go,.go{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 16px;border-radius:6px;background:linear-gradient(#2f6fdc,#1c55b8);color:#fff;font-weight:600;font-size:13px;box-shadow:0 1px 3px rgba(12,40,100,.4)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:19px;padding:0 9px;border-radius:10px;font-weight:600;font-size:12px}.pill.g{background:#d3f0dd;color:#116b37}.pill.a{background:#ffe7b3;color:#8a5600}.pill.r{background:#ffd8cf;color:#a5290c}
+.shtabs{flex:none;height:31px;display:flex;align-items:center;gap:2px;background:#f3f3f3;border-top:1px solid #d6d6d6;padding:0 10px 0 40px;font-size:12.500px;color:#444}.shtabs span{padding:0 14px;height:100%;display:flex;align-items:center;border-radius:0 0 5px 5px}.shtabs .on{background:#fff;color:#0e6b38;font-weight:700;box-shadow:inset 0 -2.500px 0 #107c41,0 0 0 1px #dadada}
+.stat{flex:none;height:24px;background:#f3f3f3;border-top:1px solid #e0e0e0;font-size:11.500px;color:#555;display:flex;align-items:center;padding:0 12px;gap:22px}.stat b{margin-left:auto;font-weight:500}
+.mark{position:absolute;border:2.500px solid #107c41;pointer-events:none;z-index:5}
+/* a spreadsheet, as in Google Sheets */
+.gs{background:#f9fbfd}.gs .top{height:58px;background:#f9fbfd;color:#1f2328;gap:12px}.gs .top .ic{width:28px;height:34px;border-radius:4px;background:#1fa463;color:#fff}.gs .top .ic svg{width:17px;height:17px}.gs .top>div{display:grid;gap:6px}.gs .top b{font-weight:500;font-size:17px}.gs .top nav{display:flex;gap:15px;font-size:12.500px;color:#3c4043}.gs .top nav .own{color:#0b57d0;font-weight:600;padding:3px 8px;margin:-3px -8px;border-radius:5px}.gs .top nav .own.on{background:#d3e3fd}
+.gs .bar{flex:none;height:38px;margin:0 12px 7px;border-radius:19px;background:#edf2fa;display:flex;align-items:center;gap:17px;padding:0 18px;color:#444746;font-size:12.500px}.gs .bar svg{width:16px;height:16px}.gs .bar i{width:1px;height:18px;background:#c7ccd4}
+.gs .gt th{background:#f8f9fa;border-color:#d9dce0}.gs .gt td{border-color:#e4e6e9}.gs .gt td.h{background:#0b57d0;border-color:#0a4fbd}
+.gs .shtabs{background:#f9fbfd;height:36px}.gs .shtabs .on{background:#e1e9f7;color:#0b57d0;box-shadow:none;border-radius:8px;height:26px}
+.menu{position:absolute;z-index:20;background:#fff;border-radius:7px;box-shadow:0 2px 6px rgba(0,0,0,.18),0 10px 30px rgba(0,0,0,.18);padding:7px 0;font-size:14px;min-width:220px}.menu span{display:block;padding:9px 18px}.menu .on{background:#e8f0fe;color:#0b57d0;font-weight:600}
+.toast{position:absolute;z-index:22;background:#202124;color:#fff;border-radius:7px;padding:12px 18px;font-size:14px;font-weight:500;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+/* SAP */
+.sap{background:#eff3f7;color:#22303e}
+.sap .top{height:38px;background:#354a5f;color:#fff;display:flex;align-items:center;padding:0 14px;gap:14px;flex:none;font-size:13px}.sap .top b{font-weight:700;font-size:15px}.sap .top svg{width:13px;height:13px}.sap .top .wb{margin-left:auto;display:flex;gap:17px}
+.sap .cmd{flex:none;height:42px;background:#fff;border-bottom:1px solid #d6dfe8;display:flex;align-items:center;gap:15px;padding:0 14px;color:#0a6ed1}.sap .cmd .in{width:128px;height:25px;border:1px solid #89919a;border-radius:3px;font-size:13px;color:#32363a;display:flex;align-items:center;padding:0 8px}.sap .cmd svg{width:17px;height:17px}.sap .cmd i{width:1px;height:20px;background:#d5dce4}
+.sap h1{flex:none;font:600 22px/1 Inter;padding:15px 18px 13px;background:#fff;color:#1d2d3e;letter-spacing:-.01em}
+.sap .tools{flex:none;display:flex;gap:20px;height:36px;align-items:center;padding:0 18px;background:#fff;border-bottom:1px solid #d6dfe8;font-size:13px;color:#0a6ed1;font-weight:600;white-space:nowrap}
+.sap .form{flex:1;padding:16px 18px;position:relative;font-size:14.500px}
+.sap .fs{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #dbe3ec;padding:16px 18px;margin-bottom:14px}
+.sap .fs h2{font:700 14px/1 Inter;color:#1d2d3e;margin-bottom:14px}
+.sap .f{display:flex;align-items:center;height:35px;gap:12px}.sap .f>span{width:142px;color:#556b82;font-size:14px}.sap .f em{font-style:normal;color:#ba066c;margin-left:2px}
+.sap .v{height:28px;border:1px solid #a9b4be;border-radius:4px;background:#fff;display:flex;align-items:center;padding:0 9px;font-weight:500;color:#131e29;white-space:nowrap;overflow:hidden}.sap .v.on{border-color:#0064d9;box-shadow:0 0 0 2px rgba(0,100,217,.25);background:#fffbe6}
+.sap .two{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.sap .msg{flex:none;height:38px;background:#fff;border-top:1px solid #d6dfe8;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14px;color:#32363a}.sap .msg i{width:17px;height:17px;border-radius:50%;background:#0a6ed1;color:#fff;font:700 12px/17px Inter;text-align:center}.sap .msg.ok i{background:#107e3e}.sap .msg b{margin-left:auto;font-weight:500;color:#6a7683;font-size:12.500px}
+.sap table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.sap table th{background:#f2f5f8;color:#556b82;text-align:left;font-weight:600;font-size:12.500px;height:32px;padding:0 10px;border-bottom:1px solid #cfd8e1}.sap table td{height:37px;padding:0 10px;border-bottom:1px solid #e5eaef;background:#fff}.sap table .r{text-align:right}
+.sap .tot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.sap .tot div{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #dbe3ec;padding:13px 16px;display:grid;gap:7px;color:#556b82;font-size:13px}.sap .tot b{font:700 23px/1 Inter;color:#1d2d3e;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+/* raw files */
+.raw{background:#f4f5f7}.raw .pane{flex:1;margin:12px 12px 0;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #dfe3e8,0 3px 10px rgba(20,30,60,.06);display:flex;flex-direction:column;overflow:hidden}.raw .pane:last-child{margin-bottom:12px}
+.raw .pane header{flex:none;height:42px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #e8ebef;font-weight:600;font-size:15px}.raw .pane header i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:#fff}.raw .pane header i svg{width:13px;height:13px}.raw .pane header small{margin-left:auto;font-weight:500;color:#737b87;font-size:13px}
+.raw pre{margin:0;padding:12px 16px;font:500 13.500px/1.78 "DejaVu Sans Mono",Menlo,Consolas,monospace;color:#2a3444;white-space:pre}
+.raw pre s{text-decoration:none;color:#9aa3b0}
+.raw u{text-decoration:none;border-radius:4px;padding:2px 3px;margin:-2px -3px;transition:none}
+.raw u.on{background:#ffe09a}.raw u.gn{background:#c8efd6}
+/* a laptop screen: SAP at the size people really set it to, in two columns that stay close together */
+.sap .top{height:40px;font-size:14px}.sap .cmd{height:46px}.sap h1{font-size:23px;padding:16px 22px 14px}.sap .tools{height:41px;font-size:14.500px;padding:0 22px;gap:24px}
+.sap .form{padding:16px 22px}.sap .form>*{max-width:744px}
+.sap .fs{padding:16px 20px 12px;margin-bottom:14px}.sap .fs h2{font-size:16px;margin-bottom:9px}
+.sap .two{grid-template-columns:392px 1fr;gap:0 12px}
+.sap .f{height:48px;gap:10px}.sap .f>span{width:122px;font-size:16px;white-space:nowrap}
+.sap .v{height:37px;font-size:17.500px;border-radius:5px;padding:0 11px;transform-origin:0 50%}
+.sap .msg{height:46px;font-size:16.500px;padding:0 22px}.sap .msg i{width:21px;height:21px;font-size:13.500px;line-height:21px}.sap .msg b{font-size:13.500px}
+.sap table{font-size:16.500px}.sap table th{font-size:14px;height:36px;padding:0 14px}.sap table td{height:46px;padding:0 14px}
+.sap .tot{margin-bottom:14px}.sap .tot div{font-size:14.500px;padding:13px 18px}.sap .tot b{font-size:27px}
+.xl .gt{font-size:14.500px}.xl .gt td{height:27px;padding:0 9px}
+.raw{flex-direction:row;padding:12px;gap:12px}.raw .pane,.raw .pane:last-child{margin:0;flex:1 1 0;min-width:0}.raw pre{font-size:13.300px;line-height:1.86;padding:12px 15px}
+#sheet{z-index:0}
+
+.sap .tools .do{background:#0a6ed1;color:#fff;border-radius:6px;padding:7px 17px;margin:0 -2px 0 0}

@@ -85,9 +85,9 @@ export const PROJECTS = [
       'Several teams work in that shared file and it is cleared at month end, so a script writing straight into it is a risk.'
     ],
     steps: [
+      ['Describe each bank once', 'Separator, date order and decimal sign come from the settings, so a new bank needs no code.'],
       ['Pick up the files', 'Only banks with a file in today’s folder are read. The others are left alone.'],
-      ['Read each shape', 'Separator, date order and decimal sign come from the settings, so a new bank needs no code.'],
-      ['Put it in order', 'A statement that starts with today is turned round.'],
+      ['Make one list', 'One kind of date and one kind of amount. A statement that starts with today is turned round.'],
       ['Leave out repeats', 'Lines are counted, not just compared, so two equal fees on one day stay two.'],
       ['Prove the balance', 'The lines have to lead from yesterday’s balance to today’s. If one is missing, nothing of that bank is added.']
     ],

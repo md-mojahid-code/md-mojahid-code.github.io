@@ -80,10 +80,11 @@ const SCENE = { bay: { f: 'bay-clean', far: 'bay-far', r: [2378, 936], avif: 1, 
 const scene = (n, cls) => { const s = SCENE[n], f = '/assets/scene/' + s.f, far = '/assets/scene/' + s.far; return `<picture class="scene ${cls}">${s.avif ? `<source media="(max-width:699px) and (min-height:521px)" type="image/avif" srcset="${far}.avif">` : ''}<source media="(max-width:699px) and (min-height:521px)" type="image/webp" srcset="${far}.webp">${s.avif ? `<source type="image/avif" srcset="${f}.avif">` : ''}<img src="${f}.webp" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async"${cls === 'day' ? '' : ' loading="lazy"'}></picture>`; };
 
 /* ---------- the films and their landscapes ---------- */
-// What each step of a project looks like: src/films wrote a .json next to every film, with the second at which a step begins
-const PARTS = Object.fromEntries(PROJECTS.map((p) => { const j = JSON.parse(read(root, `assets/films/${p.id}.json`)); return [p.id, { dur: j.dur, parts: j.chapters.map((c) => ({ t: c.t, n: c.n, h: c.title, s: c.text })) }]; }));
-// what goes with the big film: how long it is, the words above it, and the papers that fly out of it (films5/export.py)
+// what goes with the big film: how long it is, the words above it, and the papers that fly out of it (src/films/export.py)
 const PLAY = Object.fromEntries(PROJECTS.map((p) => [p.id, JSON.parse(read(root, `assets/films/v5/${p.id}.json`))]));
+// which parts of its film show the steps of a project: one, or from one to another
+const STEP = { 'ic-invoice-desk': [1, 2, 3, 4, 5, 6], 'sap-journal-poster': [1, [2, 3], [4, 5], 6], 'bank-statement-standardiser': [2, 3, 4, 5, [6, 7]], 'close-suite': [1, 2, 3, 4, [5, 6]] };
+const step = (p, k) => { const s = [STEP[p.id][k]].flat(), { say } = PLAY[p.id]; return ` data-a="${say[s[0]].t}" data-z="${say[s.at(-1) + 1].t}"`; };
 const WIDE = '(min-width:1024px),(min-width:560px) and (max-height:520px)';
 const land = (p) => `<div class="wi" aria-hidden="true">${['', 'n'].map((n) => { const f = `/assets/w-${p.id}`; return `<picture class="${n ? 'nt' : 'dy'}"><source media="${WIDE}" type="image/avif" srcset="${f}-w${n}.avif"><source media="${WIDE}" srcset="${f}-w${n}.webp"><source type="image/avif" srcset="${f}-p${n}.avif"><img src="${f}-p${n}.webp" alt="" loading="lazy" decoding="async"></picture>`; }).join('')}</div>`;
 const strip = (id) => `<span class="rl" aria-hidden="true">${['', 'n'].map((n) => `<picture class="${n ? 'nt' : 'dy'}"><source type="image/avif" srcset="/assets/r-${id}${n}.avif"><img src="/assets/r-${id}${n}.webp" alt="" width="940" height="200" loading="lazy" decoding="async"></picture>`).join('')}</span>`;
@@ -98,8 +99,8 @@ const panel = (p, { head, id = '', data = '', cta, first }) => `class="front w${
     <div class="fw">${land(p)}${film(p, first)}${marks(p)}</div>
     <div class="pac"><p class="made">${esc(p.made)}</p>${cta}</div>
   </div>`;
-const front = (p) => { const f = PARTS[p.id]; return `<section aria-label="${esc(p.title)}" ${panel(p, { first: true, head: `<a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1>`, data: ` data-film="/assets/films/${p.id}" data-dur="${f.dur.toFixed(2)}" data-parts="${esc(JSON.stringify(f.parts))}"`, cta: `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>` })}
-</section>`; };
+const front = (p) => `<section aria-label="${esc(p.title)}" ${panel(p, { first: true, head: `<a class="up" href="/#job-${p.id}">${ln('back')}All automations</a><h1>${p.title}</h1>`, cta: `<div class="cta">${p.demo ? `<a class="btn" href="${p.demo}">Open the live demo</a>` : TRY[p.id] ? `<a class="btn" href="#try">${TRY[p.id]}</a>` : '<a class="btn" href="#how">How it works</a>'}${p.demo && TRY[p.id] ? `<a class="lnk" href="#try">${TRY[p.id]}</a>` : '<button class="lnk" data-act="link">Copy the link</button>'}${p.repo ? `<a class="lnk" data-repo="${p.repo}" hidden ${out(GITHUB + '/' + p.repo)}>Code</a>` : ''}</div>` })}
+</section>`;
 const bars = (t) => `<figure class="scale"><dl>${t.rows.map(([who, what, share, sure], i) => `<div${i ? ' class="now2"' : ''}><dt>${who}</dt><dd>${what}</dd><i style="--w:${(share * 100).toFixed(2)}%${sure ? `;--s:${sure * 100}%` : ''}"></i></div>`).join('')}</dl><figcaption>${esc(t.note)}</figcaption></figure>`;
 
 /* ---------- the frame of every page ---------- */
@@ -263,7 +264,7 @@ PROJECTS.forEach((p, i) => {
   const next = PROJECTS[(i + 1) % PROJECTS.length], prev = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length];
   const secs = [
     ['problem', 'The problem', p.problem.map((t) => `<p>${esc(t)}</p>`).join('') + (p.time ? bars(p.time) : '')],
-    ['how', 'How it works', `<ol class="steps"${p.steps.length > 4 ? ' style="--c:3"' : ''}>${p.steps.map(([b, s], k) => `<li><button type="button" class="shot" data-n="${k + 1}" aria-label="Play step ${k + 1}, ${esc(b)}"><picture><source type="image/avif" srcset="/assets/films/${p.id}-${k + 1}.avif"><img src="/assets/films/${p.id}-${k + 1}.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></picture><span>${fill('play')}</span></button><h3><i>${k + 1}</i>${esc(b)}</h3><p>${esc(s)}</p></li>`).join('')}</ol>`],
+    ['how', 'How it works', `<ol class="steps"${p.steps.length > 4 ? ' style="--c:3"' : ''}>${p.steps.map(([b, s], k) => `<li><button type="button" class="shot"${step(p, k)} aria-label="Play step ${k + 1}, ${esc(b)}"><picture><source type="image/avif" srcset="/assets/films/v5/${p.id}-${k + 1}.avif"><img src="/assets/films/v5/${p.id}-${k + 1}.webp" alt="" width="720" height="405" loading="lazy" decoding="async"></picture><span>${fill('play')}</span></button><h3><i>${k + 1}</i>${esc(b)}</h3><p>${esc(s)}</p></li>`).join('')}</ol>`],
     ...(DEMO[p.id] ? [['try', HEAD[p.id], DEMO[p.id]({ fill, read, here })]] : []),
     ['example', 'An example', example(p.id)],
     ['rules', 'The rules it keeps', `<div class="rules">${p.rules.map(([b, s]) => `<div><h3>${esc(b)}</h3><p>${esc(s)}</p></div>`).join('')}</div>`],

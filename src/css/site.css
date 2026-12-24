@@ -352,8 +352,8 @@ html:not(.js) .snd,html:not(.js) .wide1,html:not(.js) .demo,html:not(.js) .prj .
 .steps li{scroll-snap-align:start}
 .steps h3{margin-top:.6rem}
 .steps h3 i{margin-right:.42em;font:800 1.5rem/1 var(--show);letter-spacing:-.03em;color:var(--num)}
-.shot{position:relative;display:block;width:100%;padding:0;border:5px solid #0a1440;border-radius:11px;overflow:hidden;background:#fbf0de;-webkit-tap-highlight-color:transparent}
-.shot img,.shot video{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.shot{position:relative;display:block;width:100%;padding:0;border:5px solid #0a1440;border-radius:11px;overflow:hidden;background:#0a3fd0;-webkit-tap-highlight-color:transparent}
+.shot img,.shot video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .shot video{position:absolute;inset:0;opacity:0}
 .shot.live video{opacity:1}
 .shot span{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;background:#ffb52e;color:#0b2064;display:grid;place-items:center;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1)}

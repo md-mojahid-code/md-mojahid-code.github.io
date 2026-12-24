@@ -1,0 +1,23 @@
+@font-face{font-family:Show;src:url(/assets/fonts/commissioner-display.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Com;src:url(/assets/fonts/commissioner.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:Inter;src:url(/nm/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{overflow:hidden;background:#dfe6ee}
+#view{position:relative;overflow:hidden;background:#dfe6ee}
+#lens{position:absolute;inset:0;transform-origin:50% 50%}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;font-family:Inter,sans-serif;color:#1d2433}
+#world iframe{display:block;border:0;background:#dfe6ee}
+#veil{position:absolute;inset:0;overflow:hidden;background:#0a3fd0;opacity:0;pointer-events:none}
+#rose{position:absolute;width:2300px;height:2300px;left:640px;top:-240px;fill:none;stroke:#fff4e0;stroke-width:1.15;opacity:.2;transform-origin:50% 50%}
+#sheets{position:absolute;inset:0;pointer-events:none}
+.sheet{position:absolute;background:#fffaf0 url(/assets/docs.webp) 0 0/400% 100%;box-shadow:0 26px 60px -18px rgba(6,18,70,.55),0 2px 8px rgba(6,18,70,.18);border-radius:3px;visibility:hidden}
+#words{position:absolute;inset:0;pointer-events:none}
+.title{position:absolute;left:0;right:0;top:47%;transform:translateY(-50%);width:max-content;margin:0 auto;text-align:center;font:800 100px/1.05 Show;letter-spacing:-.03em;color:#fff6e6;white-space:nowrap}
+.title .l{display:block;width:max-content;margin:0 auto}
+.title .w,.title .c{display:inline-block}
+#cursor{position:absolute;left:0;top:0;width:30px;height:36px;transform-origin:0 0;opacity:0;pointer-events:none}
+#cursor svg{position:absolute;left:-4px;top:-2.5px;width:30px;height:36px;overflow:visible;transform-origin:4px 2.5px}
+#cursor path{fill:#0a0f1c;stroke:#fff;stroke-width:2.6;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 2px 3px rgba(8,18,60,.3))}
+#cursor i{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:#ffb52e;opacity:0}
+.ring{border:3px solid #ffb52e;border-radius:10px;box-shadow:0 0 0 5px rgba(255,181,46,.28);z-index:60}

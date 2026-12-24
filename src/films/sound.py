@@ -98,9 +98,9 @@ STYLES = {
 
 def make(film, style):
     S, B, dur, ev = STYLES[style], film['beat'], film['dur'], film['events']; N = int(round(dur / B)); bar = 4; b = lambda n: n * B
-    ch = film['chapters']; hand_end = next(c['t'] for c in ch if c['n']); end_at = ch[-1]['t']; titles = [e['at'] - 0.04 for e in ev if e['kind'] == 'title']; cuts = [e['at'] for e in ev if e['kind'] == 'cut']
+    ch = film['chapters']; titles = [e['at'] - 0.04 for e in ev if e['kind'] == 'title']; soft = [(e['at'], min(dur, e['at'] + e['d'])) for e in ev if e['kind'] == 'blur']; by = [e['at'] for e in ev if e['kind'] == 'tool']; hand_end = b(int(round(by[0] / B))) if by else b(int(np.ceil(soft[0][1] / B))); end_at = b(int(round(ch[-1]['t'] / B)))
     # beats that lie under a title card: the drums breathe there
-    nextcut = lambda t: min([c for c in cuts if c > t + 0.05] + [dur]); quiet = lambda t: any(a - 1e-3 <= t < nextcut(a) - 1e-3 for a in titles if abs(a - end_at) > 0.2) or t < nextcut(0) - 1e-3
+    quiet = lambda t: any(a - 1e-3 <= t < z - 1e-3 for a, z in soft[1:] if abs(a - end_at) > B)
     part = lambda t: 'hand' if t < hand_end - 1e-3 else 'end' if t >= end_at - 1e-3 else 'tool'
     k0 = int(round(hand_end / B)); k1 = int(round(end_at / B))
     def chord(t):
@@ -171,11 +171,16 @@ def make(film, style):
             fx.put(lead(scale(t, 1)), t, 0.36, -0.1); fx.put(lead(scale(t, 3)), t + B / 4, 0.3, 0.15); wet.put(lead(scale(t, 3)), t, 0.3)
         elif k == 'cut':
             if t > 0.2: fx.put(whoosh(0.26, 500, 2600, 0.86), t - 0.225, 0.3 if e.get('soft') else 0.42)
-        elif k == 'move': fx.put(whoosh(e['d'] * 0.9, 380, 1500, 0.42), t, 0.26)
+        elif k == 'move': fx.put(whoosh(e['d'] * 0.95, 340, 1700 if e.get('up') else 900, 0.45), t, 0.34)
+        elif k == 'blur' and t > 0.1: fx.put(whoosh(0.5, 1500, 260, 0.3), t, 0.3)
+        elif k == 'scroll':
+            fx.put(whoosh(e['d'], 700, 1500, 0.5), t, 0.2)
+            for j in range(9): fx.put(hat(0.03, 5200), t + e['d'] * (0.12 + 0.76 * j / 8), 0.13 * np.sin(np.pi * (j + 0.7) / 9.4), 0.2)
         elif k == 'pop': fx.put(mallet(scale(t, 2), 0.3, 0.2), t, 0.36); fx.put(whoosh(0.16, 900, 2600, 0.3), t, 0.16)
         elif k in ('row', 'land'):
             i = e.get('i', steps); steps += 1; w = lead(scale(t, i % 7 if k == 'row' else (0, 2, 1, 3, 2, 4)[i % 6])); fx.put(w, t, 0.42 if k == 'land' else 0.38, (-0.3, 0.3)[i % 2]); wet.put(w, t, 0.08)
             if k == 'land': fx.put(tap(), t, 0.2)
+        elif k == 'paper': d = 0.62; w = whoosh(d, 620, 3400, 0.62); u = np.arange(len(w)) / SR; fx.put(w * (0.7 + 0.3 * np.sin(2 * np.pi * (13 * u + 9 * u * u))), t - 0.22, 0.5, 0.5 * (e.get('x', 0.5) - 0.5))
         elif k == 'pen': fx.put(whoosh(0.15, 2600, 4800, 0.35), t, 0.2)
         elif k == 'right': fx.put(mallet(scale(t, 4)), t, 0.46, -0.1); fx.put(mallet(scale(t, 6)), t + 0.085, 0.5, 0.12); wet.put(mallet(scale(t, 6)), t + 0.085, 0.36)
         elif k == 'wrong':
@@ -191,8 +196,16 @@ def make(film, style):
     n = drum.n; duck = np.ones(n + SR * 4)
     for a, g in kicks: i = int(a * SR); m = int(0.26 * SR); e = min(i + m, len(duck)); duck[i:e] = np.minimum(duck[i:e], 1 - 0.5 * g * np.exp(-np.arange(m)[:e - i] / (0.085 * SR)))
     mu = muffled.x; mu = np.stack([filt(mu[0], 'low', 1250, 2), filt(mu[1], 'low', 1250, 2)]); music.x *= duck; IR = room(); wx = np.stack([fftconvolve(wet.x[i], IR[i])[:wet.x.shape[1]] for i in range(2)]); wet.x = wx
-    music.x += mu * 1.7; out = drum.loop() * 0.85 + music.loop() * 0.45 + fx.loop() * 0.95 + wet.loop() * 0.5
-    out = np.stack([filt(o, 'high', 32) for o in out]); rms = np.sqrt((out ** 2).mean()); out *= 10 ** (-19.5 / 20) / rms; out = np.tanh(out * 1.05) / 1.05; pk = np.abs(out).max(); out *= min(1, 0.84 / pk); return out
+    music.x += mu * 1.7; band = drum.loop() * 0.85 + music.loop() * 0.45
+    # when the picture goes out of focus, so does the music: as if a door were pulled to
+    t = np.arange(band.shape[1]) / SR; a = np.zeros_like(t); ease = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    for p, z in soft:
+        if abs(p - end_at) <= B: continue
+        a = np.maximum(a, np.minimum(ease((t - p) / 0.3) if p > 0.05 else 1, 1 - ease((t - z) / 0.4) if z < dur - 0.05 else 1))
+    far = np.stack([filt(o, 'low', 520, 2) for o in band]) * 1.35; band = band * (1 - a) + far * a
+    out = band + fx.loop() * 0.95 + wet.loop() * 0.5
+    out = np.stack([filt(o, 'high', 32) for o in out]); rms = np.sqrt((out ** 2).mean()); out *= 10 ** (-19.5 / 20) / rms; out = np.tanh(out * 1.05) / 1.05; pk = np.abs(out).max(); out *= min(1, 0.84 / pk)
+    n = int(0.003 * SR); r = np.linspace(0, 1, n); out[:, :n] *= r; out[:, -n:] *= r[::-1]; return out      # no click where the loop closes
 
 
 if __name__ == '__main__':

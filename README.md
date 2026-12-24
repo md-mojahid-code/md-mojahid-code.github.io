@@ -26,23 +26,27 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - What I think about a problem is written letter by letter, on two small canvases, so that a slow phone keeps up.
 - By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
 - The scroll itself moves things: the sun goes down, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From the home page to the page of a project its film travels along (view transitions).
-- On the page of a project every step is a picture from its step film. A tap plays just that step, right there.
+- On the page of a project every step is a picture from its film. A tap plays just that part, right there.
 - The bar of the browser takes the colour of the landscape on screen.
 - The page watches its own speed while you scroll and gets lighter on a slow phone.
 - Works offline after the first visit.
 
 ### The films
 
-Every automation has two. The one at the top is a laptop at work: IC Invoice Desk is the real program with invented data, the others are drawn. The second one goes through it step by step, and its parts play in the pictures under "How it works". None of them is a recording of a screen: each film is a web page with one clock, so a script can ask for any moment and shoot sixty even frames a second. Everything sits on a beat: cuts, clicks and landings fall on it. The code for the step films is in `src/films`; the ones at the top were made with a later version of it that is not in here.
+Every automation has one, about fifty seconds long: the problem, every step, the result. IC Invoice Desk is the real program with invented data, the others are drawn. None of them is a recording of a screen: each film is a web page with one clock, so a script can ask for any moment and shoot sixty even frames a second. Everything sits on a beat: cuts, clicks and landings fall on it. The pictures under "How it works" are parts of the same film.
+
+A film also writes down what the page needs to know: the words of every part, and the second, the place and the kind of every sheet that leaves the picture.
 
 The sound is made the same way. While a film is drawn, it writes down what can be heard, and `sound.py` synthesises a beat of its own for every film, with each click and key exactly where the picture has it. No samples, no borrowed music.
 
 ```bash
-npm install && npm run build                                                   # the pages
-python3 src/films/render.py sap --out sap.mp4                                  # one film, about a minute
-python3 src/films/sound.py sap.json sap sap.wav                                # its beat and its clicks
-src/films/encode.sh . sap sap-journal-poster                                   # and the files for the site
-python3 src/films/stills.py .                                                  # and one picture of every step
+npm install && npm run build                                     # the pages
+cd src/films
+python3 render.py sap                                            # one film, about six minutes on two cores
+python3 render.py sap --sheet 48                                 # or only a sheet of its pictures, to look at first
+python3 export.py sap:sap-journal-poster                         # the words and the pages that go with it
+./encode.sh sap:sap-journal-poster                               # its beat, its clicks, and the files for the site
+python3 stills.py                                                # one picture of every step
 ```
 
 All figures in the demos and films are invented. Illustrations by Yasir Noori, used with permission. Font: Commissioner by Kostas Bartsokas, under the SIL Open Font License.

@@ -1,171 +1,108 @@
-// Three-part close suite: Power Query workbooks that fill the cashbook, refresh the reconciliation and write the journals.
-// Every name and number is invented. The red thread is a chain of four files: one press on refresh runs through all of them,
-// and the window of every step grows out of its own file.
-export default (k) => {
-  const t = k.tempo(30), hold = [17, 25, 35, 43, 51, 57.5], b = (n) => t(n + hold.filter((x) => n > x).length), { tl } = k, W0 = 640;
-  k.css(`
-.close-ln{font:500 24.3px/1 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;white-space:pre;color:#1c2950}
-.close-ln span{position:relative;isolation:isolate;display:inline-block;white-space:pre}
-.close-ln .pen{inset:-8px -4px}
-.close-r{display:flex;align-items:center;height:48px;padding:0 20px;border-bottom:1.2px solid #edf0f8}
-.close-r:last-child{border:0}
-.close-g{table-layout:fixed;font-size:21px}
-.close-g td{height:48px}
-.close-g .hot{inset:5px 4px}
-.close-g td:first-child .hot{left:9px}
-.close-g td:last-child .hot{right:9px}
-.close-v{opacity:0}
-.close-tip{position:absolute;left:15px;top:22px;padding:6px 9px;border-radius:7px;background:#ffb52e;color:#0b2064;font:600 14px/1.1 Inter;white-space:nowrap;opacity:0;transform-origin:0 0;box-shadow:0 6px 12px -5px rgba(16,34,96,.45)}
-.close-t{border-radius:14px;background:#fff;box-shadow:0 0 0 1.2px rgba(16,34,96,.1),0 14px 28px -14px rgba(16,34,96,.24)}
-.close-t svg{display:block;width:100%;height:100%}
-.close-t rect{fill:#dbe2f0}
-.close-h{text-align:center}
-.close-h small{font-size:22px}
-.close-h b{font-size:76px}
-.close-c{position:absolute;top:0;width:160px;text-align:center}
-.close-c .close-t{height:108px;position:relative}
-.close-c>b{display:block;margin-top:17px;font:600 21px/1.2 Inter;color:#7681a0}
-.close-c u{position:absolute;inset:0;border-radius:14px;box-shadow:0 0 0 3.5px #ffb52e;opacity:0}
-.close-c .ok{position:absolute;right:-11px;top:-13px}
-.close-k{position:absolute;top:50.5px;width:46px;height:7px;border-radius:4px;background:#dbe2f0}
-.close-k i{display:block;height:100%;border-radius:4px;background:#ffb52e;transform-origin:0 50%}
-.close-k u{position:absolute;left:-9px;top:-5.5px;width:18px;height:18px;border-radius:50%;background:#ffb52e;opacity:0}
-.close-p{position:absolute;left:0;top:-3px;width:100%;height:4px;background:#ffb52e;transform-origin:0 50%;z-index:3}
-.close-s{padding:15px 20px 21px}
-.close-in .sbar{padding:12px 20px}
-.close-s small{display:block;font:600 18px/1.2 Inter;color:#7681a0;margin-bottom:14px}
-.close-s small b{color:#14214a}
-.close-s div{position:relative;height:24px}
-.close-s .close-ln{position:absolute;left:0;top:0}
-.close-w{position:absolute;display:flex;align-items:center;height:62px;padding:0 20px;border-radius:12px;background:#ffe09a;font:600 23px Inter;color:#14214a;white-space:nowrap;z-index:20}
-.close-w em{position:absolute;left:290px;font-style:normal;font-weight:500;opacity:.8}
-.close-w b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
-.close-tm{padding:22px 24px 24px}
-.close-tm b{font-size:27px;letter-spacing:-.01em}
-.close-tm small{font-size:20px;margin-top:3px}
-.close-tm div{height:58px;margin-top:18px;border-radius:12px}
-.close-tm svg{position:absolute;top:24px;width:44px;height:44px}
-.close-q{font-size:20px}
-.close-q td:last-child .pen,.close-j td:last-child .pen{right:13px}
-.close-j td{height:36px}
-.close-j .n td{border-bottom:0}
-.close-j .tot td{height:46px;font-weight:700;border-top:2px solid #14214a}
-`);
+/* Three-part close suite: the bank files go in, twelve finished files come out. Every step has a scene of its own */
+import { excel } from './ui.js';
+export default async (k) => {
+  const b = k.tempo(112), tl = k.tl, W = { w: k.D.w, h: k.D.h }, fr = (n) => Math.round(b(n) * 60) / 60, T1 = 'Six to eight hours|of copy and paste.';
+  const m = (v) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), H = (t, c = '') => ({ t, c: 'h ' + c }), R = (t, c = '') => ({ t, c: 'r ' + c }), E = (n) => Array(n).fill('');
+  const L = [['03', 'Acme Traders', 52400, 'NEFT 88120'], ['03', 'SMS alert', -59, 'CHG 0311'], ['04', 'Sunrise Logistics', -118000, 'RTGS 4471', 1], ['04', 'Unknown', 7500, 'IMPS 9902', 2], ['05', 'Lotus Stores', 31250, 'NEFT 88131'], ['05', 'Office rent', -45000, 'RTGS 4472'], ['06', 'Banyan Foods', 18640.5, 'NEFT 88140'], ['06', 'Bank charges', -236, 'CHG 0312'], ['07', 'Teak and Sons', 64000, 'NEFT 88152'], ['07', 'Courier', -1180, 'IMPS 9911'], ['08', 'Salary', -212400, 'RTGS 4480'], ['08', 'Neem Clinic', 9875, 'NEFT 88160'], ['10', 'Mango Media', 27300, 'NEFT 88171', 3], ['10', 'Electricity', -8412.75, 'BILL 2201'], ['11', 'Jasmine Tours', 15960, 'NEFT 88175'], ['11', 'Card terminal', -590, 'CHG 0313'], ['12', 'Palm Hotels', 83200, 'RTGS 4488'], ['12', 'Tax payment', -39500, 'RTGS 4490'], ['13', 'Cedar Works', 22480, 'NEFT 88190'], ['13', 'Water', -1640, 'BILL 2207'], ['14', 'Lily Fashion', 12750, 'NEFT 88196']];
+  const kind = (x) => (x[2] > 0 ? 'Receipt' : /charge|alert|terminal/i.test(x[1]) ? 'Charge' : 'Payment'), pill = (t, c) => `<span class="pill ${c}">${t}</span>`, tick = '<svg class="tick" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path d="m11 21 6.500 6.500L29.500 14"/></svg>';
 
-  /* ---------- four lines of a bank, and what each of them becomes ---------- */
-  const L = [
-    { in: ['03/11', 'NEFT', '-', 'ACME TRADERS', '52,400.00', 'CR'], out: ['3 Nov', 'Receipt', 'Acme Traders', '52,400.00'], key: 's' },
-    { in: ['03/11', 'CHG', ' ', 'SMS ALERT', '59.00', 'DR'], out: ['3 Nov', 'Bank charge', 'SMS alert', '59.00'], key: 'k' },
-    { in: ['04/11', 'RTGS', '-', 'SUNRISE LOG', '118,000.00', 'DR'], out: ['4 Nov', 'Payment', 'Sunrise Logistics', '118,000.00'], key: 's' },
-    { in: ['04/11', 'IMPS', '-', 'UNKNOWN', '7,500.00', 'CR'], out: ['4 Nov', 'Receipt', 'Unknown', '7,500.00'], key: 's' }];
-  const line = (p, i) => { const [d, t, x, n, a, s] = L[i].in; return `<div class="close-ln"><span id="${p}${i}d">${d}</span> <span id="${p}${i}k">${t}</span>${x}<span id="${p}${i}n">${n}</span>${' '.repeat(31 - t.length - n.length - a.length)}<span id="${p}${i}a">${a}</span> <span id="${p}${i}s">${s}</span></div>`; };
-  const table = (p, n) => `<table class="grid close-g"><thead><tr><th style="width:100px">Date</th><th style="width:160px">Entry</th><th>Name</th><th class="r" style="width:160px">Amount</th></tr></thead><tbody>${L.slice(0, n).map((l, i) => `<tr class="iso">${l.out.map((v, c) => `<td id="${p}${i}${c}"${c === 3 ? ' class="r"' : ''}><span class="close-v" id="${p}${i}${c}t">${v}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  const token = (p, i, c) => `#${p}${i}${['d', L[i].key, 'n', 'a'][c]}`, raw = (i, c) => k.find(token('s', i, c)).textContent, show = (q, at) => tl.set(q, { opacity: 1 }, at);
-  // a file, drawn small: lines of a statement, a table, two sides that are compared, debit and credit
-  const Y = [19, 39, 59, 79], DRAW = { lines: Y.map((y, i) => [[20, y, [108, 84, 118, 70][i]]]), table: Y.map((y, i) => [[20, y, 22], [54, y, [46, 36, 50, 40][i]], [116, y, 24]]), pair: Y.map((y) => [[20, y, 40], [72, y, 40], [128, y, 12]]), book: Y.map((y, i) => [[20, y, [44, 34, 48, 38][i]], [i % 2 ? 112 : 78, y, 28]]) };
-  const mini = (kind) => `<svg viewBox="0 0 160 108">${DRAW[kind].flat().map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="10" rx="4"${w === 12 ? ' class="d"' : ''}/>`).join('')}</svg>`;
-  const put = (q, text, at) => { const e = k.find(q), o = { v: 0 }; tl.to(o, { v: 1, duration: 0.001, onUpdate() { if (o.v) e.textContent = text; } }, at - 0.002); };
-  const snap = (x) => { const u = x ** 0.64; return u < 0.5 ? 8 * u ** 4 : 1 - (2 - 2 * u) ** 4 / 2; };
+  /* ---------- how the windows look ---------- */
+  k.css(`.xl .gt{font-size:17px}.xl .gt td{height:30px}.xl .pill{height:23px;font-size:14.500px;padding:0 11px}.pill.b{background:#d9e6ff;color:#1746a0}.xl .mono{font:500 17px/1 "DejaVu Sans Mono",monospace;letter-spacing:-.01em}.mono u{text-decoration:none;border-radius:4px;padding:3px 4px;margin:-3px -4px}.mono u.on{background:#ffe09a}.mono u.gn{background:#c8efd6}.mono u.bl{background:#d3e1ff}
+    #s_hand{background:#c9d3e2}.st{position:absolute;left:0;top:0;width:100%;height:178px;background:#fff;font:500 20px/38px "DejaVu Sans Mono",monospace;color:#243047}.st header{height:50px;background:#e4eaf4;border-bottom:1px solid #d0d9e7;font:600 20px/50px Inter;padding:0 43px;color:#33405a}.st p{display:grid;grid-template-columns:110px 240px 140px 60px;padding:3px 0 0 43px;height:40px}.st p u{text-decoration:none;justify-self:start;border-radius:5px;padding:0 6px;margin:3px -6px;line-height:33px;height:33px}.st p u:nth-child(3){justify-self:end}.st s{text-decoration:none;color:#8a94a8;padding-left:16px}.st u.on{background:#ffd66b}
+    .low{position:absolute;left:0;top:178px;width:100%;height:542px;box-shadow:0 -6px 24px rgba(20,35,70,.28)}#hb .rib,#hb .fx{display:none}#hb .gt{font-size:20px}#hb .gt td{height:36px}#hb .top b{font-size:17px}
+    .win{position:absolute;inset:0;background:#e2e9f4;color:#14203a;font-family:Inter}.win header{height:88px;background:#fff;border-bottom:1px solid #d3dce9;display:flex;align-items:center;gap:18px;padding:0 44px}.win header>svg{width:50px;height:42px}.win header b{font-size:36px;font-weight:700;letter-spacing:-.015em}.win header small{font-size:27px;color:#5a6780;font-weight:500}.win header em{margin-left:auto;font:600 28px/1 Inter;color:#5a6780;background:#e9eff8;border-radius:30px;padding:13px 26px}.win header em.ok{background:#cdeed9;color:#0f6a35}
+    .slot{position:absolute;top:118px;width:280px;height:572px;background:#f7f9fd;border-radius:20px;box-shadow:0 0 0 1.500px #d0daea,0 10px 24px -12px rgba(20,40,90,.22)}.slot .ph{position:absolute;border:3px dashed #b3c1d8;border-radius:8px}.slot b{position:absolute;left:0;right:0;top:362px;text-align:center;font-size:36px;letter-spacing:-.01em}.slot small{position:absolute;left:0;right:0;top:414px;text-align:center;font-size:28px;font-weight:500;color:#5a6780}
+    .pp{position:absolute;background:#fffaf0 url(/assets/docs.webp) 0 0/400% 100%;border-radius:3px;box-shadow:0 14px 28px -12px rgba(6,18,70,.45),0 1px 4px rgba(6,18,70,.22)}.pp.cash{background:#fffaf0;overflow:hidden;color:#101f5c;font:600 1em/1 Com}.cash h3{font:800 2.250em/1 Show;color:#0a3fd0;letter-spacing:-.02em;position:absolute;left:.667em;top:.840em}.cash h4{font:600 1.150em/1 Com;color:#5b6699;position:absolute;left:1.300em;top:3.900em}.cash p{position:absolute;left:1.500em;right:1.500em;height:2.580em;border-top:.080em solid #c5c8d8;display:flex;justify-content:space-between;align-items:center;font-size:1em}.cash p i{font-style:normal;font-size:1.120em}.cash div{position:absolute;left:0;right:0;bottom:0;height:4.300em;background:#ffb52e;display:flex;align-items:center;justify-content:space-between;padding:0 1.500em}.cash div i{font:600 1.120em/1 Com;white-space:nowrap}.cash div b{position:static;width:auto;font:800 1.800em/1 Show;letter-spacing:-.02em}
+    .tick{position:absolute;width:52px;height:52px;fill:#1f9d57;stroke:none}.tick path{fill:none;stroke:#fff;stroke-width:4.500;stroke-linecap:round;stroke-linejoin:round}.three b{position:absolute;top:524px;width:360px;text-align:center;font-size:38px;font-weight:700;letter-spacing:-.015em}
+    #oi .gt{font-size:21px}#oi .gt td{height:98px;padding:0 13px}#oi .gt #oir1 td{height:44px}#oi .pill{height:34px;border-radius:17px;font-size:19px;padding:0 15px}#jr .gt td.ok{background:#c9efd6;color:#0f6a35;font-weight:700}#jr .pr td{background:#e3edff}.toast{white-space:nowrap}`);
+  const S = [], scene = (id, html) => { const e = k.add(html, { ...W, id }); gsap.set(e, { autoAlpha: 0 }); S.push(e); return e; };
+  const show = (id, n) => S.forEach((e) => tl.set(e, { autoAlpha: e.id === id ? 1 : 0 }, Math.max(0, fr(n) - 0.002))), cut = (n, x, y, w) => k.cut([x, y, w, (w * 9) / 16], fr(n), { z: 9, pad: 0 }), upto = (c) => ((23 + 30 * c) * 16) / 9;     // a shot that ends exactly under row c
+  const pop = (q, at, o = {}) => tl.fromTo(q, { autoAlpha: 0, scale: 0.55 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: 'back.out(2.2)', ...o }, at), ink = (q, at) => tl.fromTo(q, { color: 'rgba(31,35,40,0)' }, { color: 'rgba(31,35,40,1)', duration: 0.14, ease: 'none' }, at);
 
-  /* ---------- the problem ---------- */
-  const T0 = 'Six to eight hours|of copy and paste.';
-  k.title(0, b(4), T0, { bg: 'paper', t: 'The problem', s: 'Four accounts with three files each, all filled by hand.' });
+  /* ---------- the scenes ---------- */
+  const ST = [['03/11', 'NEFT-ACME TRADERS', '52,400.00', 'CR'], ['03/11', 'CHG SMS ALERT', '59.00', 'DR'], ['04/11', 'RTGS-SUNRISE LOG', '118,000.00', 'DR']];
+  scene('s_hand', `<div class="st"><header>Bank statement, account 1</header>${ST.map((x, i) => `<p>${x.slice(0, 3).map((t, j) => `<u id="f${i}${j}">${t}</u>`).join('')}<s>${x[3]}</s></p>`).join('')}</div><div class="low">${excel('hb', { file: 'Cashbook, account 1.xlsx', tabs: ['Cashbook'], cols: [['A', 110], ['B', 250], ['C', 140], ['D', 140], ['E', 200], ['F', 200], ['G', 200]], rows: [[H('Date'), H('Name'), H('Received', 'r'), H('Paid', 'r'), ...E(3)], ...Array(12).fill(['', '', R(''), R(''), ...E(3)])] })}</div><i class="mark" id="mk"></i>`);
+  const folder = '<svg viewBox="0 0 50 42"><path d="M3 8a5 5 0 0 1 5-5h11l5 6h18a5 5 0 0 1 5 5v20a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#f2a20c"/><path d="M3 16h44v18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#ffc34d"/></svg>', win = (name, note, id, body) => `<div class="win"><header>${folder}<b>${name}</b><small>${note}</small><em id="${id}">0 files</em></header>${body}</div>`;
+  const STA = (i) => `#fffaf0 url(/docs3.png) ${i * 33.3333}% 0/400% 100%`, DOC = { journal: 1, statement: 2, reconciliation: 3 }, paper = (doc, w, x, y, id = '') => { const s = `left:${x}px;top:${y}px;width:${w}px;height:${w * 1.3}px;`; return doc === 'cashbook' ? `<div class="pp cash" ${id && `id="${id}"`} style="${s}font-size:${w / 20}px"><h3>Cashbook</h3><h4>Account 1</h4>${[['Acme Traders', '52,400.00'], ['SMS alert', '-59.00'], ['Sunrise Logistics', '-118,000.00'], ['Unknown', '7,500.00']].map((r, i) => `<p style="top:${6.7 + i * 2.58}em"><i>${r[0]}</i><i>${r[1]}</i></p>`).join('')}<div><i>21 lines</i><b>Done</b></div></div>` : `<div class="pp" ${id && `id="${id}"`} style="${s}background-position:${DOC[doc] * 33.33333}% 0"></div>`; };
+  const sx = (i) => 44 + i * 304;
+  scene('s_in', win('Intake', 'Bank files of the day', 'n_in', [21, 34, 18, 27].map((n, i) => `<div class="slot" style="left:${sx(i)}px;z-index:${9 - i}"><i class="ph" style="left:32px;top:40px;width:216px;height:281px"></i>${paper('statement', 216, 32, 40, 'in' + i).replace('% 0"', `% 0;background:${STA(i)}"`)}<b>Account ${i + 1}</b><small id="il${i}">${n} lines</small><span id="ik${i}">${tick.replace('class="tick"', 'class="tick" style="left:114px;top:474px"')}</span></div>`).join('')));
+  const raw = [[1, '03/11', 'NEFT-ACME TRADERS', '52,400.00 CR'], [1, '03/11', 'CHG SMS ALERT', '59.00 DR'], [2, '03/11', 'NEFT-CORAL STUDIO', '8,940.00 CR'], [3, '03/11', 'BILL-WATER BOARD', '1,310.00 DR'], [1, '04/11', 'RTGS-SUNRISE LOG', '118,000.00 DR'], [4, '04/11', 'NEFT-PEARL DAIRY', '26,750.00 CR'], [1, '04/11', 'IMPS-UNKNOWN', '7,500.00 CR'], [2, '05/11', 'RTGS-GARNET STEEL', '64,200.00 DR'], [1, '05/11', 'NEFT-LOTUS STORES', '31,250.00 CR'], [3, '05/11', 'CHG CARD FEE', '118.00 DR'], [4, '05/11', 'RTGS-OPAL PRINT', '14,380.00 DR'], [1, '05/11', 'RTGS-OFFICE RENT', '45,000.00 DR'], [2, '06/11', 'NEFT-TOPAZ SCHOOL', '19,600.00 CR'], [1, '06/11', 'NEFT-BANYAN FOODS', '18,640.50 CR'], [3, '06/11', 'NEFT-AMBER CAFE', '5,225.00 CR']];
+  scene('s_it', excel('it', { file: 'Intake.xlsx', tab: 'Data', name: 'A2', fx: '1', stat: '100 lines from 4 files', tabs: ['Intake'], cols: [['A', 124], ['B', 470], ['C', 162], ['D', 162], ['E', 162], ['F', 162]], rows: [[H('Account'), H('Line from the bank'), ...E(4)], ...raw.map((x) => ['Account ' + x[0], `<span class="mono"><u class="d">${x[1]}</u> <u class="w">${x[2]}</u> <u class="a">${x[3]}</u></span>`, ...E(4)])] }));
+  scene('s_cb', excel('cb', { file: 'Cashbook, account 1.xlsx', tab: 'Data', name: 'A2', stat: '21 lines', tabs: ['Cashbook', 'Intake'], cols: [['A', 78], ['B', 108], ['C', 172], ['D', 118], ['E', 112], ['F', 112], ['G', 182], ['H', 182], ['I', 182]], rows: [[H('Date'), H('Entry'), H('Name'), H('Reference'), H('Received', 'r'), H('Paid', 'r'), ...E(3)], ...L.map((x) => [`${x[0]} Nov`, pill(kind(x), { Receipt: 'g', Payment: 'b', Charge: 'a' }[kind(x)]), x[1], x[3], R(x[2] > 0 ? m(x[2]) : ''), R(x[2] < 0 ? m(x[2]) : ''), ...E(3)])] }));
+  scene('s_rc', excel('rc', { file: 'Reconciliation, account 1.xlsx', tab: 'Data', name: 'D2', fx: '=B2=C2', stat: '18 matched, 3 open', tabs: ['Reconciliation', 'Open items'], cols: [['A', 174], ['B', 122], ['C', 122], ['D', 176], ['E', 160], ['F', 164], ['G', 164], ['H', 164]], rows: [[H('Name'), H('Bank', 'r'), H('Ledger', 'r'), H('State'), ...E(4)], ...L.map((x) => [x[1], R(m(x[2])), R(x[4] ? '' : m(x[2])), pill(['Matched', 'Open, no invoice', 'Open, no name', 'Open, not booked'][x[4] || 0], x[4] ? 'a' : 'g'), ...E(4)]), ...Array(18).fill(E(8))] }));
+  const OI = [['Sunrise Logistics', 118000, 'No invoice yet', 'Payables'], ['Unknown', 7500, 'Sender unknown', 'Receivables'], ['Mango Media', 27300, 'Not booked yet', 'Receivables']];
+  scene('s_oi', excel('oi', { file: 'Reconciliation, account 1.xlsx', tab: 'Data', name: 'D2', tabs: ['Reconciliation', 'Open items'], on: 1, cols: [['A', 214], ['B', 146], ['C', 208], ['D', 176], ['E', 166], ['F', 166], ['G', 166]], rows: [[H('Open item'), H('Amount', 'r'), H('Reason'), H('Goes to'), ...E(3)], ...OI.map((x) => [x[0], R(m(x[1]), 'b'), pill(x[2], 'a'), pill(x[3], 'b'), ...E(3)]), ...Array(6).fill(E(7))] }));
+  const fee = L.filter((x) => !x[4]).slice(0, 11), total = fee.reduce((s, x) => s + Math.abs(x[2]), 0), side = { 0: [{ t: 'Total debit' }, R('', 'b')], 1: [{ t: 'Total credit' }, R('', 'b')], 2: [{ t: 'Difference' }, R('', 'b')] };
+  scene('s_jr', excel('jr', { file: 'Journals, account 1.xlsx', tab: 'Data', name: 'A2', fx: '40', stat: '22 lines, balanced', tabs: ['Journals'], cols: [['A', 60], ['B', 104], ['C', 190], ['D', 120], ['E', 120], ['F', 122], ['G', 66], ['H', 168], ['I', 150], ['J', 146]], rows: [[H('PK', 'c'), H('Account'), H('Text'), H('Debit', 'r'), H('Credit', 'r'), H('Reference'), '', { t: 'Check', c: 'h', span: 2 }, ''], ...fee.flatMap((x) => { const a = m(x[2]), inn = x[2] > 0; return [[{ t: '40', c: 'c' }, inn ? '113100' : '640110', x[1], R(a), R(''), x[3]], [{ t: '50', c: 'c' }, inn ? '140000' : '113100', x[1], R(''), R(a), x[3]]]; }).map((r, i) => [...r, '', ...(side[i] || E(2)), ''])] }));
+  const A1 = [['cashbook', 'Cashbook'], ['reconciliation', 'Reconciliation'], ['journal', 'Journals']];
+  scene('s_a1', win('Account 1', 'Finished files', 'n_a1', `<div class="three">${A1.map(([d, t], i) => `${paper(d, 280, 90 + i * 410, 128, 'a1' + i)}<b id="al${i}" style="left:${50 + i * 410}px">${t}</b><span id="ak${i}">${tick.replace('class="tick"', `class="tick" style="left:${204 + i * 410}px;top:596px"`)}</span>`).join('')}</div>`));
+  scene('s_out', win('Finished', 'All four accounts', 'n_out', [0, 1, 2, 3].map((i) => `<div class="slot" style="left:${sx(i)}px">${A1.map(([d], j) => paper(d, 158, 14 + j * 47, [84, 58, 84][j], `o${i}${j}`)).join('')}<b>Account ${i + 1}</b><small id="ol${i}">3 files</small><span id="ok${i}">${tick.replace('class="tick"', 'class="tick" style="left:114px;top:474px"')}</span></div>`).join('')));
 
-  // one line of the bank, carried over value by value
-  k.shot('hand', 'paper'); k.win('st', { y: 79, w: W0, title: 'Bank statement', html: [0, 1, 2].map((i) => `<div class="close-r">${line('s', i)}</div>`).join('') }); k.win('cb', { y: 293, w: W0, title: 'Cashbook', kind: 'sheet', html: table('c', 3) });
-  const cur = document.querySelector('.cursor'), tip = k.el('close-tip'); cur.insertBefore(tip, cur.lastChild);
-  k.cut('hand', b(4)); k.put('#cb', b(4), { dx: 170, dy: 60 }); k.hand(b(4) + 0.05);
-  [[5, 6], [6.5, 7], [7.5, 8], [8.5, 9]].forEach(([pick, drop], c) => {
-    const from = token('s', 0, c), to = `#c0${c}t`, r = k.rect(to), o = { v: 0 };
-    k.click(from, b(pick), { d: c ? 0.21 : 0.42, dy: 6 }); k.pen(from, b(pick), { cls: 'blue', d: 0.14, quiet: true });
-    tl.to(o, { v: 1, duration: 0.001, onUpdate() { if (o.v) tip.textContent = raw(0, c); } }, b(pick)).fromTo(tip, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.12, ease: 'power2.out', immediateRender: false }, b(pick) + 0.01).set(tip, { opacity: 0 }, b(drop));
-    k.go([r.x - 36, r.y + r.h / 2 - 53, 0, 0], b(drop), { d: b(drop - pick) - 0.05 }); show(to, b(drop)); k.glow(`#c0${c}`, b(drop) - 0.03, b(drop) + 0.16); k.hear('land', b(drop));
+  /* ---------- the problem, and the work by hand ---------- */
+  k.title(0, b(2.5), T1, { first: true, t: 'The problem', s: 'I copied every bank line into the cashbook, field by field.' });
+  show('s_hand', 0); cut(2.2, 0, 1.5, 680); k.put('#f00', 0, { dx: 90, dy: 64 }); k.hand(b(2.5));
+  [['f00', 'A2', '03 Nov'], ['f01', 'B2', 'Acme Traders'], ['f02', 'C2', '52,400.00'], ['f10', 'A3', '03 Nov'], ['f11', 'B3', 'SMS alert']].forEach(([f, c, v], i) => {
+    const t1 = b(3 + i), t2 = b(3.5 + i), a = k.rect('#hb_' + c); k.click('#' + f, t1, { d: 0.19, dx: i % 3 === 2 ? 20 : 26, dy: 9, bow: 0.04 }); k.cls('#' + f, 'on', t1); k.cls('#' + f, 'on', t2 + 0.1, false);
+    k.click('#hb_' + c, t2, { d: 0.19, dx: 14, dy: 10, bow: 0.04 }); tl.set('#mk', { left: a.x - 1, top: a.y - 1, width: a.w + 1, height: a.h + 1, autoAlpha: 1 }, t2); k.set('#hb_' + c, v, t2 + 0.05); k.hear('keys', t2 + 0.05, { n: 2, d: 0.05 });
   });
-  k.click(token('s', 1, 0), b(9.5), { d: 0.21, dy: 6 }); k.pen(token('s', 1, 0), b(9.5), { cls: 'blue', d: 0.14, quiet: true }); k.hand(b(10) - 0.02, false);
+  gsap.set('#mk', { autoAlpha: 0 });
 
-  // twelve files stand like the hours of a clock and light up one after the other
-  k.shot('day', 'paper'); const R = 210, TW = 82, TH = 55.4, beats = [10.5, 11, 11.5, 12, 12.25, 12.5, 12.75, 13, 13.25, 13.5, 13.75, 14];
-  const dial = beats.map((_, i) => { const a = ((i + 1) * Math.PI) / 6; return k.add(mini(['lines', 'table', 'pair'][i % 3]), { x: 480 + R * Math.sin(a) - TW / 2, y: 300 - R * Math.cos(a) - TH / 2, w: TW, h: TH, cls: 'close-t' }); });
-  k.add('<small>Twelve files by hand</small><b id="hrs">0 h</b>', { w: 320, cls: 'meter close-h' });
-  k.cut('day', b(10)); beats.forEach((n, i) => {
-    const e = dial[i], at = b(n); tl.to(e, { backgroundColor: '#ffb52e', duration: 0.09 }, at).to(e.querySelectorAll('rect'), { fill: '#fff', duration: 0.09 }, at).fromTo(e, { scale: 1.22 }, { scale: 1, duration: 0.42, ease: 'power3.out', immediateRender: false }, at);
-    put('#hrs', i === 11 ? '6 to 8 h' : Math.round(((i + 1) * 8) / 12) + ' h', at); k.hear('row', at, { i, of: 12 });
-  });
-  tl.fromTo('#hrs', { scale: 1.09 }, { scale: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, b(14)); k.hear('wrong', b(14));
+  /* ---------- 1: the bank files go in ---------- */
+  k.tool(b(8)); k.say(b(8), 1, 'Drop in the statements', 'I drop the bank files of all four accounts into one folder.');
+  show('s_in', 8); cut(8, 0, 0, 1280); const bez = (p) => { let lo = 0, hi = 1, u = p; const f = (a, c, s) => 3 * a * s * (1 - s) ** 2 + 3 * c * s * s * (1 - s) + s ** 3; if (p <= 0 || p >= 1) return p <= 0 ? 0 : 1; for (let i = 0; i < 26; i++) { if (f(0.45, 0.12, u) < p) lo = u; else hi = u; u = (lo + hi) / 2; } return f(0, 1, u); };
+  const files = (id, n, at, all) => { k.set('#' + id, n === 1 ? '1 file' : n + ' files', at); if (n === all) k.cls('#' + id, 'ok', at); }, c0 = [sx(0) + 140, 299];
+  gsap.set(['#in1', '#in2', '#in3', '#il0', '#il1', '#il2', '#il3', '#ik0', '#ik1', '#ik2', '#ik3'], { autoAlpha: 0 });
+  k.put([c0[0] + 520, c0[1] + 230, 2, 2], b(8)); k.go([c0[0] + 60, c0[1] + 70, 2, 2], b(9.2), { d: 0.56, bow: 0 }); tl.fromTo('#in0', { x: 460, y: 160, rotation: 7 }, { x: 0, y: 0, rotation: 0, duration: 0.56, ease: bez }, b(9.2) - 0.56);
+  const landed = (i, at) => { tl.set('#il' + i, { autoAlpha: 1 }, at); pop('#ik' + i, at + 0.06, { transformOrigin: '140px 500px' }); files('n_in', i + 1, at, 4); }; landed(0, b(9.25)); k.hear('land', b(9.25), { i: 0 }); k.go([c0[0] + 150, c0[1] + 330, 2, 2], b(11), { d: 0.7 }); k.hand(b(10.9), false);
+  [[1, 0.34, 5], [2, 0.56, -6], [3, 0.76, 6]].forEach(([i, x, turn], j) => { const at = b(10) + j * 0.3, end = at + 0.85; k.sheet('statement', at, { dir: 'in', x, p: [(sx(i) + 140) / 1280, (118 + 40 + 140.4) / 720], small: (216 * 1.5) / 384, turn, pic: STA(i) }); tl.fromTo('#in' + i, { autoAlpha: 0, rotation: -turn * 1.4 }, { autoAlpha: 1, duration: 0.09, ease: 'none', immediateRender: false }, end - 0.1).to('#in' + i, { rotation: 0, duration: 0.34, ease: 'back.out(2)' }, end); landed(i, end); });
+  k.hear('right', b(13.4));
+  // one sheet holds all lines, just as the banks wrote them
+  show('s_it', 14.4); cut(14.4, 0, 0, 1280); raw.forEach((_, i) => { const at = b(14.6) + i * 0.06; ink(k.all(`#itr${i + 2} td`), at); if (i % 2 === 0) k.hear('row', at, { i: i / 2, of: 8 }); });
+  cut(16.6, 0, 179, upto(11)); [['.d', 'on', 17], ['.w', 'bl', 17.7], ['.a', 'gn', 18.4]].forEach(([c, n, at]) => { k.all('#it ' + c).forEach((e, j) => k.cls(e, n, b(at) + j * 0.022)); k.hear('pen', b(at)); });
 
-  /* ---------- the chain ---------- */
-  const NAMES = ['Intake', 'Cashbook', 'Reconciliation', 'Journals'], KIND = ['lines', 'table', 'pair', 'book'];
-  k.shot('chain'); k.add(NAMES.map((n, i) => (i ? `<div class="close-k" style="left:${i * 220 - 53}px"><i id="l${i}"></i><u id="p${i}"></u></div>` : '') + `<div class="close-c" style="left:${i * 220}px"><div class="close-t" id="t${i}">${mini(KIND[i])}<u></u><span class="ok" id="ok${i}"><svg viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 8"/></svg></span></div><b id="n${i}">${n}</b></div>`).join(''), { w: 820, h: 150, id: 'chain' });
-  gsap.set('#chain', { autoAlpha: 0, transformOrigin: '0 0' }); gsap.set(k.all('#chain .ok'), { scale: 0 }); gsap.set(k.all('#chain .close-k i'), { scaleX: 0 });
-  // the refresh runs along link i and reaches file i, a finished file gets its tick
-  const run = (i, at, d = b(0.5)) => tl.fromTo('#l' + i, { scaleX: 0 }, { scaleX: 1, duration: d, ease: 'power1.inOut', immediateRender: false }, at).fromTo('#p' + i, { x: 0, opacity: 1 }, { x: 46, duration: d, ease: 'power1.inOut', immediateRender: false }, at).set('#p' + i, { opacity: 0 }, at + d + 0.01);
-  const light = (i, at, sound = 'pop') => { tl.to(`#t${i} u`, { opacity: 1, duration: 0.1 }, at).to(k.all(`#t${i} rect:not(.d)`), { fill: '#0a3fd0', duration: 0.14, stagger: 0.012 }, at).to('#n' + i, { color: '#0b2064', duration: 0.12 }, at).fromTo('#t' + i, { scale: 1.1 }, { scale: 1, duration: 0.42, ease: 'power3.out', immediateRender: false }, at); if (sound) k.hear(sound, at); };
-  const done = (i, at, sound = 'right') => { tl.to(`#t${i} u`, { opacity: 0, duration: 0.15 }, at).to('#ok' + i, { scale: 1, duration: 0.42, ease: 'back.out(2.2)' }, at); if (sound) k.hear(sound, at); };
-  // the window of step i grows out of its file, or folds back into it, while the chain opens up around it
-  const dive = (ids, i, at, { d = 0.55, up = false } = {}) => {
-    const t = k.rect('#t' + i), A = k.rect(ids), C = k.rect('#chain'), s = t.w / A.w, ease = snap, cy = t.y + t.h / 2, ay = A.y + A.h / 2, near = { x: A.x - C.x - (t.x - C.x) / s, y: ay - C.y - (cy - C.y) / s, scale: 1 / s }, far = { x: 0, y: 0, scale: 1 };
-    [].concat(ids).forEach((q) => {
-      const r = k.rect(q), small = { x: t.x + (r.x - A.x) * s - r.x, y: cy + (r.y - ay) * s - r.y, scale: s, transformOrigin: '0 0' };
-      if (up) tl.to(q, { ...small, duration: d, ease }, at).to(q, { autoAlpha: 0, duration: 0.14 }, at + d - 0.16);
-      else tl.fromTo(q, small, { x: 0, y: 0, scale: 1, duration: d, ease }, at).fromTo(q, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1, ease: 'none' }, at + 0.06);
-    });
-    if (!up) tl.to(`#t${i} svg`, { autoAlpha: 0, duration: 0.1 }, at).set(`#t${i} svg`, { autoAlpha: 1 }, at + d + 0.1); if (up) tl.set('#chain', near, at - 0.01).to('#chain', { ...far, duration: d, ease }, at).to('#chain', { autoAlpha: 1, duration: d * 0.6 }, at + d * 0.25); else tl.to('#chain', { ...near, duration: d, ease }, at).to('#chain', { autoAlpha: 0, duration: d * 0.42, ease: 'none' }, at + 0.02);
-  };
-  const dots = (at, on = true) => k.all('#t2 .d').forEach((e, i) => tl.set(e, { fill: on ? (i < 2 ? '#1f9d5b' : '#ffb52e') : '#dbe2f0' }, at));
-  const back = (at, ids) => { tl.set(ids, { autoAlpha: 0 }, at).set('#chain', { x: 0, y: 0, scale: 1, autoAlpha: 1 }, at); };
+  /* ---------- 2: one click fills the cashbook ---------- */
+  k.title(b(19.4), b(21.8), 'One click fills|the cashbook.', { n: 2, t: 'One click, full cashbook', s: 'Each line becomes a receipt, a payment or a charge.' });
+  show('s_cb', 20.3); cut(20.3, 0, 0, 1280); const cells = L.map((_, i) => k.all(`#cbr${i + 2} td`)); cells.forEach((c) => gsap.set(c, { color: 'transparent' })); gsap.set('#cb .pill', { autoAlpha: 0 });
+  k.put([640, 420, 2, 2], b(20.3)); k.hand(b(21.8)); k.go([330, 180, 2, 2], b(22.8), { d: 0.5 }); cut(22.8, 0, 28, 528); k.click('#refresh', b(24), { d: 0.52, dx: 22, dy: -8 }); k.cls('#cb #refresh', 'on', b(24)); tl.to('#cb #refresh svg', { rotation: 540, transformOrigin: '50% 50%', duration: b(3), ease: 'power1.inOut' }, b(24));
+  cut(24.8, 0, 179, upto(13)); k.hand(b(24.75), false);
+  cells.forEach((c, i) => { const at = b(25) + i * 0.075; tl.fromTo(`#cbr${i + 2}`, { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.34, ease: 'power3.out', immediateRender: false }, at).set(c, { clearProps: 'color' }, at); if (i % 2 === 0 && i < 16) k.hear('row', at, { i: i / 2, of: 8 }); });
+  cut(28.4, 0, 179, upto(9)); k.all('#cb .pill').forEach((p, i) => { const at = b(28.8) + Math.min(i, 8) * b(0.4); pop(p, at); if (i < 8) k.hear('land', at, { i }); });
 
-  /* ---------- 1 the statement ---------- */
-  k.title(b(16), b(18), 'The statement goes in', { n: 1, s: 'Paste the bank’s lines and press refresh once.' }); k.on('chain');
-  k.win('in', { w: W0, title: 'Close.xlsx, intake', kind: 'sheet', html: `<i class="close-p" id="pr"></i><div class="sbar"><span>Bank lines&nbsp; <b id="nl">0</b></span><span class="key" id="ref">Refresh all</span></div>${L.map((_, i) => `<div class="close-r" id="i${i}">${line('i', i)}</div>`).join('')}` });
-  k.find('#in').classList.add('close-in'); k.cut('#in', b(18), { z: 1.3 }); k.rows('#in .close-ln', b(18.5), { stagger: b(0.5), y: -16 }); [1, 2, 3, 4].forEach((n) => put('#nl', String(n), b(18 + n / 2)));
-  k.put('#in', b(20), { dx: 170, dy: 205 }); k.hand(b(20) + 0.04); k.click('#ref', b(21), { d: 0.42, dx: 12, dy: 8 }); k.press('#ref', b(21)); tl.fromTo('#pr', { scaleX: 0 }, { scaleX: 1, duration: b(0.75), ease: 'power1.inOut' }, b(21.25)); k.hear('count', b(21.25), { d: b(0.75) }); k.hand(b(21.8), false);
-  dive('#in', 0, b(22), { up: true }); k.push('chain', b(22)); light(0, b(23)); done(0, b(23.5)); run(1, b(23.5));
+  /* ---------- 3: it reconciles itself ---------- */
+  k.title(b(33.4), b(35.7), 'It reconciles|itself.', { n: 3, t: 'It reconciles itself', s: 'Every bank line is checked against the ledger.' });
+  show('s_rc', 34.3); cut(34.3, 0, 0, 1280); const P = k.all('#rc .pill'); gsap.set(P, { autoAlpha: 0 });
+  cut(36.8, 0, 179, upto(11)); let at = 37.2; P.forEach((p, i) => { const t = b(at), row = '#rcr' + (i + 2); if (i < 10) { k.cls(row, 'sel', t); k.cls(row, 'sel', t + b(i < 4 ? 0.78 : 0.3), false); } pop(p, t + (i < 4 ? 0.16 : 0.04)); if (i < 10) k.hear(L[i][4] ? 'pen' : 'land', t + (i < 4 ? 0.16 : 0.04), { i }); at += i < 4 ? 0.82 : i < 9 ? 0.3 : 0.05; });
+  cut(42.4, 0, 179, upto(14)); const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = '18 matched, 3 open'; Object.assign(toast.style, { left: '244px', top: '528px', fontSize: '28px', padding: '17px 30px', borderRadius: '12px' }); k.find('#s_rc').append(toast); tl.fromTo(toast, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'expo.out' }, b(43)); k.hear('right', b(43)); tl.to(toast, { autoAlpha: 0, duration: 0.15 }, b(45.2));
 
-  /* ---------- 2 the cashbook ---------- */
-  k.title(b(24), b(26), 'It fills the cashbook', { n: 2, s: 'Each line becomes a date, a kind of entry, a name and an amount.' }); k.on('chain');
-  k.add(`<small>Bank line <b id="bl">1</b> of 4</small><div>${L.map((_, i) => line('b', i)).join('')}</div>`, { y: 106, w: W0, cls: 'card close-s', id: 'sl' }); k.win('cq', { y: 218, w: W0, title: 'Cashbook', kind: 'sheet', html: table('q', 4) });
-  k.cut('chain', b(26)); light(1, b(26.5)); dive(['#sl', '#cq'], 1, b(27)); k.push(['#sl', '#cq'], b(27), { z: 1.3, pad: 34 });
-  const lines = k.all('#sl .close-ln'), read = [[28.5, 0.5], [30.75, 0.25], [31.75, 0.25], [32.75, 0.25]]; gsap.set(lines.slice(1), { opacity: 0 });
-  read.forEach(([n, step], i) => {
-    if (i) { const at = b(n - 0.55); tl.to(lines[i - 1], { opacity: 0, x: -26, duration: 0.09 }, at - 0.04).fromTo(lines[i], { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.13, ease: 'power2.out', immediateRender: false }, at); put('#bl', String(i + 1), at); }
-    [0, 1, 2, 3].forEach((c) => { const at = b(n + c * step), d = i ? 0.21 : 0.34, to = `#q${i}${c}t`, r = k.rect(to), a = k.rect(token('b', i, c)), w = r.w + 26, x = Math.min(a.x + a.w / 2 - w / 2, k.rect('#sl').x + W0 - w - 10); k.pen(token('b', i, c), at - d - 0.02, { d: 0.12, quiet: true }); k.fly([x - 2, a.y, w, a.h], [r.x - 15, r.y, r.w, r.h], L[i].out[c], at, { d, keep: false }); show(to, at + 0.01); });
-  });
+  /* ---------- 4: what matches leaves, three lines stay ---------- */
+  k.say(b(45.2), 4, 'Open items stay in sight', 'Three lines are left. Each goes to the team that owns it.');
+  const gone = L.map((x, i) => (x[4] ? 0 : k.find('#rcr' + (i + 2)))).filter(Boolean), inner = gone.flatMap((e) => [...e.children]);
+  tl.to(gone, { opacity: 0, duration: 0.25 }, b(45.4)).to(inner, { height: 0, paddingTop: 0, paddingBottom: 0, lineHeight: 0, fontSize: 0, borderBottomWidth: 0, duration: 0.5, ease: 'power3.inOut' }, b(45.7)).set(gone.flatMap((e) => [...e.querySelectorAll('.pill')]), { display: 'none' }, b(45.7)).set(gone, { display: 'none' }, b(45.7) + 0.5); k.hear('slide', b(45.7)); k.hear('move', b(45.7), { d: 0.55, up: false });
+  const rest = [4, 5, 14].flatMap((n) => k.all(`#rcr${n} td`)); tl.to(rest, { height: 58, duration: 0.45, ease: 'power3.inOut' }, b(46.5)); [4, 5, 14].forEach((n, i) => { k.cls('#rcr' + n, 'bad', b(47.1) + i * b(0.3)); k.hear('pen', b(47.1) + i * b(0.3)); });
+  show('s_oi', 48.6); cut(48.6, 0, 179, 778); gsap.set('#oi .pill', { autoAlpha: 0 }); [2, 3, 4].forEach((n, i) => { [['C', 49], ['D', 51.2]].forEach(([c, t]) => { const x = b(t + i * 0.62); pop(`#oi_${c}${n} .pill`, x); k.hear('land', x, { i: i + (c === 'D' ? 3 : 0) }); }); });
 
-  /* ---------- 3 the reconciliation ---------- */
-  k.title(b(34), b(36), 'It reconciles itself', { n: 3, s: 'Against the ledger, two lines match and two stay open.' }); k.on('chain'); back(b(35), ['#sl', '#cq']);
-  const STATE = ['Matched', 'Matched', 'Open, no invoice', 'Open, no name'];
-  k.win('rc', { w: 690, title: 'Reconciliation', kind: 'sheet', html: `<table class="grid close-g close-q"><thead><tr><th>Name</th><th class="r" style="width:142px">Bank</th><th class="r" style="width:142px">Ledger</th><th style="width:200px">State</th></tr></thead><tbody>${L.map((l, i) => `<tr class="iso" id="r${i}"><td>${l.out[2]}</td><td class="r" id="r${i}b">${l.out[3]}</td><td class="r" id="r${i}c"><span id="r${i}v">${i < 2 ? l.out[3] : ''}</span></td><td id="r${i}s"><span id="r${i}t" class="close-v">${STATE[i]}</span></td></tr>`).join('')}</tbody></table>` });
-  k.cut('chain', b(36)); done(1, b(36.25), ''); run(2, b(36.25)); light(2, b(36.75)); dive('#rc', 2, b(37)); k.push('#rc', b(37), { z: 1.3 });
-  tl.fromTo(L.map((_, i) => `#r${i}v`), { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.32, stagger: 0.06, ease: 'power3.out' }, b(37.75));
-  [38.75, 39.5, 40.25, 40.75].forEach((n, i) => { if (i < 2) ['b', 'c'].forEach((c, j) => k.pen(`#r${i}${c}`, b(n - 0.25) + j * 0.05, { cls: 'green', d: 0.2, quiet: true })); show(`#r${i}t`, b(n) + 0.03); k.pen(`#r${i}s`, b(n), { cls: i < 2 ? 'green' : '', quiet: true }); k.hear(i < 2 ? 'right' : 'land', b(n)); }); tl.to(['#r0', '#r1'], { opacity: 0.36, duration: 0.3 }, b(41.25));
+  k.sheet('reconciliation', b(54.2), { x: 0.3, p: [0.42, 0.84], small: 0.5, turn: -6 });
 
-  /* ---------- 4 the open items ---------- */
-  k.title(b(42), b(44), 'Open items find an owner', { n: 4, s: 'Each team gets its own list, and nobody has to write it.' }); k.shot('own');
-  const face = (x, c) => `<svg viewBox="0 0 44 44" style="right:${x}px"><circle cx="22" cy="22" r="22" fill="#fff"/><circle cx="22" cy="22" r="19.500" fill="${c}"/><circle cx="22" cy="17.500" r="6.500" fill="#fff"/><path d="M10.500 34.500a11.500 10 0 0 1 23 0z" fill="#fff"/></svg>`;
-  [['pay', 'Payables', 'Finds the missing invoice', 60, '#0b2064', '#0a3fd0'], ['rec', 'Receivables', 'Finds out who paid', 500, '#0a3fd0', '#8b97b5']].forEach(([id, name, job, x, c, d]) => k.add(`<b>${name}</b><small>${job}</small><div id="${id}s"></div>${face(52, d)}${face(22, c)}`, { x, y: 299, w: 400, cls: 'card team close-tm', id }));
-  const open = [[2, 'no invoice', 'pay'], [3, 'no name', 'rec']].map(([i, why, id], j) => ({ id, e: k.add(`<span>${L[i].out[2]}</span><em>${why}</em><b>${L[i].out[3]}</b>`, { y: 119 + j * 78, w: 600, cls: 'close-w' }) }));
-  k.cut('own', b(44)); tl.fromTo(open.map((o) => o.e), { y: 111 }, { y: 0, duration: 0.55, ease: snap }, b(44.75)); k.open(['#pay', '#rec'], b(45), { y: 60, s: 1, d: 0.6, stagger: b(0.25) });
-  open.forEach(({ e, id }, j) => {                                              // the second row and the cards meet half way, so the picture ends in the middle
-    const at = b(47 + j), d = 0.5, r = k.rect(e), to = k.rect(`#${id}s`), lift = '0 18px 30px -12px rgba(16,34,96,.45)', flat = '0 0 0 0 rgba(16,34,96,0)'; e.style.zIndex = 24 - j;
-    tl.to(e, { x: to.x - r.x, duration: d, ease: 'power2.inOut' }, at - d).to(e, { y: to.y - r.y - 90 * j, width: to.w, height: to.h, fontSize: 21, duration: d, ease: 'power3.inOut' }, at - d).to(e.children[1], { opacity: 0, duration: 0.16 }, at - d + 0.02).fromTo(e, { boxShadow: flat }, { boxShadow: lift, duration: 0.16 }, at - d).to(e, { boxShadow: flat, duration: 0.16 }, at - 0.14);
-    k.hear('land', at); tl.set(`#${id}s`, { boxShadow: 'none' }, at); const t = k.tick('#' + id, at + b(0.75), { dx: -10, dy: 5 }), up = { y: '-=90', duration: d + 0.04, ease: 'power3.inOut' }; tl.fromTo(k.all(`#${id} svg`), { y: 0 }, { y: -8, duration: 0.12, stagger: 0.05, yoyo: true, repeat: 1, ease: 'power2.out' }, at + 0.02).to('#' + id, up, b(47)); if (j) gsap.set(t, { y: -90 }); else tl.to([e, t], up, b(47));
-  });
+  /* ---------- 5: it writes the journals ---------- */
+  k.title(b(55), b(57.3), 'Then it writes|the journals.', { n: 5, t: 'It writes the journals', s: 'Debit and credit for every matched line, ready to upload.' });
+  show('s_jr', 55.9); cut(55.9, 0, 0, 1280); const jr = fee.flatMap((_, i) => [i * 2 + 2, i * 2 + 3]).map((n) => ['A', 'B', 'C', 'D', 'E', 'F'].map((c) => k.find(`#jr_${c}${n}`))); jr.forEach((c, i) => { const x = b(57.5) + i * 0.075; ink(c, x); if (i % 2 === 0 && i < 16) k.hear('row', x, { i: i / 2, of: 8 }); });
+  cut(59.6, 0, 179, upto(11)); [0, 1, 2, 3, 4].forEach((i) => { const x = b(60.2 + i * 1.05), q = ['A', 'B', 'C', 'D', 'E', 'F'].flatMap((c) => [`#jr_${c}${i * 2 + 2}`, `#jr_${c}${i * 2 + 3}`]).map((s) => k.find(s)); q.forEach((e) => { tl.set(e, { backgroundColor: '#dfeaff' }, x + (/2|4|6|8|0/.test(e.id.slice(-1)) ? 0 : 0.14)).set(e, { clearProps: 'backgroundColor' }, x + b(1.02)); }); k.hear('land', x, { i: i * 2 }); k.hear('land', x + 0.14, { i: i * 2 + 1 }); });
 
-  /* ---------- 5 the journals ---------- */
-  k.title(b(50), b(52), 'It writes the journals', { n: 5, s: 'The entries are ready to upload, and both sides are equal.' }); k.on('chain'); back(b(51), '#rc'); dots(b(51));
-  const J = [['Bank', '52,400.00', ''], ['Acme Traders', '', '52,400.00'], ['Bank charges', '59.00', ''], ['Bank', '', '59.00'], ['Sunrise Logistics', '118,000.00', ''], ['Bank', '', '118,000.00'], ['Bank', '7,500.00', ''], ['Suspense', '', '7,500.00']], money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  k.win('jv', { w: 600, title: 'Journals', kind: 'sheet', html: `<table class="grid close-g close-j"><thead><tr><th>Account</th><th class="r" style="width:170px">Debit</th><th class="r" style="width:176px">Credit</th></tr></thead><tbody>${J.map((r, i) => `<tr class="iso${i % 2 ? '' : ' n'}" id="j${i}"><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join('')}<tr class="iso tot" id="jt"><td>Total</td><td class="r" id="jd"><span id="jdt">0.00</span></td><td class="r" id="jc"><span id="jct">0.00</span></td></tr></tbody></table>` });
-  k.cut('chain', b(52)); done(2, b(52.25), ''); run(3, b(52.25)); light(3, b(52.75)); dive('#jv', 3, b(53)); k.push('#jv', b(53), { z: 1.3, pad: 24 });
-  J.forEach((_, i) => { tl.fromTo('#j' + i, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power3.out' }, b(54 + Math.floor(i / 2) * 0.5) + (i % 2) * 0.06); if (!(i % 2)) k.hear('row', b(54 + i * 0.25), { i, of: 8 }); });
-  k.count('#jdt', 0, 177959, b(55.75), { d: b(1.25), f: money }); k.count('#jct', 0, 177959, b(55.75), { d: b(1.25), f: money, quiet: true }); k.pen('#jd', b(57), { cls: 'green', quiet: true }); k.pen('#jc', b(57), { cls: 'green', quiet: true }); const eq = k.tick('#jc', b(57), { dx: 2, dy: 2 });
-  // the whole chain once more, in one sweep: four files, one refresh
-  const C = b(58) - 0.004; back(C, ['#jv', eq]); dots(C, false); tl.set(k.all('#chain rect:not(.d)'), { fill: '#dbe2f0' }, C).set(k.all('#chain .ok'), { scale: 0 }, C).set(k.all('#chain .close-k i'), { scaleX: 0 }, C).set(k.all('#chain .close-c>b'), { color: '#7681a0' }, C).set(k.all('#chain .close-t u'), { opacity: 0 }, C);
-  k.cut('chain', b(58)); [0, 1, 2, 3].forEach((i) => { const at = b(58.25 + i * 0.25); light(i, at, ''); done(i, at + 0.05, ''); if (i === 2) dots(at + 0.1); if (i < 3) run(i + 1, at, b(0.25)); k.hear(i < 3 ? 'row' : 'right', at, { i: i + 1, of: 4 }); });
+  /* ---------- 6: debit equals credit ---------- */
+  k.say(b(66), 6, 'Debit equals credit', 'Both totals agree, so the difference is zero.');
+  const box = ['H2', 'I2', 'H3', 'I3', 'H4', 'I4'].map((c) => k.find('#jr_' + c)); gsap.set(box, { color: 'rgba(31,35,40,0)' }); cut(66, 34 + 716 + 66 - 21, 179, upto(6)); const two = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  ink([box[0], box[1]], b(66) - 0.1); k.count('#jr_I2', 0, total, b(66.3), { d: b(2), f: two }); ink([box[2], box[3]], b(66.8)); k.count('#jr_I3', 0, total, b(67), { d: b(2), f: two, quiet: true }); ink([box[4]], b(69)); k.set('#jr_I4', '0.00', b(69.4)); ink([box[5]], b(69.4) - 0.05); ['H4', 'I4'].forEach((c) => k.cls('#jr_' + c, 'ok', b(69.4))); k.hear('right', b(69.4));
+  k.sheet('journal', b(72.3), { x: 0.62, p: [0.5, 0.86], small: 0.5, turn: 6 });
 
-  /* ---------- the result ---------- */
-  k.shot('end', 'ink'); k.say(b(60), { t: 'The result', s: 'Six to eight hours became less than thirty minutes.' }); k.cut('end', b(60));
-  const e = k.add(`<div>${['6 to 8 hours,', 'now under 30 minutes.'].map((l) => `<span class="l">${l.split(' ').map((w) => `<span class="w">${w}</span>`).join(' ')}</span>`).join('')}</div>`, { x: 90, y: 66, cls: 'title inv has' }); e.style.fontSize = '64px';
-  tl.fromTo(e.querySelectorAll('.w'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.42, stagger: 0.075, ease: 'power3.out' }, b(60) + 0.04); k.hear('title', b(60) + 0.04, { n: 7 });
-  k.bars(b(61), [['By hand, 6 to 8 hours', 1, 'range'], ['Now, under 30 minutes', 1 / 16, 'now']], { y: 292 });
-  k.loop(b(66), b(68), T0, { bg: 'paper' });
+  /* ---------- 7: three files for every account ---------- */
+  k.say(b(73.6), 7, 'Three files per account', 'Cashbook, reconciliation and journals, for all four accounts.');
+  show('s_a1', 73.6); cut(73.6, 0, 0, 1280); A1.forEach((_, i) => { const x = b(73.9 + i * 0.95); tl.fromTo('#a1' + i, { autoAlpha: 0, y: 60, rotation: [-5, 4, 5][i], scale: 0.9 }, { autoAlpha: 1, y: 0, rotation: 0, scale: 1, duration: 0.42, ease: 'back.out(1.5)' }, x); tl.fromTo('#al' + i, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: 'power2.out' }, x + 0.12); pop('#ak' + i, x + 0.3, { transformOrigin: `${230 + i * 410}px 622px` }); k.hear('land', x + 0.08, { i: i * 2 }); files('n_a1', i + 1, x + 0.3, 3); });
+  show('s_out', 78); cut(78, 0, 0, 1280); gsap.set(['#ol1', '#ol2', '#ol3', '#ok1', '#ok2', '#ok3'], { autoAlpha: 0 }); k.find('#n_out').textContent = '3 files'; const ROT = [-8, 0, 8]; ROT.forEach((r, j) => gsap.set(`#o0${j}`, { rotation: r }));
+  [1, 2, 3].forEach((i) => ROT.forEach((r, j) => { const n = (i - 1) * 3 + j, x = b(78.4 + n * 0.38); tl.fromTo(`#o${i}${j}`, { autoAlpha: 0, y: -50, rotation: r - 6 }, { autoAlpha: 1, y: 0, rotation: r, duration: 0.3, ease: 'back.out(1.6)' }, x); k.hear('land', x + 0.05, { i: n }); files('n_out', n + 4, x + 0.05, 12); if (j === 2) { tl.set('#ol' + i, { autoAlpha: 1 }, x + 0.15); pop('#ok' + i, x + 0.2, { transformOrigin: '140px 500px' }); } }));
+  k.hear('right', b(82.4)); cut(83.2, 16, 164, 640); k.sheet('reconciliation', b(85.6), { x: 0.7, p: [(sx(1) + 14 + 47 + 79 - 16) / 640, (118 + 58 + 103 - 164) / 360], small: 1.1, turn: 5 });
+
+  /* ---------- the end ---------- */
+  k.title(b(87.8), b(90), 'Under|30 minutes.', { t: 'The result', s: 'Six to eight hours became less than thirty minutes.' });
+  k.title(b(90), b(99), T1, { loop: true, late: 0.02 });
+  k.end(b(92));
 };

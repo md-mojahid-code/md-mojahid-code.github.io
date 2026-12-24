@@ -1,57 +1,107 @@
-// SAP journal poster. Every name and number is invented; the SAP screen is a stand-in with the fields of F-02.
-export default (k) => {
-  const t = k.tempo(29), hold = [17, 25, 37, 47], b = (n) => t(n + hold.filter((x) => n > x).length), { tl } = k, f = (id, label, n) => `<div class="f" style="--n:${n}"><small>${label}</small><output id="${id}f"><span id="${id}"></span></output></div>`;
-  const sap = (p) => `<div class="tools"><b id="${p}hold">Hold</b><b id="${p}post">Post</b><b>Cancel</b></div>
-    <div class="fg">${f(p + 'date', 'Document date', 2)}${f(p + 'post2', 'Posting date', 2)}${f(p + 'type', 'Type', 1)}${f(p + 'co', 'Company', 1)}${f(p + 'per', 'Period', 1)}${f(p + 'cur', 'Currency', 1)}${f(p + 'ref', 'Reference', 1)}${f(p + 'key', 'Key', 1)}${f(p + 'acc', 'Account', 2)}${f(p + 'gl', 'Sp. G/L', 1)}${f(p + 'amt', 'Amount', 2)}${f(p + 'lt', 'Text', 3)}</div>
-    <div class="stat" id="${p}stat"><span id="${p}say">Enter the document</span></div>`;
-  const ids = ['key', 'acc', 'ref', 'amt', 'lt', 'gl'], text = (id, v) => { k.find(id).textContent = v; }, head = { date: '02.12.2026', post2: '02.12.2026', type: 'SA', co: 'NL10', per: '12', cur: 'EUR' };
+/* SAP journal poster: typed by hand, then one sheet, one check, SAP that fills itself, a person who posts, and the log */
+import { excel, sapHeader, sapItem, sapOver } from './ui.js';
+export default async (k) => {
+  const b = k.tempo(126), tl = k.tl, W = k.D.w, HH = k.D.h;
+  const J = [
+    ['02.12.2026', 'CARD-7701', [['40', '640110', '640.20', '4100', 'Mossgrove Office'], ['40', '640110', '415.00', '4100', 'Harbour Print'], ['40', '651200', '785.30', '4200', 'Orchard Travel'], ['40', '653400', '18.75', '4100', 'Card fee'], ['50', '113210', '1,859.25', '', 'Card account']]],
+    ['02.12.2026', 'CARD-7702', [['40', '640110', '96.05', '4100', 'Pebble Lane'], ['40', '651200', '1,240.00', '4200', 'Orchard Travel'], ['40', '653400', '6.10', '4100', 'Card fee'], ['50', '113210', '1,342.15', '', 'Card account']]],
+    ['02.12.2026', 'CARD-7703', [['40', '640110', '318.40', '4300', 'Water and power'], ['40', '640110', '72.00', '4100', 'Tilia Cleaning'], ['40', '653400', '4.20', '4100', 'Card fee'], ['50', '113210', '394.60', '', 'Card account']]],
+    ['02.12.2026', 'CARD-7704', [['40', '655100', '2,750.50', '4200', 'Larch Freight 118'], ['40', '653400', '9.80', '4100', 'Card fee'], ['50', '113210', '2,760.30', '', 'Card account']]],
+    ['02.12.2026', 'CARD-7705', [['40', '640110', '150.00', '4100', 'Sample Mill'], ['40', '640110', '88.90', '4300', 'Fern Repairs'], ['50', '113210', '238.90', '', 'Card account']]],
+    ['02.12.2026', 'CARD-7706', [['40', '651200', '505.00', '4200', 'Orchard Travel'], ['50', '113210', '505.00', '', 'Card account']]],
+    ['02.12.2026', 'CARD-7707', [['40', '640110', '61.35', '4100', 'Harbour Print'], ['50', '113210', '61.35', '', 'Card account']]]
+  ];
+  const cents = (s) => Math.round(+s.replace(/,/g, '') * 100), money = (c) => (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }), side = (l, key) => l.filter((x) => x[0] === key).reduce((s, x) => s + cents(x[2]), 0);
+  const TICK = '<svg viewBox="0 0 24 24"><path d="m5 13 4.500 4.500L19 8"/></svg>', CROSS = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>', shot = (x, y, w, at) => k.cut([x, y, w, (w * 9) / 16], at, { z: 9, pad: 0 });
 
-  /* ---------- the problem ---------- */
-  const T0 = 'Seven journals a day,|typed by hand.';
-  k.title(0, b(4), T0, { bg: 'paper', t: 'The problem', s: 'Thirty minutes a day, typing journals into SAP field by field.' });
-  k.shot('hand', 'paper'); k.win('sapA', { x: 80, w: 560, title: 'SAP, enter a journal', kind: 'sap', html: sap('a') });
-  k.add('<small>Spent on typing</small><b id="clk">4 min</b>', { x: 690, y: 176, w: 240, cls: 'meter' }); k.add('<small>Journal</small><b id="docs">1 of 7</b>', { x: 690, y: 316, w: 240, cls: 'meter b2' });
-  Object.entries(head).forEach(([a, v]) => text('#a' + a, v)); text('#akey', '29'); text('#aref', 'C48'); text('#agl', 'A');
-  k.cut('#sapA', b(4), { z: 1.35 }); k.push('hand', b(8.2)); tl.fromTo('.meter', { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: 'power3.out' }, b(8.2) + 0.15); k.put('#asay', b(4)); k.hand(b(4) + 0.05);
-  const put = (id, v, at, cps) => { k.click('#a' + id + 'f', at, { d: 0.36, dx: k.rect('#a' + id + 'f').w * 0.24, dy: 4 }); k.glow('#a' + id + 'f', at, at + 0.1 + v.length / cps); k.type('#a' + id, v, at + 0.06, { cps }); };
-  put('acc', '4100231', b(5), 24); put('amt', '1,840.50', b(6), 26); put('lt', 'Harbour Print', b(7), 24); k.hand(b(8.4), false);
-  // and again, and again
-  const was = ['29', '4100231', 'C48', '1,840.50', 'Harbour Print', 'A'], lines = [was, ['50', '113210', 'C48', '1,840.50', 'Harbour Print', ''], ['40', '640110', 'F49', '18.75', 'Bank charges, week 49', ''], ['50', '113210', 'F49', '18.75', 'Bank charges, week 49', ''], ['29', '4100387', 'C49', '96.05', 'Tilia Office Plants', 'A'], ['50', '113210', 'C49', '96.05', 'Tilia Office Plants', ''], ['40', '612400', 'K11', '2,310.00', 'Courier, November', ''], ['50', '113210', 'K11', '2,310.00', 'Courier, November', ''], ['29', '4100452', 'C50', '640.20', 'Mossgrove Office', 'A'], ['50', '113210', 'C50', '640.20', 'Mossgrove Office', ''], ['40', '640110', 'F50', '6.10', 'Card fee', ''], ['50', '113210', 'F50', '6.10', 'Card fee', ''], ['29', '4100231', 'C51', '415.00', 'Harbour Print', 'A']];
-  const run = { i: 0 }, t1 = b(8.5), d1 = b(4); tl.to(run, { i: lines.length - 1, duration: d1, ease: 'power1.in', onUpdate() { if (tl.time() >= t1) lines[Math.round(run.i)].forEach((v, c) => text('#a' + ids[c], v)); } }, t1); k.hear('keys', t1, { n: 64, d: d1, rush: true });
-  k.count('#clk', 4, 30, t1, { d: d1, ease: 'power1.in', f: (v) => Math.round(v) + ' min', quiet: true }); k.count('#docs', 1, 7, t1, { d: d1, ease: 'power1.in', f: (v) => Math.floor(v + 0.02) + ' of 7', quiet: true });
-  k.set('#akey', '39', b(13) - 0.02); k.swap('#asay', 'Wrong key: it does not balance', b(13) - 0.1); k.pen('#akeyf', b(13), { cls: 'red', quiet: true }); k.pen('#astat', b(13), { cls: 'red', quiet: true }); k.hear('wrong', b(13));
+  /* ---------- the sheet: the lines on the left, the check of every journal on the right ---------- */
+  const H = (t, c = '') => ({ t, c: 'h ' + c }), n = (x) => Array(x).fill(0).map(() => ({ t: '', c: 'nb' })), tx = (t, c = '') => ({ t: `<span class="tx">${t}</span>`, c });
+  const cols = [['A', 44], ['B', 84], ['C', 82], ['D', 114], ['E', 120], ['F', 164], ['G', 100], ['H', 24], ['I', 120], ['J', 104], ['K', 104], ['L', 90], ['M', 52], ['N', 44]];
+  const rows = [[{ t: 'Auto JV posting', c: 'nb b', span: 4, s: 'font-size:21px' }, ...n(10)], n(14), [{ t: 'Period', c: 'nb m', span: 2 }, { t: '9', c: 'k' }, ...n(11)], [{ t: 'Header text', c: 'nb m', span: 2 }, { t: 'CARD DECEMBER 2026', c: 'k', span: 3 }, ...n(9)], [{ t: 'Company code', c: 'nb m', span: 2 }, { t: 'NL10', c: 'k' }, ...n(11)],
+    [H('PK', 'c'), H('Account'), H('Cost ctr'), H('Doc date'), H('Reference'), H('Text'), H('Amount', 'r'), ...n(1), H('Journal'), H('Debit', 'r'), H('Credit', 'r'), H('Off by', 'r'), H(''), ...n(1)]];
+  const lines = J.flatMap(([d, ref, l], g) => l.map((x) => [g, x[0], x[1], x[3], d, ref, x[4], x[2]])); let at0 = 7; const first = J.map(([, , l]) => { const r = at0; at0 += l.length; return r; });
+  for (let i = 0; i < 29; i++) { const x = lines[i], R = i < 8 ? [tx('', i > 6 ? 'b' : ''), tx('', 'r' + (i > 6 ? ' b' : '')), tx('', 'r' + (i > 6 ? ' b' : '')), tx('', 'r' + (i > 6 ? ' b' : '')), tx('', 'c')] : ['', '', '', '', '']; rows.push([...(x ? [tx(x[1], 'c'), tx(x[2]), tx(x[3]), tx(x[4]), tx(x[5]), tx(x[6]), tx(x[7], 'r')] : ['', '', '', '', '', '', '']), ...n(1), ...R, ...n(1)]); }
+  k.css(`#xl .gt{font-size:16.500px}#xl .gt td{height:28px}#xl .tx{display:inline-block}#xl td .tx svg{width:19px;height:19px;stroke-width:3.2;margin:4px auto 0}#xl td.z{background:#eef4fc}#xl td.off{background:#fddcd4}#xl td.off .tx{color:#a5290c}#xl td.edit{background:#fff}#xl td.edit .tx{color:#1f2328}#xl .ok .tx{color:#148a45}
+    .xl .stat{height:32px;font-size:17px}.xl .stat b{margin-left:14px;font-weight:700;color:#0e6b38;transform-origin:0 50%}#btn{position:absolute;left:1070px;top:76px;z-index:6;height:44px!important;width:166px;font-size:18.500px!important;border-radius:8px!important}
+    #allok{position:absolute;left:766px;top:84px;z-index:6;font:700 19px Inter;color:#148a45;display:flex;gap:8px;align-items:center;white-space:nowrap}#allok svg{width:23px;height:23px;stroke-width:3.2}
+    .mbox{background:#fff;border-radius:11px;box-shadow:0 0 0 1px rgba(20,30,50,.18),0 24px 70px rgba(10,20,40,.42);overflow:hidden;font-family:Inter;color:#1f2328}.mbox header{height:40px;display:flex;align-items:center;padding:0 18px;font-size:15px;color:#444b55;border-bottom:1px solid #eceff3}.mbox .in{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:22px 24px 20px;align-items:start}.mbox .in>i{width:54px;height:54px;border-radius:50%;background:#d23b16;color:#fff;font:800 34px/54px Inter;text-align:center}.mbox b{display:block;font-size:25px;letter-spacing:-.01em;line-height:1.2}.mbox p{font-size:20px;line-height:1.4;margin-top:6px;color:#444b55}.mbox footer{background:#f3f5f8;padding:12px 20px;display:flex;justify-content:flex-end}.mbox footer span{width:112px;height:38px;border-radius:7px;background:#1c62c9;color:#fff;font-weight:600;font-size:18px;display:grid;place-items:center}
+    .shade{background:rgba(10,20,40,.34)}.v.on::after{content:"";width:2px;height:21px;margin-left:2px;background:#0a6ed1}.v.oops{background:#fff0ec!important;border-color:#c4200a!important;box-shadow:0 0 0 2px rgba(196,32,10,.25)!important}.v u{text-decoration:none;color:#c4200a;background:#ffcfc4;border-radius:3px}
+    #over table td{height:41px}.slip{background:#fffaf0;border-radius:2px;box-shadow:0 14px 34px -8px rgba(6,18,70,.5),0 1px 4px rgba(6,18,70,.2);padding:15px 15px 0;font:600 12.200px/1 Com;color:#101a5c;z-index:30}.slip h3{font:800 23px/1 Show;color:#0b43d6;letter-spacing:-.02em}.slip svg{position:absolute;right:15px;top:10px;width:41px;height:32px;fill:none;stroke:#5f84d8;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}.slip small{display:block;font-size:11px;color:#5a5f8e;margin:6px 0 10px}.slip p{display:flex;justify-content:space-between;align-items:center;height:26px;border-top:1px solid #d2d3da;margin:0 -5px;padding:0 5px;white-space:nowrap}.slip b{font-weight:600}.slip footer{position:absolute;left:0;right:0;bottom:0;height:43px;background:#fdb52f;display:flex;justify-content:space-between;align-items:center;padding:0 15px}.slip footer b{font:800 17.500px Show}
+    #lg .gt{font-size:18px}#lg .gt td{height:36px;padding:0 11px}#lg .gt td.b{font-weight:700}#lg td .tx{display:inline-block}#lg tr.hot td{background:#dcf3e4}#lg tr.sum td{background:#eef4fc;border-top:2px solid #0f3d8c}`);
+  k.add(excel('xl', { file: 'Auto JV posting.xlsm', tab: 'Developer', cols, rows, tabs: ['Auto JV posting', 'Templates', 'Log'], name: 'A7', fx: '40', stat: '0 lines', extra: `<span class="go" id="btn">Auto Update</span><div id="allok">${TICK}7 entries, all in balance</div>` }), { w: W, h: HH, id: 'sheet' }); gsap.set('#allok', { autoAlpha: 0 });
+  const wide = k.find('#xl .gridw'), rowTds = (r, a = 'ABCDEFG') => [...a].map((c) => k.find(`#xl_${c}${r}`)), txs = (tds) => tds.map((e) => e.querySelector('.tx')).filter(Boolean);
+  k.find('#xl_G13 .tx').textContent = '1,240.10';                  // the slip that the check will find
+  const scr = (id, html) => { const e = k.add(html, { w: W, h: HH, id: 's_' + id }); gsap.set(e, { autoAlpha: 0 }); return e; }, cutAt = (at) => Math.round(at * 60) / 60 - 0.002, show = (id, at) => tl.set('#s_' + id, { autoAlpha: 1 }, cutAt(at)), hide = (id, at) => tl.set('#s_' + id, { autoAlpha: 0 }, cutAt(at));
+  const box = k.add('', { w: W, h: HH, cls: 'shade' }), msg = k.add('<header>Auto JV posting</header><div class="in"><i>!</i><div><b>CARD-7702 is off by 0.10</b><p>See rows 12 to 15.<br>SAP was not touched.</p></div></div><footer><span id="msgok">OK</span></footer>', { x: 390, y: 236, w: 500, h: 232, cls: 'mbox' }); gsap.set([box, msg], { autoAlpha: 0 });
+  scr('head', sapHeader('head')); scr('item', sapItem('item')); scr('over', sapOver('over', J[0][2].map((x) => [x[0], x[1], x[2], x[4]]), '0.00', '0.00')); scr('man', sapHeader('man').replace(/id="h_/g, 'id="m_')); gsap.set('#s_man', { autoAlpha: 1 });
+  const T1 = 'Seven entries a day,|typed by hand.';
+  const on = (id, at) => tl.call(() => { k.all('.v.on').forEach((x) => x.classList.remove('on')); if (id) k.find('#' + id).classList.add('on'); }, null, at), fill = (id, text, at, cps = 60) => { on(id, at - 0.02); return k.type('#' + id, text, at, { cps }); };
 
-  /* ---------- 1 the sheet ---------- */
-  k.title(b(16), b(18), 'Fill in the sheet', { n: 1, s: 'Rows with the same reference become one document.' });
-  const rows = [['29', '4100231', '1,840.50', '', '02/12', 'C48'], ['50', '113210', '', '1,840.50', '02/12', 'C48'], ['40', '640110', '18.75', '', '12/09', 'F49'], ['50', '113210', '', '18.75', '12/09', 'F49']];
-  k.shot('sheet'); k.win('xl', { w: 640, title: 'Journals.xlsm', kind: 'sheet', html: `<div class="sbar"><span>Period&nbsp; <b id="per">12</b></span><span class="key" id="go">Run the macro</span></div><table class="grid" id="xt"><thead><tr><th>Key</th><th>Account</th><th class="r">Debit</th><th class="r">Credit</th><th>Date</th><th>Reference</th></tr></thead><tbody>${rows.map((r, i) => `<tr id="x${i}" class="iso">${r.map((c, j) => `<td id="x${i}-${j}"${j === 2 || j === 3 ? ' class="r"' : ''}><span>${c}</span></td>`).join('')}</tr>`).join('')}</tbody></table>` });
-  k.cut('#xl', b(18), { z: 1.35, shot: 'sheet' }); k.rows('#xt tbody tr', b(18.5), { stagger: b(0.5) });
-  [0, 1].forEach((i) => k.pen(`#x${i}-5`, b(21) + i * 0.08, { quiet: i > 0 })); [2, 3].forEach((i) => k.pen(`#x${i}-5`, b(22) + (i - 2) * 0.08, { cls: 'blue', quiet: i > 2 }));
+  /* ---------- by hand ---------- */
+  k.title(0, b(3), T1, { first: true, t: 'The problem', s: 'Thirty minutes a day, typing journals into SAP field by field.' });
+  k.find('#m_pst').textContent = '02.12.2026'; k.find('#m_cur').textContent = 'EUR';
+  shot(0, 182, 788, b(2.8)); let t = fill('m_doc', '02.12.2026', b(3.3), 15) + 0.17; t = fill('m_typ', 'SA', t, 9) + 0.17; fill('m_cc', 'NL10', t, 11);
+  shot(12, 206, 430, b(6.6)); t = fill('m_ref', 'CARD-7710', b(6.8), 13); const ref = k.find('#m_ref'), put = (html, at, key = true) => { tl.call(() => { ref.innerHTML = html; }, null, at); if (key) k.hear('keys', at, { n: 1, d: 0.05 }); };
+  put('CARD-77<u>10</u>', b(8.5), false); k.cls(ref, 'oops', b(8.5)); k.hear('wrong', b(8.5)); put('CARD-77<u>1</u>', b(9.3)); put('CARD-77', b(9.6)); k.cls(ref, 'oops', b(9.6), false); put('CARD-770', b(10)); put('CARD-7701', b(10.35)); on(null, b(11.9));
 
-  /* ---------- 2 the checks ---------- */
-  k.title(b(24), b(26), 'It checks first', { n: 2, s: 'Every document must balance and every date must fit the period.' });
-  k.cut('#xl', b(26), { z: 1.35, shot: 'sheet' }); k.put('#x3-1', b(26), { dy: 70 }); k.hand(b(26) + 0.05); k.click('#go', b(27.5), { d: 0.62, dy: 6 }); k.press('#go', b(27.5)); k.hand(b(28.6), false);
-  const r2 = k.pen('#x2-4', b(31), { cls: 'red', quiet: true }), r3 = k.pen('#x3-4', b(31) + 0.06, { cls: 'red', quiet: true }); k.hear('wrong', b(31)); k.note('#x3-3', 'Excel read <b>9 December</b> as 12 September', b(31.5), b(34.6), { dx: -150 }).id = 'nt';
-  k.cut(['#xl', '#nt'], b(28), { z: 1.4, pad: 26 }); k.pen('#x0-2', b(28.5), { cls: 'green', quiet: true }); k.pen('#x1-3', b(28.5) + 0.07, { cls: 'green', quiet: true }); k.tick('#x1-3', b(29), { dx: -k.rect('#x1-3').w - 8, dy: 2 }); k.pen('#x2-2', b(29.5), { cls: 'green', quiet: true }); k.pen('#x3-3', b(29.5) + 0.07, { cls: 'green', quiet: true }); k.tick('#x3-3', b(30), { dx: -k.rect('#x3-3').w - 8, dy: 2 });
-  k.swap('#x2-4 span', '09/12', b(33.5)); k.swap('#x3-4 span', '09/12', b(33.5) + 0.05); tl.to([r2, r3], { backgroundColor: '#c4edd2', duration: 0.2 }, b(33.5) + 0.1); k.hear('right', b(33.5) + 0.05);
+  /* ---------- 1. the lines of the day go into the sheet ---------- */
+  k.say(b(11.4), 1, 'Fill in the sheet', 'Lines with one date and one reference become one document.');
+  k.cut('wide', b(11.4)); hide('man', b(11.4)); k.tool(b(12)); k.sheet('invoice', b(12.3), { dir: 'in', x: 0.36, p: [0.2, 0.52], turn: -5 });
+  const land = (g, at, gap) => { J[g][2].forEach((_, i) => { const a = at + i * gap, tds = rowTds(first[g] + i); tl.fromTo(txs(tds), { autoAlpha: 0, y: -9 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power3.out' }, a); if (g % 2 === 0) tl.call(() => tds.forEach((e) => e.classList.add('z')), null, a); }); const sum = first[g] + J[g][2].length - 7; tl.call(() => { k.find('#xl .stat b').textContent = `${sum} lines, ${g + 1} ${g ? 'journals' : 'journal'}`; }, null, at + J[g][2].length * gap); };
+  shot(0, 202, 742, b(13)); land(0, b(13.4), b(0.5)); J[0][2].forEach((_, i) => k.hear('row', b(13.4 + i * 0.5), { i, of: 5 })); k.ring(['#xl_D7', '#xl_E11'], b(16.1), b(17.4), { pad: 3 });
+  shot(0, 303, 742, b(17.5)); [1, 2, 3, 4, 5, 6].forEach((g, i) => { const at = b(17.6 + i * 0.5); land(g, at, 0.04); k.hear('land', at, { i }); k.hear('keys', at, { n: 6, d: 0.2, rush: true }); });
+  const sc = { v: 39 }; tl.call(() => { wide.scrollTop = 39; }, null, b(17.5) - 0.005); tl.to(sc, { v: 375, duration: b(3), ease: 'sine.inOut', onUpdate() { wide.scrollTop = sc.v; } }, b(17.7)); tl.fromTo('#xl .stat b', { scale: 1 }, { scale: 1.22, duration: 0.3, ease: 'back.out(2)' }, b(21)); k.hear('right', b(21));
 
-  /* ---------- 3 into SAP ---------- */
-  k.title(b(36), b(38), 'It types into SAP', { n: 3, s: 'The header, then every line, into SAP’s own screen.' });
-  const S = k.shot('sap'); k.win('sapB', { w: 600, title: 'SAP, enter a journal', kind: 'sap', html: sap('b') }); k.cut('#sapB', b(38), { z: 1.3 });
-  const x0 = k.rect('#sapB').x, y0 = (id) => k.rect('#b' + id).y, land = (id, v, n) => { k.type('#b' + id, v, b(n) - 0.08, { cps: 90 }); k.glow('#b' + id + 'f', b(n) - 0.1, b(n) + 0.12); };
-  Object.entries(head).forEach(([id, v], i) => land(id, v, 39 + i * 0.25)); [was, lines[1]].forEach((l, n) => { ['ref', 'key', 'acc', 'gl', 'amt', 'lt'].forEach((id, i) => { const v = l[ids.indexOf(id)]; if (v) land(id, v, 41 + n * 2.25 + i * 0.25); }); });
-  tl.to({ v: 0 }, { v: 1, duration: 0.001, onUpdate() { if (tl.time() > b(42.9) && tl.time() < b(43.1)) ids.forEach((id) => text('#b' + id, '')); } }, b(43)); 
-  k.swap('#bsay', 'Debit and credit match', b(44.85)); k.pen('#bstat', b(45), { cls: 'green', quiet: true }); k.hear('right', b(45));
+  /* ---------- 2. it checks first ---------- */
+  k.title(b(22.2), b(24.6), 'First it checks|every entry.', { n: 2, t: 'It checks first', s: 'One journal is off by 0.10, so SAP is not touched.' });
+  tl.call(() => { wide.scrollTop = 0; }, null, b(23) - 0.005); shot(628, 232, 652, b(23));
+  const check = (at, gap, bad) => J.forEach(([, r, l], g) => { const a = at + g * gap, off = bad && g === 1, c = side(l, '50'), d = side(l, '40') + (off ? 10 : 0), tds = rowTds(7 + g, 'IJKLM'); tl.call(() => { [r, money(d), money(c), money(Math.abs(d - c)), off ? CROSS : TICK].forEach((v, i) => { tds[i].firstChild.innerHTML = v; }); tds.forEach((e, i) => { e.classList.toggle('off', off); e.classList.toggle('ok', !off && i > 3); }); if (off) for (let i = 0; i < 4; i++) rowTds(12 + i).forEach((e) => e.classList.add('off')); }, null, a); tl.fromTo(txs(tds), { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, a); k.hear(off ? 'wrong' : 'land', a, { i: g }); });
+  for (let r = 7; r < 15; r++) gsap.set(txs(rowTds(r, 'IJKLM')), { autoAlpha: 0 });
+  k.put([960, 560, 2, 2], 0); k.hand(b(24.5)); k.click('#btn', b(25.6), { d: 0.42, dx: 22, dy: 8 }); k.press('#btn', b(25.6)); check(b(26), b(0.34), true);
+  k.cut('wide', b(28.7)); k.put([1020, 610, 2, 2], b(28.7)); tl.to(box, { autoAlpha: 1, duration: 0.18 }, b(28.8)); k.open(msg, b(28.8), { d: 0.32 }); shot(364, 206, 552, b(30)); k.click('#msgok', b(33.4), { d: 0.6, dx: 12, dy: 8 }); k.press('#msgok', b(33.4)); k.close(msg, b(33.6), { d: 0.12 }); tl.to(box, { autoAlpha: 0, duration: 0.12 }, b(33.6));
 
-  /* ---------- 4 the person ---------- */
-  k.title(b(46), b(48), 'Then it stops', { n: 4, s: 'The macro cannot post. I read it, then hold or post it myself.' });
-  k.cut('#sapB', b(48), { z: 1.4, shot: 'sap' }); k.put('#blt', b(48), { dx: 150, dy: 60 }); k.hand(b(48) + 0.05); k.go('#bamt', b(49.2), { d: 0.42 }); k.go('#bacc', b(50.4), { d: 0.42 });
-  k.click('#bhold', b(52), { d: 0.42, dy: 4 }); k.press('#bhold', b(52)); tl.to('#bhold', { backgroundColor: '#ffb52e', duration: 0.1 }, b(52)); k.swap('#bsay', 'Held, ready for approval', b(52) + 0.08); k.hear('right', b(52.5)); k.hand(b(53.4), false);
+  /* ---------- 3. one amount is put right, by the statement ---------- */
+  k.say(b(34), 3, 'I correct one amount', 'I click again, and all seven journals are in balance.');
+  shot(240, 342, 508, b(34)); k.put([600, 606, 2, 2], b(34)); k.sheet('statement', b(34.5), { dir: 'in', x: 0.3, p: [0.213, 0.476], small: 1.968, turn: 2 });
+  const slip = k.add('<h3>Statement</h3><svg viewBox="0 0 48 38"><path d="M3 11 24 1.500 45 11zM7 15v17M17 15v17M31 15v17M41 15v17M3 36.500h42"/></svg><small>Harbour Bank</small><p><span>Card fee</span><b>-2.50</b></p><p id="hit"><span>Orchard Travel</span><b>-1,240.00</b></p><p><span>Pebble Lane</span><b>3,600.00</b></p><p><span>Payroll</span><b>-14,250.75</b></p><footer><span>Closing balance</span><b>39,411.45</b></footer>', { x: 248, y: 348, w: 200, h: 260, cls: 'slip' }); gsap.set(slip, { autoAlpha: 0, rotation: -2.8 }); tl.set(slip, { autoAlpha: 1 }, b(34.5) + 0.8);
+  tl.fromTo('#hit', { backgroundColor: 'rgba(255,196,64,0)' }, { backgroundColor: 'rgba(255,196,64,.75)', duration: 0.18, immediateRender: false }, b(36.7)); k.hear('pen', b(36.7));
+  const cell = k.find('#xl_G13'), v13 = cell.firstChild, put13 = (x, at) => { tl.call(() => { v13.textContent = x; }, null, at); k.hear('keys', at, { n: 1, d: 0.05 }); }, mark = k.add('', { x: 642, y: 538, w: 100, h: 28, cls: 'mark' }); gsap.set(mark, { autoAlpha: 0 });
+  k.click(mark, b(37.6), { d: 0.42, dx: 30, dy: 12 }); tl.set(mark, { autoAlpha: 1 }, b(37.6)); k.cls(cell, 'edit', b(38.2)); [...'1,240.00'].forEach((_, i) => put13('1,240.00'.slice(0, i + 1), b(38.2 + i * 0.2))); tl.set(mark, { y: 28 }, b(40.2)); k.hear('right', b(40.2));
+  shot(628, 232, 652, b(41)); tl.set(slip, { autoAlpha: 0 }, b(41)); k.put([1010, 560, 2, 2], b(41)); k.click('#btn', b(42.2), { d: 0.42, dx: 22, dy: 8 }); k.press('#btn', b(42.2)); tl.set(mark, { autoAlpha: 0 }, b(41)); tl.call(() => { for (let r = 7; r < 15; r++) txs(rowTds(r, 'IJKLM')).forEach((e) => gsap.set(e, { autoAlpha: 0 })); for (let i = 0; i < 4; i++) rowTds(12 + i).forEach((e) => e.classList.remove('off', 'edit')); rowTds(8, 'IJKLM').forEach((e) => e.classList.remove('off')); }, null, b(42.3));
+  check(b(42.5), b(0.26), false); const T = J.reduce((s, [, , l]) => s + side(l, '50'), 0), tot = rowTds(14, 'IJKLM'); ['Total', money(T), money(T), '0.00', ''].forEach((s, i) => { tot[i].firstChild.textContent = s; }); tl.fromTo(txs(tot), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power2.out', immediateRender: false }, b(44.4)); tl.fromTo('#allok', { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.25, ease: 'power2.out' }, b(44.8)); k.hear('right', b(44.8));
+
+  /* ---------- 4. the header ---------- */
+  k.title(b(46.8), b(49.2), 'It types them|into SAP.', { n: 4, t: 'It types the header', s: 'The macro opens F-02 and fills in field after field.' });
+  show('head', b(47.6)); k.cut('wide', b(47.6)); k.hand(b(46.8), false); k.sheet('journal', b(49.4), { dir: 'in', x: 0.78, p: [0.8, 0.56], turn: 4 }); fill('h_doc', '02.12.2026', b(49.4), 50); fill('h_typ', 'SA', b(50.2), 40); shot(0, 182, 788, b(51.2));
+  [['h_pst', '02.12.2026', 51.4], ['h_cc', 'NL10', 51.9], ['h_ref', 'CARD-7701', 52.3], ['h_per', '9', 52.9], ['h_txt', 'CARD DECEMBER 2026', 53.2], ['h_cur', 'EUR', 54.1], ['h_pk', '40', 54.5], ['h_acc', '640110', 54.9]].forEach(([id, v, at]) => fill(id, v, b(at), 48));
+
+  /* ---------- 5. every line, until the difference is nought ---------- */
+  k.say(b(56.2), 5, 'Then every line', 'Five lines for this journal, until the difference is 0.00.');
+  const L = J[0][2], ids = ['i_acc', 'i_cc', 'i_amt', 'i_cost', 'i_val', 'i_ass', 'i_txt', 'i_npk', 'i_nacc'], val = (i) => { const x = L[i], nx = L[i + 1] || ['', '']; return [x[1], 'NL10', x[2], x[3], '02.12.2026', 'CARD-7701', x[4], nx[0], nx[1]]; };
+  show('item', b(56.2)); k.hear('land', b(56.2)); val(0).forEach((v, i) => fill(ids[i], v, b(56.5 + i * 0.36), 70));
+  for (let i = 1; i < 5; i++) { const at = b(60 + (i - 1) * 1.1); k.set('#i_head', `Item ${i + 1}, ${L[i][0] === '40' ? 'debit entry, 40' : 'credit entry, 50'}`, at); tl.call(() => ids.forEach((q) => { k.find('#' + q).textContent = ''; }), null, at); val(i).forEach((v, j) => { on(ids[j], at + 0.05 + j * 0.034); k.set('#' + ids[j], v, at + 0.06 + j * 0.034); }); k.hear('keys', at, { n: 14, d: 0.36, rush: true }); k.hear('land', at, { i }); }
+  shot(12, 206, 430, b(60)); shot(0, 182, 788, b(64.5)); show('over', b(64.5)); on(null, b(64.5)); const roll = (id, vals) => { const o = { v: 0 }, e = k.find(id); vals.forEach((v, i) => tl.to(o, { v, duration: 0.2, ease: 'power2.out', onUpdate() { e.textContent = money(o.v); } }, b(64.8 + i * 0.7))); };
+  let d = 0, c = 0; const D = [], C = [], X = []; L.forEach((x) => { if (x[0] === '40') d += cents(x[2]); else c += cents(x[2]); D.push(d); C.push(c); X.push(d - c); }); roll('#o_d', D); roll('#o_c', C); roll('#o_x', X);
+  k.all('.oi').forEach((r, i) => { const a = b(64.8 + i * 0.7); tl.fromTo(r, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power3.out' }, a); k.hear('land', a, { i }); }); tl.set('#o_x', { color: '#b3420a' }, b(64.8)); tl.to('#o_x', { color: '#107e3e', scale: 1.2, transformOrigin: '0 50%', duration: 0.3, ease: 'back.out(2)' }, b(68.2)); k.hear('right', b(68.2));
+
+  /* ---------- 6. there it stops, and a person takes over ---------- */
+  k.title(b(70.4), b(72.8), 'Then it stops.|I check. I post.', { n: 6, t: 'It stops. I check. I post.', s: 'The macro cannot post. The last look is always mine.' });
+  shot(0, 0, 776, b(71.4)); k.put([640, 380, 2, 2], b(71.4)); k.hand(b(72.7)); k.go('#over .tot div:nth-child(1)', b(74), { d: 0.5, dx: 40, dy: 14 }); k.ring(['#over .tot div:nth-child(1)', '#over .tot div:nth-child(2)'], b(74), b(76), { pad: 4 }); k.go('#over .tot div:nth-child(2)', b(75.2), { d: 0.4, dx: 40, dy: 14, bow: 0 });
+  k.click('#overpost', b(76.8), { d: 0.5, dx: 12, dy: 8 }); k.press('#overpost', b(76.8)); tl.set('#overmsg', { className: 'msg ok' }, b(77.3)); k.set('#overmsg span', 'Document 1900000417 was posted in company code NL10', b(77.3)); k.set('#overmsg i', '✓', b(77.3));
+  shot(0, 406, 558, b(77.4)); k.hand(b(77.35), false); k.hear('right', b(77.5)); tl.fromTo('#overmsg', { backgroundColor: '#ffffff' }, { backgroundColor: '#d9f2e0', duration: 0.3 }, b(77.5)); k.sheet('journal', b(80), { x: 0.68, p: [0.56, 0.5], turn: 5 });
+
+  /* ---------- 7. all seven are in the log ---------- */
+  k.say(b(81.2), 7, 'All seven are logged', 'One run per journal, and each one keeps its SAP number.');
+  const TM = ['09:01', '09:01', '09:02', '09:02', '09:02', '09:03', '09:03'], lc = [['A', 132], ['B', 92], ['C', 136], ['D', 122], ['E', 166], ['F', 120], ['G', 120], ['H', 120], ['I', 120], ['J', 118]], e5 = ['', '', '', '', ''];
+  const lr = [[H('Posted on'), H('Time'), H('Reference'), H('Amount', 'r'), H('SAP document'), ...e5], ...J.map(([dd, r, l], i) => [tx(dd), tx(TM[i]), tx(r), tx(money(side(l, '50')), 'r'), tx('1900000' + (417 + i), 'b'), ...e5]), [tx('7 entries', 'b'), tx('2 min', 'b'), '', tx(money(T), 'r b'), tx('All posted', 'b'), ...e5], ...Array(5).fill(Array(10).fill(''))];
+  scr('log', excel('lg', { file: 'Auto JV posting.xlsm', tab: 'Developer', cols: lc, rows: lr, tabs: ['Auto JV posting', 'Templates', 'Log'], on: 2, name: 'A2', fx: '02.12.2026', stat: '0 documents' })); show('log', b(81.2)); k.cut('wide', b(81.2));
+  J.forEach((_, i) => { const at = b(i ? 83 + i : 82), r = `#lgr${i + 2}`; tl.fromTo(txs([...k.find(r).children]), { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.03, ease: 'power3.out' }, at); k.cls(r, 'hot', at); k.cls(r, 'hot', at + b(1), false); k.hear('land', at, { i }); k.set('#lg .stat b', `${i + 1} ${i ? 'documents' : 'document'}`, at); });
+  shot(0, 179, 684, b(83.4)); k.sheet('journal', b(86), { x: 0.36, p: [0.4, 0.5], turn: -5 }); k.sheet('journal', b(91.6), { x: 0.72, p: [0.6, 0.55], turn: 6 });
+  k.cls('#lgr9', 'sum', b(90.4)); tl.fromTo(txs([...k.find('#lgr9').children]), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.05, ease: 'power3.out' }, b(90.4)); k.count('#lg_D9 .tx', 0, T / 100, b(90.4), { d: 0.6, f: (v) => money(Math.round(v * 100)) }); k.hear('right', b(91.9));
+  shot(0, 346, 394, b(92.8)); k.ring('#lg_B9', b(93.6), b(96.4), { pad: 2 });
 
   /* ---------- the result ---------- */
-  k.shot('end', 'ink'); k.say(b(54), { t: 'The result', s: 'Thirty minutes of typing became two.' }); k.cut('end', b(54));
-  const e = k.add('<div><span class="w">30</span> <span class="w">minutes</span> <span class="w">became</span> <span class="w">2.</span></div>', { x: 90, y: 104, cls: 'title inv' }); e.style.fontSize = '76px';
-  tl.fromTo(e.querySelectorAll('.w'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.42, stagger: 0.075, ease: 'power3.out' }, b(54) + 0.04); k.hear('title', b(54) + 0.04, { n: 4 });
-  k.bars(b(55), [['By hand, 30 minutes a day', 1], ['Now, 2 minutes', 1 / 15, 'now']]);
-  k.loop(b(62), b(64), T0, { bg: 'paper' });
+  k.title(b(96.4), b(99.6), '30 minutes|became 2.', { t: 'The result', s: 'Thirty minutes of typing became two.' });
+  k.title(b(99.6), b(199), T1, { loop: true, late: 0.02 });
+  k.end(b(104));
 };

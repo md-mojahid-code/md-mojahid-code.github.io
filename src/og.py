@@ -9,7 +9,7 @@ HOME = """.top,.words .cta,.now,.views,.gull{display:none!important}.poster{heig
 .words{padding:46px 60px 0!important}.name{margin-bottom:14px!important}.name h1{font-size:36px!important}.words h2{font-size:78px!important}.who{margin-top:20px!important;font-size:28px!important}
 .world{margin-top:26px!important}.disc{left:930px!important;top:-250px!important;width:230px!important;height:230px!important}.av{right:0!important;width:400px!important}"""
 WORK = """.top,.prj .cta,.up,.prj .made,.snd,.lsc,.marks{display:none!important}.front{height:630px!important;min-height:0!important;margin:0!important;padding:0!important;--px:48px!important;--lw:680px!important;--gh:300px!important}.prj{min-height:630px!important;height:630px!important;column-gap:40px!important}.prj header{padding-top:58px!important}.prj h1{font-size:58px!important}.tell{font-size:22px!important;margin-top:20px!important;line-height:1.4!important;min-height:0!important}"""
-GOOD = {'ic-invoice-desk': 0.476, 'sap-journal-poster': 0.829, 'bank-statement-standardiser': 0.665, 'close-suite': 0.892}   # share of the film
+GOOD = {'ic-invoice-desk': 0.486, 'sap-journal-poster': 0.829, 'bank-statement-standardiser': 0.665, 'close-suite': 0.892}   # share of the film
 
 
 def save(im, name):
