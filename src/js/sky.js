@@ -1,5 +1,5 @@
 import { $, $$, reduce, lite, rolling } from './util.js';
-import { beat } from './beat.js';
+import { beat, chip } from './beat.js';
 
 /*
  * The upper sky. By night the southern lights rise from behind the ice up to the bar: three curtains of light that fold and
@@ -44,7 +44,7 @@ export const lights = (poster) => {
   const boot = () => {
     if (gl || dead) return !dead;
     try {
-      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+      gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true }); if (!chip(gl)) throw new Error('no graphics chip');
       const p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([k, src]) => { const s = gl.createShader(k); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
       gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('sky'); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(Array.from({ length: COLS + 1 }, (_, i) => [i / COLS, 0, i / COLS, 1]).flat()), gl.STATIC_DRAW);
       const q = gl.getAttribLocation(p, 'q'); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0); ['R', 'Z', 'T', 'M', 'Q'].forEach((n) => { U[n] = gl.getUniformLocation(p, n); });

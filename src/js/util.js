@@ -10,6 +10,9 @@ export const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } }
 };
+// the first things are here: the picture, the text, the avatar. Whatever is only for later may load from now on
+let done; export const settled = new Promise((ok) => { done = ok; }), settle = () => done();
+onLoad(() => setTimeout(settle, 6000));
 export const lite = () => root.classList.contains('lite');
 
 let hide = 0;

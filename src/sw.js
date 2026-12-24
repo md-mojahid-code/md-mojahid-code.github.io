@@ -9,7 +9,7 @@ self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range') || /\.(mp4|webm)$/.test(u.pathname)) return;
   const save = (res) => { if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); } return res; };
-  if (/^\/assets\/app\./.test(u.pathname)) { e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then(save))); return; }
+  if (/^\/assets\/(app|part)\./.test(u.pathname)) { e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then(save))); return; }
   if (r.destination === 'image' || r.destination === 'font') { e.respondWith(caches.match(r).then((hit) => { const net = fetch(r).then(save).catch(() => hit); return hit || net; })); return; }
   const fresh = r.mode === 'navigate' ? fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(r);
   e.respondWith(fresh.then(save).catch(() => caches.match(r, { ignoreSearch: true }).then((hit) => hit || (r.mode === 'navigate' ? caches.match('/') : Response.error()))));

@@ -1,8 +1,5 @@
-import { $, root, reduce, esc, onLoad, idle, rolling } from './util.js';
-import { water } from './water.js';
+import { $, $$, settle, settled, root, reduce, esc, onLoad, idle, rolling } from './util.js';
 import { flip } from './theme.js';
-import { day, night } from './scene.js';
-import { lights } from './sky.js';
 
 /* ---------- the avatar ---------- */
 // He stands free in the picture: one clip with a see-through background that begins with the sunglasses and runs round and round.
@@ -28,7 +25,7 @@ const avatar = () => {
     v = document.createElement('video');
     if (!v.canPlayType('video/webm; codecs="vp9"')) { v = null; other(); return; }
     Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop: true, disablePictureInPicture: true, disableRemotePlayback: true }); v.setAttribute('aria-hidden', 'true');
-    v.addEventListener('error', other); v.addEventListener('playing', () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(shown) : setTimeout(shown, 80)), { once: true });
+    v.addEventListener('canplaythrough', settle, { once: true }); v.addEventListener('error', () => { settle(); other(); }); v.addEventListener('playing', () => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(shown) : setTimeout(shown, 80)), { once: true });
     v.addEventListener('timeupdate', () => { if (v.currentTime > 0.05 && v.readyState > 1) shown(); });      // for a browser that says nothing about single pictures
     v.src = '/assets/av-man.webm'; box.append(v); play();
   });
@@ -54,12 +51,11 @@ const status = () => {
     const n = SAY[i].length; paint(SAY[i], 'out');
     setTimeout(() => { i = (i + 1) % SAY.length; paint(SAY[i], 'in'); }, 300 + n * 18);
   }, 3600);
-  const eye = $('.eye');
-  if (reduce && eye.pauseAnimations) eye.pauseAnimations();
-  // the eye rests while the page rolls, and when the words are out of sight
-  let gone = false, roll = 0; const look = () => { roll = 0; if (!gone) eye.unpauseAnimations(); };
-  if (!reduce && eye.pauseAnimations) addEventListener('scroll', () => { if (roll) clearTimeout(roll); else eye.pauseAnimations(); roll = setTimeout(look, 160); }, { passive: true });
-  new IntersectionObserver((es) => { gone = !es[0].isIntersecting; root.classList.toggle('away', gone); if (!reduce && eye.pauseAnimations) { if (gone) eye.pauseAnimations(); else if (!roll) eye.unpauseAnimations(); } }).observe($('.words'));
+  // the eye closes and opens again: once, then twice in a row. In between nothing is worked out at all
+  const lids = $$('.eye animate'); let gone = false, k = 0;
+  const blink = () => { if (!gone && !document.hidden && !rolling(200)) lids.forEach((a) => a.beginElement()); k = (k + 1) % 3; setTimeout(blink, [2800, 2080, 320][k]); };
+  if (!reduce && lids.length && lids[0].beginElement) setTimeout(blink, 2060);
+  new IntersectionObserver((es) => { gone = !es[es.length - 1].isIntersecting; root.classList.toggle('away', gone); }).observe($('.words'));
 };
 
 // counted once per visit, with the free Abacus counter
@@ -84,11 +80,20 @@ const views = async () => {
 
 export const homePage = () => {
   avatar(); status();
-  window.__water = water($('.world'));
-  // the road and the sky of the theme one looks at; the other one is built when it is wanted
-  const above = lights($('.poster')), live = () => { const t = root.dataset.tone || (root.dataset.theme === 'dark' ? 'dark' : ''); if (t === 'dark') night($('.poster')); else if (!t) day($('.world')); above.set(t); }; window.__sk = above; onLoad(live); addEventListener('themed', live);
+  // What lives in the picture comes once the page stands: the car or the sky of the theme one looks at, then the water.
+  // The other theme's part follows later, in a quiet moment, so that it is there when somebody changes
+  const poster = $('.poster'), world = $('.world'), tone = () => root.dataset.tone || (root.dataset.theme === 'dark' ? 'dark' : '');
+  let above = null;
+  const sky = async () => { above = above || (await import('./sky.js')).lights(poster); window.__sk = above; return above; };
+  const live = async () => {
+    const t = tone(); if (t === 'dark') (await import('./night.js')).night(poster); else if (!t) (await import('./day.js')).day(world);
+    if (t || above) (await sky()).set(tone());
+  };
+  onLoad(live); addEventListener('themed', live);
+  if (!reduce) onLoad(() => setTimeout(() => idle(async () => { window.__water = (await import('./water.js')).water(world); }), 450));
+  settled.then(() => setTimeout(() => idle(() => { import('./day.js'); import('./night.js'); import('./sky.js'); }), 5000));
   onLoad(() => idle(views));
   // touch the sun and it goes down, touch the moon and it is day
-  const sky = $('.disc'); sky.style.cursor = 'pointer'; sky.addEventListener('click', flip);
-  $('.world').addEventListener('click', (e) => { const m = root.dataset.theme === 'dark' && $('.sc-moon'); if (!m) return; const r = m.getBoundingClientRect(); if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2) flip(); });
+  const sun = $('.disc'); sun.style.cursor = 'pointer'; sun.addEventListener('click', flip);
+  world.addEventListener('click', (e) => { const m = root.dataset.theme === 'dark' && $('.sc-moon'); if (!m) return; const r = m.getBoundingClientRect(); if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2) flip(); });
 };

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { SITE, EMAIL, LINKEDIN, GITHUB, PROJECTS, EXAMPLES, ROLES, EDUCATION, TOOLKIT, RESUME } from './content.mjs';
 import { TRY, HEAD } from './demos.mjs';
@@ -16,13 +17,18 @@ const exists = (f) => fs.existsSync(path.join(root, f));
 
 /* ---------- styles and scripts ---------- */
 const css = (await transform(read(here, 'css/site.css') + read(here, 'css/demos.css'), { loader: 'css', minify: true, charset: 'utf8' })).code.trim();
-const js = (await build({ entryPoints: [path.join(here, 'js/main.js')], bundle: true, minify: true, format: 'iife', target: 'es2020', charset: 'utf8', legalComments: 'none', write: false })).outputFiles[0].text;
+// one small script for every page, and parts that a page asks for when it needs them
+const parts = (await build({ entryPoints: { app: path.join(here, 'js/main.js') }, bundle: true, splitting: true, minify: true, format: 'esm', target: 'es2020', charset: 'utf8', legalComments: 'none', write: false, outdir: 'assets', entryNames: '[name].[hash]', chunkNames: 'part.[hash]' })).outputFiles.map((f) => [path.basename(f.path), f.text]);
+const js = parts.map((p) => p[1]).join('\n');
 const tag = (s) => crypto.createHash('sha256').update(s).digest('hex').slice(0, 8);
-const app = `/assets/app.${tag(js)}.js`;
-// the script of the last release stays, for visitors whose browser still holds the last page
-const olds = fs.readdirSync(path.join(root, 'assets')).filter((f) => /^app\..*\.js$/.test(f) && '/assets/' + f !== app).map((f) => [f, fs.statSync(path.join(root, 'assets', f)).mtimeMs]).sort((a, b) => b[1] - a[1]);
-olds.slice(1).forEach(([f]) => fs.unlinkSync(path.join(root, 'assets', f)));
-write(app.slice(1), js);
+const app = '/assets/' + parts.find((p) => p[0].startsWith('app.'))[0];
+// the scripts of the last release stay, for visitors whose browser still holds the last page
+const script = /\b(?:app|part)\.[\w-]+\.js\b/g, last = new Map();
+const keep = (f) => { if (last.has(f)) return; try { last.set(f, execFileSync('git', ['show', 'HEAD:assets/' + f], { cwd: root, encoding: 'utf8', maxBuffer: 1e8, stdio: 'pipe' })); } catch (e) { return; } (last.get(f).match(script) || []).forEach(keep); };
+try { (execFileSync('git', ['show', 'HEAD:index.html'], { cwd: root, encoding: 'utf8', maxBuffer: 1e8, stdio: 'pipe' }).match(script) || []).forEach(keep); } catch (e) { /* not in a repository */ }
+const now = new Map([...last, ...parts]);
+fs.readdirSync(path.join(root, 'assets')).filter((f) => f.match(script) && !now.has(f)).forEach((f) => fs.unlinkSync(path.join(root, 'assets', f)));
+now.forEach((text, f) => write('assets/' + f, text));
 
 // Each page carries only the styles it can use: a rule stays when all its class names are in the page or in the scripts
 const known = new Set(js.match(/[A-Za-z][\w-]*/g));
@@ -55,6 +61,7 @@ const only = (sheet, html) => {
 };
 
 /* ---------- small pieces ---------- */
+let ART = 'none';
 const I = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="m6 9 6 6 6-6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
   pin: '<path d="M12 21s-7-6.200-7-11.500A7 7 0 0 1 19 9.500C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', pulse: '<path d="M4 12h3l3-7 4 14 3-7h3"/>', bag: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>', person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.500-4 4.500-6 8-6s6.500 2 8 6"/>', share: '<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/>', mute: '<path d="M11 5 6.500 9H3v6h3.500L11 19z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>', loud: '<path d="M11 5 6.500 9H3v6h3.500L11 19z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/>', turn: '<rect x="1.800" y="11.500" width="20.400" height="10.200" rx="2.200"/><path d="M6 8a7.200 7.200 0 0 1 11.200-1.800"/><path d="M17.800 2.200v4.200h-4.200"/>', expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>', print: '<path d="M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3"/><path d="M7 14h10v7H7z"/>'
@@ -67,8 +74,8 @@ const url = (p) => `/work/${p.id}/`;
 
 // The eye next to the visit counter blinks: the upper lid comes down over the iris, once, then twice
 const eye = (() => {
-  const o = 'M2 10Q14-3 26 10', c = 'M2 10Q14 22 26 10', seq = [[0, o], [0.4, o], [0.418, c], [0.424, c], [0.458, o], [0.8, o], [0.817, c], [0.822, c], [0.85, o], [0.862, o], [0.878, c], [0.883, c], [0.92, o], [1, o]];
-  const blink = (end) => `<animate attributeName="d" dur="5.200s" repeatCount="indefinite" keyTimes="${seq.map((x) => x[0]).join(';')}" values="${seq.map((x) => x[1] + end).join(';')}"/>`;
+  const o = 'M2 10Q14-3 26 10', c = 'M2 10Q14 22 26 10', seq = [[0, o], [0.31, c], [0.41, c], [1, o]];
+  const blink = (end) => `<animate attributeName="d" begin="indefinite" dur=".302s" keyTimes="${seq.map((x) => x[0]).join(';')}" values="${seq.map((x) => x[1] + end).join(';')}"/>`;
   return `<svg class="eye" viewBox="0 0 28 20" aria-hidden="true"><clipPath id="lids"><path d="${o}Q14 23 2 10z">${blink('Q14 23 2 10z')}</path></clipPath><g clip-path="url(#lids)"><circle cx="14" cy="9.800" r="4.600"/></g><path d="M2 10Q14 23 26 10"/><path d="${o}">${blink('')}</path></svg>`;
 })();
 
@@ -77,7 +84,7 @@ const eye = (() => {
 const set = (n, w, ext) => w.map((x) => `/assets/${n}-${x}.${ext} ${x}w`).join(', ');
 // phones see them from further away, with more ground in front (src/far.py)
 const SCENE = { bay: { f: 'bay-clean', far: 'bay-far', r: [2378, 936], avif: 1, alt: 'Blue ink drawing of a sea road along a bay, with a palm tree and a car driving by' }, ice: { f: 'ice-night', far: 'night-far', avif: 2, r: [2574, 644], alt: 'Blue ink drawing of penguins on the ice in the moonlight' }, blue: { f: 'ice-blue', far: 'blue-far', avif: 2, r: [2574, 644], alt: 'Drawing of penguins on the ice, in cream and royal blue' } };
-const scene = (n, cls) => { const s = SCENE[n], f = '/assets/scene/' + s.f, far = '/assets/scene/' + s.far; return `<picture class="scene ${cls}">${s.avif ? `<source media="(max-width:699px) and (min-height:521px)" type="image/avif" srcset="${far}.avif">` : ''}<source media="(max-width:699px) and (min-height:521px)" type="image/webp" srcset="${far}.webp">${s.avif === 1 ? `<source type="image/avif" srcset="${f}.avif">` : ''}<img src="${f}.webp" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async"${cls === 'day' ? '' : ' loading="lazy"'}></picture>`; };
+const scene = (n, cls) => { const s = SCENE[n], f = '/assets/scene/' + s.f, far = '/assets/scene/' + s.far; return `<picture class="scene ${cls}">${s.avif ? `<source media="(max-width:699px) and (min-height:521px)" type="image/avif" srcset="${far}.avif">` : ''}<source media="(max-width:699px) and (min-height:521px)" type="image/webp" srcset="${far}.webp">${s.avif === 1 ? `<source type="image/avif" srcset="${f}.avif">` : ''}<img src="${f}.webp" alt="${s.alt}" width="${s.r[0]}" height="${s.r[1]}" decoding="async" loading="lazy"></picture>`; };
 
 /* ---------- the films and their landscapes ---------- */
 // what goes with the big film: how long it is, the words above it, and the papers that fly out of it (src/films/export.py)
@@ -108,8 +115,8 @@ const bars = (t) => `<figure class="scale"><dl>${t.rows.map(([who, what, share, 
 /* ---------- the frame of every page ---------- */
 const NAV = [['home', 'Home'], ['work', 'Automations'], ['process', 'Process'], ['experience', 'Experience'], ['contact', 'Contact']];
 const data = JSON.stringify({ site: SITE, email: EMAIL, linkedin: LINKEDIN, github: GITHUB, projects: PROJECTS.map((p) => ({ id: p.id, title: p.title, short: p.short, repo: p.repo || '', words: [...p.tools, p.where, p.status, p.lead, ...p.steps.map((s) => s[0]), ...p.log.map((l) => l[0])].join(' ') })) }).replace(/</g, '\\u003c');
-// before the first paint: the saved theme, the light mode of slow phones, and the right picture on its way
-const early = (home) => `try{var d=document,r=d.documentElement;r.classList.add('js');var t=localStorage.getItem('themePref')||'light';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';if(t==='blue'){r.dataset.theme='dark';r.dataset.tone='blue'}var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}${home ? `!function(){var d=document.documentElement.dataset,n=d.theme==='dark',b=d.tone==='blue',f=innerWidth<700&&innerHeight>520,l=document.createElement('link');l.rel='preload';l.as='image';l.type=n?'image/webp':'image/avif';l.setAttribute('fetchpriority','high');l.href='/assets/scene/'+(f?(b?'blue':n?'night':'bay')+'-far':b?'ice-blue':n?'ice-night':'bay-clean')+(n?'.webp':'.avif');document.head.append(l)}()` : ''}`;
+// before the first paint: the saved theme, the light mode of slow phones, and the right picture on its way. All three pictures are lazy, so the two that nobody sees are not loaded
+const early = (home) => `try{var d=document,r=d.documentElement;r.classList.add('js');var t=localStorage.getItem('themePref')||'light';if(t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))r.dataset.theme='dark';if(t==='blue'){r.dataset.theme='dark';r.dataset.tone='blue'}var c=navigator.connection;if((navigator.deviceMemory||8)<=2||+localStorage.getItem('lite')>Date.now()-6048e5||(c&&c.saveData))r.classList.add('lite')}catch(e){}${home ? `!function(){var d=document.documentElement.dataset,n=d.theme==='dark',b=d.tone==='blue',f=innerWidth<700&&innerHeight>520,w=n&&!f?'webp':'avif',l=document.createElement('link');l.rel='preload';l.as='image';l.type='image/'+w;l.setAttribute('fetchpriority','high');l.href='/assets/scene/'+(f?(b?'blue':n?'night':'bay')+'-far':b?'ice-blue':n?'ice-night':'bay-clean')+'.'+w;document.head.append(l)}()` : ''}`;
 const links = `<ul class="links"><li><a ${out(GITHUB)}>${fill('github')}GitHub</a></li><li><a ${out(LINKEDIN)}>${fill('linkedin')}LinkedIn</a></li><li><a href="mailto:${EMAIL}">${ln('mail')}Email</a></li><li><a href="/resume/">${ln('doc')}Resume</a></li></ul>`;
 
 const sizes = {};
@@ -130,7 +137,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : `<link rel="canonical"
 <link rel="preload" href="/assets/fonts/commissioner-display.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
 <script>${early(at === 'home')}</script>
 <style>/*css*/</style>
-<script src="${app}" defer></script>
+<script type="module" src="${app}"></script>
 <script type="speculationrules">{"prefetch":[{"where":{"or":[{"href_matches":"/work/*"},{"href_matches":"/resume/"},{"href_matches":"/"}]},"eagerness":"moderate"}]}</script>${extra}
 </head>
 <body${at === 'home' ? ' class="at-home"' : ''}>
@@ -167,7 +174,7 @@ ${main}
 </body>
 </html>
 `;
-  const mine = only(css, html);
+  const mine = only(css, html).replace('var(--art)', () => ART);
   write(file, html.replace('/*css*/', () => mine));
   sizes[file] = mine.length;
 };
@@ -195,8 +202,10 @@ const pages49 = (() => {
 const order = [0, 1, 2, 2, 2, 7, 5, 6, 3, 7, 4, 3, 6, 7, 5, 5, 4, 6, 7, 3, 4, 4, 6, 7, 2, 5, 3, 7, 4, 6, 6, 7, 5, 3, 4, 7, 2, 4, 6, 7, 3, 5, 4, 7, 6, 2, 2, 4, 3];
   kinds.push(b(20, 19, 42, 5).replace('/>', ' fill="#fbe9d2"/>') + b(30, 28, 22, 2.5).replace('/>', ' fill="#fbe9d2" opacity=".6"/>'));
   const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 46" preserveAspectRatio="none" fill="#0a36b8">${kinds.map((k, i) => `<g transform="translate(${i * 82})">${k}</g>`).join('')}</svg>`, r = (i, n) => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+  // their picture stands in the style sheet once, not in every one of the forty-nine
+  ART = `url("data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}")`;
   // where each one lies before it is sorted: anywhere, at any angle, but always the same
-  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows" style="--art:url(&quot;data:image/svg+xml,${encodeURIComponent(art).replace(/'/g, '%27')}&quot;)">${order.map((k, i) => `<i class="pg${k === 7 ? ' b' : ''}" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.max(-34 * Math.floor(i / 7) - 6, Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14))}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
+  return `<div class="pages" id="pages" role="img" aria-label="Forty-nine small pages in seven rows">${order.map((k, i) => `<i class="pg${k === 7 ? ' b' : ''}" style="--i:${i};--k2:${k};--x:${Math.round((r(i, 1) - 0.5) * 300 - (i % 7 - 3) * 22)}px;--y:${Math.max(-34 * Math.floor(i / 7) - 6, Math.round((r(i, 2) - 0.5) * 190 - (Math.floor(i / 7) - 3) * 14))}px;--r:${Math.round((r(i, 3) - 0.5) * 110)}deg"></i>`).join('')}</div>`;
 })();
 const plus = '<i class="plus" aria-hidden="true"></i>';
 const row = (title, when, more, land) => `<details class="row"><summary>${strip(land)}<h3>${title}</h3><span class="when">${when}</span>${plus}</summary><div class="more">${strip(land)}${more}</div></details>`;
@@ -308,7 +317,7 @@ page({ file: '404.html', robots: 'noindex', image: '/assets/og/home.jpg', title:
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...PROJECTS.map(url), '/resume/', '/demo/ic-invoice-desk/'].map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('manifest.webmanifest', JSON.stringify({ name: 'Md Mojahid, finance automation', short_name: 'Md Mojahid', start_url: '/', scope: '/', display: 'standalone', background_color: '#fae7cf', theme_color: '#fae7cf', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] }, null, 2) + '\n');
-write('sw.js', read(here, 'sw.js').replace('__APP__', app).replace('__V__', tag(js + css)));
+write('sw.js', read(here, 'sw.js').replace("'__APP__'", parts.map((p) => `'/assets/${p[0]}'`).join(', ')).replace('__V__', tag(js + css)));
 
 const kb = (f) => (fs.statSync(path.join(root, f)).size / 1024).toFixed(1) + ' KB';
 ['index.html', ...PROJECTS.map((p) => `work/${p.id}/index.html`), 'resume/index.html', app.slice(1)].forEach((f) => console.log(f.padEnd(52), kb(f).padStart(9), sizes[f] ? 'css ' + (sizes[f] / 1024).toFixed(1) + ' of ' + (css.length / 1024).toFixed(1) + ' KB' : ''));

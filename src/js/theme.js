@@ -57,7 +57,10 @@ export const themeWave = () => {
   const man = $('.av'), twinMan = document.createElement('canvas'), ink = twinMan.getContext('2d'); twinMan.width = 405; twinMan.height = 436;
   const trace = () => { const v = $('.av.live video') || $('.av img'); try { ink.clearRect(0, 0, 405, 436); ink.drawImage(v, 0, 0, 405, 436); } catch (e) { /* not there yet */ } if (wave && near) (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(trace) : requestAnimationFrame(trace)); };
   const m = man && man.getBoundingClientRect(), near = m && Math.hypot(Math.max(0, m.left - x, x - m.right), Math.max(0, m.top - y, y - m.bottom)) < R;
+  // of the picture only the one of the other theme is wanted, and nothing of what lives in this one
+  const far = { light: 'day', dark: 'night', blue: 'blue' }[NEXT[worn()]], skip = (e) => (e.classList.contains('scene') ? !e.classList.contains(far) : /^(sc-|sk$|gl$|fl$)/.test(e.classList[0] || '') || e.classList.contains('water'));
   const twin = (n) => {
+    if (n.nodeType === 1 && n !== man && skip(n)) return '';
     const c = n.cloneNode(false);
     if (n === man) { c.classList.remove('live'); c.append(twinMan); return c; }
     if (n.nodeName === 'IMG') { c.loading = 'eager'; c.decoding = 'sync'; }

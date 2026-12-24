@@ -1,5 +1,8 @@
 import { lite } from './util.js';
 
+/* A computer without a graphics chip, or one that is watched from afar, would work these pictures out on its processor, and the whole page would limp */
+export const chip = (gl) => { const d = gl.getExtension('WEBGL_debug_renderer_info'); return !/swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))); };
+
 /*
  * One clock for everything that drifts. The water and the lights of the sky are drawn in the same moment, some thirty times a
  * second, and between two pictures nothing runs at all. Nobody there, or the search in front of it: the clock stands.

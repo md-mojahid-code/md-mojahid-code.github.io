@@ -7,7 +7,7 @@ import { $, $$, reduce, rolling } from './util.js';
  * nothing, and nobody waits for it: whoever scrolls on finds the text finished.
  */
 export const thought = () => {
-  const box = $('#thought'), text = box && $('div', box); if (!box || reduce || !document.fonts) return;
+  const box = $('#thought'), text = box && $('div', box); if (!box || reduce || !document.fonts || box.getBoundingClientRect().top < innerHeight * 0.8) return;      // whoever is there already reads on
   const LIFE = 460, ease = (x) => 1 - (1 - x) ** 3; let on = false, done = false, all = [], still, move, a, b, k = 1, n = 0, first = 0, last = 0, t = 0, dirty = null;
   text.style.opacity = 0;
 

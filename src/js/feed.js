@@ -1,10 +1,11 @@
-import { $, $$, reduce, fine } from './util.js';
+import { $, $$, reduce, fine, idle, settled } from './util.js';
 import { follow } from './follow.js';
 
 /*
  * The films, one under the other, as in a feed, or the one at the top of a project page. The page scrolls freely past them:
  * nothing is pinned and nothing waits.
- * The film that is most in view plays at once, without sound; the others rest on their picture. The next one is already on its way.
+ * The film that is most in view plays at once, without sound; the others rest on their picture. Of the next one the beginning is
+ * already here, so it starts without a wait, and nobody loads a film he never gets to.
  * A tap shows a film on the whole screen, with sound. The button in its corner turns the sound on right here.
  */
 export const feed = () => {
@@ -12,12 +13,12 @@ export const feed = () => {
   const save = !!(navigator.connection && navigator.connection.saveData), rest = reduce || save, film = cards.map(() => null), part = cards.map(() => 0), along = cards.map(follow);
   let cur = -1, next = -1, wait = 0, still = 0, loud = false, full = null, veiled = false;
 
-  const make = (i) => {
-    if (i < 0 || i >= cards.length) return null; if (film[i]) return film[i];
+  const make = (i, only) => {
+    if (i < 0 || i >= cards.length) return null; if (film[i]) { if (!only) film[i].preload = 'auto'; return film[i]; }
     const c = cards[i], v = document.createElement('video'); film[i] = v;
-    Object.assign(v, { muted: !loud, defaultMuted: true, playsInline: true, loop: true, preload: 'auto', disablePictureInPicture: true, disableRemotePlayback: true }); v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+    Object.assign(v, { muted: !loud, defaultMuted: true, playsInline: true, loop: true, preload: only ? 'metadata' : 'auto', disablePictureInPicture: true, disableRemotePlayback: true }); v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
     const shown = () => c.classList.add('live');
-    v.addEventListener('playing', () => { along[i].play(v); c.classList.remove('rest'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(shown); else setTimeout(shown, 40); setTimeout(() => { if (film[i] === v && i === cur) make(i + 1); }, 700); });
+    v.addEventListener('playing', () => { along[i].play(v); c.classList.remove('rest'); if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(shown); else setTimeout(shown, 40); setTimeout(() => { if (film[i] === v && i === cur) make(i + 1, true); }, 700); });
     v.addEventListener('webkitendfullscreen', leave); v.src = c.dataset.film + '.mp4'; c.prepend(v); c.prepend($('img', c)); return v;
   };
   const drop = (i) => { const v = film[i]; if (!v) return; film[i] = null; along[i].leave(); cards[i].classList.remove('live'); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); };
@@ -37,8 +38,8 @@ export const feed = () => {
   };
   const eye = new IntersectionObserver((es) => { es.forEach((e) => { part[cards.indexOf(e.target)] = e.isIntersecting ? e.intersectionRatio : 0; }); pick(); }, { threshold: [0, 0.3, 0.5, 0.7, 0.9, 1] }); cards.forEach((c) => eye.observe(c));
   addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(pick, 120); }, { passive: true });
-  // the first film is on its way before anybody gets there
-  if (!rest) { const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (cur < 0) make(0); } }, { rootMargin: '140% 0px' }); o.observe(cards[0]); }
+  // the beginning of the first film comes when everything on the first screen is here, the rest of it when somebody is on the way there
+  if (!rest) { settled.then(() => idle(() => { if (cur < 0) make(0, true); })); const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); if (cur < 0) make(0); } }, { rootMargin: '45% 0px' }); o.observe(cards[0]); }
 
   // sound, here and on the whole screen
   const say = () => $$('.snd').forEach((b) => b.setAttribute('aria-pressed', loud));
