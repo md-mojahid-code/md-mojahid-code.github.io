@@ -593,7 +593,7 @@ html:not(.js) .snd,html:not(.js) .marks,html:not(.js) .lsc,html:not(.js) .wide1,
 .film::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(11,32,100,.16);pointer-events:none}
 .film>img,.film>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film video{opacity:0}
-.live video{opacity:1}
+.film.live video{opacity:1}
 .film video:fullscreen{object-fit:contain;background:#000}
 .film video:-webkit-full-screen{object-fit:contain;background:#000}
 .wide1{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;border-radius:inherit}
