@@ -2,6 +2,7 @@ import { $, $$, root, reduce, esc, onLoad, idle, rolling } from './util.js';
 import { water } from './water.js';
 import { flip } from './theme.js';
 import { day, night } from './scene.js';
+import { lights } from './sky.js';
 
 /* ---------- the avatar ---------- */
 // He stands free in the picture: clips with a see-through background. A short hello with the sunglasses on arrival, then
@@ -90,7 +91,7 @@ export const homePage = () => {
   avatar(); status();
   window.__water = water($('.world'));
   // the road and the sky of the theme one looks at; the other one is built when it is wanted
-  const live = () => (root.dataset.tone ? 0 : root.dataset.theme === 'dark' ? night($('.poster')) : day($('.world'))); onLoad(live); addEventListener('themed', live);
+  const above = lights($('.poster')), live = () => { const t = root.dataset.tone || (root.dataset.theme === 'dark' ? 'dark' : ''); if (t === 'dark') night($('.poster')); else if (!t) day($('.world')); above.set(t); }; window.__sk = above; onLoad(live); addEventListener('themed', live);
   onLoad(() => idle(views));
   // touch the sun and it goes down, touch the moon and it is day
   const sky = $('.disc'); sky.style.cursor = 'pointer'; sky.addEventListener('click', flip);

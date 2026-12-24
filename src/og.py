@@ -20,7 +20,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=swiftshader', '--autoplay-policy=no-user-gesture-required']); c = b.new_context(viewport={'width': 1200, 'height': 630}, device_scale_factor=2, reduced_motion='reduce')
     c.route('**/abacus.jasoncameron.dev/**', lambda r: r.abort()); g = c.new_page()
     g.goto(url); g.add_style_tag(content=HOME); g.wait_for_timeout(1500); save(Image.open(io.BytesIO(g.screenshot())), 'home')
-    for pid, share in GOOD.items():
+    for pid, share in (GOOD.items() if len(sys.argv) < 3 else ()):
         g.goto(url + 'work/' + pid + '/'); g.add_style_tag(content=WORK); g.wait_for_timeout(900)
         g.evaluate("""async (k) => { const c = document.querySelector('.film'); document.querySelectorAll('.film video').forEach((v) => v.remove()); const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = c.dataset.film + '.mp4'; c.prepend(v); c.querySelector('img').remove(); await new Promise((ok) => v.addEventListener('loadeddata', ok, { once: true })); v.currentTime = v.duration * k; await new Promise((ok) => v.addEventListener('seeked', ok, { once: true })); c.classList.add('live'); c.querySelector('.wide1').remove(); }""", share)
         g.wait_for_timeout(400); save(Image.open(io.BytesIO(g.screenshot())), pid)

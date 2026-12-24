@@ -193,11 +193,11 @@ export const night = (poster) => {
     const man = [...poster.querySelectorAll('img')].find(i => i !== img && !box.contains(i) && i.offsetWidth && /av-|avatar/.test((i.currentSrc || i.src) + i.className)), mb = man && man.getBoundingClientRect();
     const hidden = (x, y) => x < -4 || x > W + 4 || y < -4 || solid(x, y) || Math.hypot(x - mx, y - my) < mr + 2 || mb && Math.hypot((x - (mb.left + mb.width * .53 - pb.left)) / (mb.width * .36), (y - (mb.top + mb.height * .42 - pb.top)) / (mb.height * .44)) < 1;
     /* how loud a star may be: quiet behind words and in the upper part, drowned near the moon */
-    const loud = (x, y) => (behind(x, y) ? .32 : 1 - .42 * calmer(x, y)) * (1 - .75 * step(mr * 2.5, mr * 1.1, Math.hypot(x - mx, y - my)));
+    const loud = (x, y) => (behind(x, y) ? .5 : 1 - .06 * calmer(x, y)) * (1 - .75 * step(mr * 2.5, mr * 1.1, Math.hypot(x - mx, y - my)));
 
     /* ---- everything that stands still, drawn once */
     const dpr = Math.min(devicePixelRatio || 1, 2.625, Math.sqrt(4.2e6 / (W * H))), sheet = document.createElement('canvas'), g = sheet.getContext('2d', { alpha: false }); sheet.width = Math.round(W * dpr); sheet.height = Math.round(H * dpr); g.scale(dpr, dpr);
-    const top = Math.max(0, horizon - Math.min(H * .40, 330)), paper = g.createLinearGradient(0, top, 0, horizon); for (let i = 0; i <= 12; i++) { const q = Math.pow(i / 12, 2.6); paper.addColorStop(i / 12, `rgb(${5 * q},${19 * q},${58 * q})`); }
+    const top = 0, paper = g.createLinearGradient(0, top, 0, horizon); for (let i = 0; i <= 12; i++) { const q = .10 + .90 * Math.pow(i / 12, 3.2); paper.addColorStop(i / 12, `rgb(${5 * q},${19 * q},${58 * q})`); }
     g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.fillStyle = paper; g.fillRect(0, top, W, H - top);
     const lum = new Float32Array(1), S = 3, mw = Math.ceil(W / S), mh = Math.ceil(Math.min(H, horizon + 6) / S); let bright = lum;
     if (milky.naturalWidth) {
@@ -205,7 +205,7 @@ export const night = (poster) => {
       const o = document.createElement('canvas'); o.width = mw; o.height = mh; const p = o.getContext('2d'), out = p.createImageData(mw, mh); bright = new Float32Array(mw * mh);
       for (let j = 0, n = 0; j < mh; j++) { if (late() && !(await pause())) return; for (let i = 0; i < mw; i++, n++) {
         const x = (i + .5) * S, y = (j + .5) * S, [az, alt] = back(x, y), u = (az - 44) * ppd - .5, v = (76 - alt) * ppd - .5; if (u < 0 || v < 0 || u >= c.width - 1 || v >= c.height - 1) continue;
-        const u0 = u | 0, v0 = v | 0, a = u - u0, b = v - v0, z = (v0 * c.width + u0) * 4, zz = z + c.width * 4, low = .30 + .70 * step(0, 14, alt), l = (1 - .90 * calmer(x, y)) * low * (1 - .8 * step(mr * 3.2, mr, Math.hypot(x - mx, y - my)));
+        const u0 = u | 0, v0 = v | 0, a = u - u0, b = v - v0, z = (v0 * c.width + u0) * 4, zz = z + c.width * 4, low = .30 + .70 * step(0, 14, alt), l = (1 - .42 * calmer(x, y)) * low * (1 - .8 * step(mr * 3.2, mr, Math.hypot(x - mx, y - my)));
         let s = 0; for (let ch = 0; ch < 3; ch++) { const val = ((src[z + ch] * (1 - a) + src[z + 4 + ch] * a) * (1 - b) + (src[zz + ch] * (1 - a) + src[zz + 4 + ch] * a) * b) * l; s += val; out.data[n * 4 + ch] = 255 * Math.min(1, val / 210); }
         bright[n] = s / 765; const m = Math.max(out.data[n * 4], out.data[n * 4 + 1], out.data[n * 4 + 2]) || 1; for (let ch = 0; ch < 3; ch++) out.data[n * 4 + ch] = out.data[n * 4 + ch] / m * 255; out.data[n * 4 + 3] = m < 3 ? 0 : Math.min(255, m * .31 + rnd() * 1.5);
       } }
@@ -252,7 +252,7 @@ export const night = (poster) => {
 
     /* ---- the field: faint ones stay, bright ones dim and brighten each in its own rhythm */
     for (const q of field) if (taken.has(q.n)) q.out = true;
-    const lively = field.filter(q => !q.out && !hidden(q.x, q.y) && !behind(q.x, q.y)).sort((a, b) => a.m - b.m).slice(0, (big ? 59 : 46) - lights.childElementCount);
+    const free = field.filter(q => !q.out && !hidden(q.x, q.y) && !behind(q.x, q.y)).sort((a, b) => a.m - b.m), up = free.filter(q => q.y < foot).slice(0, big ? 22 : 17), lively = [...up, ...free.filter(q => q.y >= foot)].slice(0, (big ? 66 : 54) - lights.childElementCount);      // the brightest, and enough of them high up, around the words
     const busy = new Set(lively);
     for (const q of field) { if (late() && !(await pause())) return; if (q.out || hidden(q.x, q.y)) continue; const f = loud(q.x, q.y); dot(q.x, q.y, q.m, q.c, busy.has(q) ? f * .42 : f); }
     // the sky stands: it comes into view, and the lively stars join it one by one
@@ -262,8 +262,8 @@ export const night = (poster) => {
 
 
     /* ---- now and then a shooting star, thin and quick */
-    if (!calm.matches) { const m = el('sc-fall', lights), shoot = () => { end(fall); const left = Math.random() < .5 ? 1 : -1, a = (18 + Math.random() * 26) * RAD, x = W * (left > 0 ? .10 + Math.random() * .35 : .55 + Math.random() * .38), y = mix(foot + 4, Math.max(foot + 30, at.y + (big ? 20 : 30) * k), Math.random()), L = (big ? 230 : 130) * (.7 + Math.random() * .6), turn = left > 0 ? a : Math.PI - a, t = (d, s) => `translate(${x + Math.cos(turn) * d}px,${y + Math.sin(turn) * d}px) rotate(${turn}rad) scaleX(${s})`;
-        fall = run(m, [{ opacity: 0, transform: t(0, .1) }, { opacity: 1, transform: t(L * .35, 1), offset: .3 }, { opacity: .9, transform: t(L * .75, 1), offset: .65 }, { opacity: 0, transform: t(L, .55) }], { duration: 620 + Math.random() * 320, delay: 7000 + Math.random() * 5000, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'both' }); fall.onfinish = shoot; }; shoot(); }
+    if (!calm.matches) { const m = el('sc-fall', lights), shoot = () => { end(fall); const left = Math.random() < .5 ? 1 : -1, a = (18 + Math.random() * 26) * RAD, x = W * (left > 0 ? .10 + Math.random() * .35 : .55 + Math.random() * .38), y = mix(58, Math.max(foot + 30, at.y + (big ? 20 : 30) * k), Math.random()), L = (big ? 230 : 130) * (.7 + Math.random() * .6), turn = left > 0 ? a : Math.PI - a, t = (d, s) => `translate(${x + Math.cos(turn) * d}px,${y + Math.sin(turn) * d}px) rotate(${turn}rad) scaleX(${s})`;
+        fall = run(m, [{ opacity: 0, transform: t(0, .1) }, { opacity: 1, transform: t(L * .35, 1), offset: .3 }, { opacity: .9, transform: t(L * .75, 1), offset: .65 }, { opacity: 0, transform: t(L, .55) }], { duration: 620 + Math.random() * 320, delay: 3200 + Math.random() * 4800, easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'both' }); fall.onfinish = shoot; }; shoot(); }
 
     function each() { const o = []; for (let i = 0; i < STARS.length; i += 6) { const v = (j) => CODE.indexOf(STARS[i + j]) * CODE.length + CODE.indexOf(STARS[i + j + 1]), mc = v(4), [x, y] = place(v(0) / 40 + 44, v(2) / 40 - 1); o.push({ n: i, x, y, m: Math.floor(mc / 26) / 10 - 2, c: (mc % 26 - 5) / 10, free: !hidden(x, y) && !behind(x, y) }); }
       for (const n in NAMED) if (n !== 'etaCar') { const p = spot(n); o.push(p); } return o; }

@@ -560,7 +560,7 @@ html:not(.js) .snd,html:not(.js) .marks,html:not(.js) .lsc,html:not(.js) .wide1,
 [data-theme=light]{--far:none}
 [data-theme=dark]{--far:url(/assets/scene/stars.webp);--sky:#000;--page:#05070f;--tint:#10162b;--tint2:#1b2444;--solid:#0b1020;--glass:rgba(8,11,22,.76);--deep:#0a1230;--on:#0a1024;--shade:rgba(0,0,0,.7)}
 /* the blue one: the same drawings by day's ink, cream on royal blue */
-[data-tone=blue]{--far:none;--sky:#013491;--page:#050f38;--tint:#0c1f5e;--tint2:#163080;--solid:#081a55;--glass:rgba(6,20,74,.76);--deep:#0b2f8f;--on:#0b2064;--shade:rgba(0,4,24,.6);--black:none;--blue:block;--orb:block}
+[data-tone=blue]{--far:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='412' height='430' fill='%23fbe9d2'%3E%3Ccircle cx='256' cy='316' r='1.01' opacity='0.68'/%3E%3Ccircle cx='325' cy='400' r='1.22' opacity='0.72'/%3E%3Ccircle cx='16' cy='201' r='0.72' opacity='0.6'/%3E%3Ccircle cx='385' cy='277' r='0.83' opacity='0.92'/%3E%3Cpath d='M368 49.5l.5 3.3 3.3 .5-3.3 .5-.5 3.3-.5-3.3-3.3-.5 3.3-.5z' opacity='0.89'/%3E%3Ccircle cx='194' cy='109' r='0.92' opacity='0.93'/%3E%3Ccircle cx='224' cy='246' r='1.29' opacity='0.53'/%3E%3Ccircle cx='9' cy='97' r='0.91' opacity='0.51'/%3E%3Ccircle cx='117' cy='389' r='0.88' opacity='0.71'/%3E%3Ccircle cx='313' cy='73' r='1.17' opacity='0.81'/%3E%3Ccircle cx='253' cy='59' r='0.76' opacity='0.66'/%3E%3Cpath d='M5 367.3l.5 2.5 2.5 .5-2.5 .5-.5 2.5-.5-2.5-2.5-.5 2.5-.5z' opacity='0.81'/%3E%3Ccircle cx='89' cy='96' r='1.29' opacity='0.43'/%3E%3Ccircle cx='401' cy='371' r='0.91' opacity='0.7'/%3E%3Ccircle cx='222' cy='289' r='1.11' opacity='0.7'/%3E%3Ccircle cx='87' cy='399' r='0.78' opacity='0.8'/%3E%3Ccircle cx='283' cy='410' r='0.77' opacity='0.54'/%3E%3Ccircle cx='365' cy='131' r='0.82' opacity='0.62'/%3E%3Ccircle cx='150' cy='75' r='0.58' opacity='0.69'/%3E%3Ccircle cx='63' cy='33' r='1.24' opacity='0.61'/%3E%3Cpath d='M126 255.7l.5 1.9 1.9 .5-1.9 .5-.5 1.9-.5-1.9-1.9-.5 1.9-.5z' opacity='0.67'/%3E%3Ccircle cx='5' cy='289' r='0.98' opacity='0.6'/%3E%3Ccircle cx='141' cy='136' r='0.91' opacity='0.72'/%3E%3Cpath d='M335 203.6l.5 2.8 2.8 .5-2.8 .5-.5 2.8-.5-2.8-2.8-.5 2.8-.5z' opacity='0.57'/%3E%3Cpath d='M132 204.0l.5 2.6 2.6 .5-2.6 .5-.5 2.6-.5-2.6-2.6-.5 2.6-.5z' opacity='0.46'/%3E%3Cpath d='M289 25.4l.5 3.9 3.9 .5-3.9 .5-.5 3.9-.5-3.9-3.9-.5 3.9-.5z' opacity='0.38'/%3E%3Ccircle cx='398' cy='16' r='0.76' opacity='0.6'/%3E%3Ccircle cx='307' cy='359' r='0.66' opacity='0.89'/%3E%3Ccircle cx='11' cy='335' r='0.92' opacity='0.67'/%3E%3Ccircle cx='8' cy='26' r='0.99' opacity='0.43'/%3E%3Cpath d='M83 318.9l.5 2.5 2.5 .5-2.5 .5-.5 2.5-.5-2.5-2.5-.5 2.5-.5z' opacity='0.38'/%3E%3Cpath d='M380 395.8l.5 3.5 3.5 .5-3.5 .5-.5 3.5-.5-3.5-3.5-.5 3.5-.5z' opacity='0.82'/%3E%3Ccircle cx='216' cy='330' r='1.28' opacity='0.77'/%3E%3Cpath d='M48 316.3l.5 2.0 2.0 .5-2.0 .5-.5 2.0-.5-2.0-2.0-.5 2.0-.5z' opacity='0.76'/%3E%3Cpath d='M19 397.4l.5 3.4 3.4 .5-3.4 .5-.5 3.4-.5-3.4-3.4-.5 3.4-.5z' opacity='0.47'/%3E%3Cpath d='M41 145.7l.5 2.2 2.2 .5-2.2 .5-.5 2.2-.5-2.2-2.2-.5 2.2-.5z' opacity='0.77'/%3E%3Ccircle cx='251' cy='390' r='0.66' opacity='0.89'/%3E%3Ccircle cx='224' cy='137' r='0.67' opacity='0.59'/%3E%3Ccircle cx='36' cy='68' r='0.63' opacity='0.37'/%3E%3Ccircle cx='403' cy='229' r='0.59' opacity='0.38'/%3E%3Ccircle cx='244' cy='351' r='1.21' opacity='0.79'/%3E%3Ccircle cx='188' cy='182' r='0.79' opacity='0.6'/%3E%3Ccircle cx='47' cy='188' r='1.25' opacity='0.63'/%3E%3Ccircle cx='64' cy='359' r='1.07' opacity='0.37'/%3E%3Ccircle cx='398' cy='196' r='0.93' opacity='0.72'/%3E%3Cpath d='M156 415.3l.5 3.4 3.4 .5-3.4 .5-.5 3.4-.5-3.4-3.4-.5 3.4-.5z' opacity='0.67'/%3E%3Ccircle cx='150' cy='335' r='0.74' opacity='0.67'/%3E%3Ccircle cx='317' cy='296' r='0.65' opacity='0.65'/%3E%3Ccircle cx='151' cy='300' r='1.10' opacity='0.56'/%3E%3Ccircle cx='266' cy='249' r='1.04' opacity='0.77'/%3E%3Ccircle cx='9' cy='235' r='0.62' opacity='0.74'/%3E%3Ccircle cx='105' cy='287' r='0.73' opacity='0.7'/%3E%3Cpath d='M191 344.2l.5 2.7 2.7 .5-2.7 .5-.5 2.7-.5-2.7-2.7-.5 2.7-.5z' opacity='0.63'/%3E%3Ccircle cx='355' cy='294' r='1.09' opacity='0.36'/%3E%3Ccircle cx='319' cy='249' r='1.26' opacity='0.43'/%3E%3Ccircle cx='273' cy='182' r='0.64' opacity='0.47'/%3E%3Cpath d='M182 273.4l.5 3.9 3.9 .5-3.9 .5-.5 3.9-.5-3.9-3.9-.5 3.9-.5z' opacity='0.74'/%3E%3Ccircle cx='259' cy='23' r='0.82' opacity='0.71'/%3E%3Ccircle cx='117' cy='177' r='1.01' opacity='0.54'/%3E%3Ccircle cx='155' cy='21' r='0.65' opacity='0.57'/%3E%3Cpath d='M250 148.4l.5 3.8 3.8 .5-3.8 .5-.5 3.8-.5-3.8-3.8-.5 3.8-.5z' opacity='0.73'/%3E%3Ccircle cx='365' cy='6' r='0.94' opacity='0.85'/%3E%3C/svg%3E");--sky:#013491;--page:#050f38;--tint:#0c1f5e;--tint2:#163080;--solid:#081a55;--glass:rgba(6,20,74,.76);--deep:#0b2f8f;--on:#0b2064;--shade:rgba(0,4,24,.6);--black:none;--blue:block;--orb:block}
 
 /* the name lives in the bar, the first screen gets room to breathe */
 .me{margin-right:0}
@@ -650,8 +650,8 @@ html:not(.js) .snd,html:not(.js) .marks,html:not(.js) .lsc,html:not(.js) .wide1,
 .day img{object-position:5% 100%}
 @media(max-width:1023px){.scene.night,.scene.blue{height:min(100%,87.6vw)}}
 .poster{background:var(--sky) var(--far) 0 0/600px 450px}
+[data-tone=blue] .poster{background-size:412px 430px}
 [data-theme=dark] .thought{background:#000 var(--far) 0 0/600px 450px}
-[data-tone=blue] .thought{background:#0a3aa8}
 .rose{display:var(--orb)}
 .disc{display:var(--orb)}
 
@@ -689,3 +689,31 @@ html:not(.js) .snd,html:not(.js) .marks,html:not(.js) .lsc,html:not(.js) .wide1,
 .film.whole.lying video,.film.whole.lying .wide1{inset:auto;left:50%;top:50%;width:100dvh;height:100vw;max-width:none;transform:translate(-50%,-50%) rotate(90deg)}
 .film.whole .lsc{right:66px;bottom:18px}.film.whole .snd{right:18px;bottom:18px}.film.whole .lsc,.film.whole .snd{width:40px;height:40px;opacity:.8}
 .film.whole.lying .snd{right:auto;left:18px;bottom:18px;transform:rotate(90deg)}.film.whole.lying .lsc{right:auto;left:18px;bottom:66px;transform:rotate(90deg)}
+/* the upper sky: southern lights from behind the ice up to the bar, and in the blue print stars that glint */
+.sk{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.sk.in{opacity:1}
+[data-theme=light] .sk,[data-theme=light] .gl,[data-theme=light] .fl{display:none}
+.gl{position:absolute;z-index:0;pointer-events:none;background:radial-gradient(closest-side,#fff7ea 0,#fbe9d2 17%,rgba(251,233,210,0) 20%),linear-gradient(90deg,transparent,#fbe9d2 50%,transparent) 50% 50%/100% 1.2px no-repeat,linear-gradient(transparent,#fbe9d2 50%,transparent) 50% 50%/1.2px 100% no-repeat;animation:glint 5s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:.28;transform:scale(.42)}46%{opacity:1;transform:scale(1)}54%{opacity:1;transform:scale(1)}}
+.fl{position:absolute;z-index:0;left:-110px;top:-1px;width:110px;height:2px;border-radius:2px;transform-origin:100% 50%;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(170,198,255,.6) 45%,#fbe9d2 92%,#fff)}
+.off .gl{animation-play-state:paused}
+/* how I think stands on the ground of the picture above it: the sand by day, the ice in shade in the blue print. It ends in the colour of the page */
+[data-theme=light]{--qg:#fcefdd;--qi:#0a3fd0;--qr:#0a3fd0}
+[data-tone=blue]{--qg:#050f38;--qi:#fbe9d2;--qr:#8fb2ff}
+.ridge{display:var(--orb);position:absolute;z-index:3;left:0;bottom:-1px;width:100%;height:var(--rg);pointer-events:none}
+.poster{--rg:clamp(44px,11vw,92px)}
+[data-theme=light] .av,[data-tone=blue] .av{bottom:calc(var(--rg)*.36)}
+.ridge .land{fill:var(--qg)}
+.ridge g{fill:none;stroke:var(--qr);stroke-width:1.15}
+.ridge g path{vector-effect:non-scaling-stroke}
+.ridge .edge{stroke:var(--qi);stroke-width:2}
+[data-theme=light] .thought{background:linear-gradient(var(--qg),var(--page) 92%);color:var(--print)}
+[data-theme=light] .thought .th1,[data-theme=light] .thought .th3{color:var(--ink)}
+[data-tone=blue] .thought{background:var(--qg);color:#fbe9d2}
+[data-theme=light] .rose{stroke:#0a3fd0;opacity:.13}
+[data-tone=blue] .rose{stroke:#8fb2ff;opacity:.17}
+@media(max-width:699px){.thought{padding-top:1.5rem}}
+/* its fine lines come out of the ground and go back into it */
+.thought::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--qg),transparent 24%,transparent 74%,var(--page))}
+[data-theme=dark]:not([data-tone]) .thought::after{display:none}
+.thought>div{z-index:1}

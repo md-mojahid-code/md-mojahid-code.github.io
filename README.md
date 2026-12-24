@@ -18,11 +18,12 @@ Plain HTML, CSS and JavaScript. No framework, and every page is complete before 
 - `src/content.mjs` holds every fact once, so the home page, the project pages and the resume never disagree.
 - `src/build.mjs` writes the pages. Each one carries only the styles it uses.
 - One layout for phones, tablets, laptops and large screens, from 320 to 3440 pixels wide. On a phone, tables become cards.
-- The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it.
+- The sea in the first picture is a small wave simulation. It bends the picture on the graphics chip and draws every crest as a fine line. It sleeps until somebody touches it, reaches between the penguins and round the floes, and goes on while the page scrolls.
 - The four films lie one under the other, as in a feed, each a laptop screen as wide as the phone, in a landscape of its own. The page scrolls freely past them: one film plays at a time, the next one is already on its way, and the rest are not in the page at all.
 - The words above a film follow it, letter by letter (`src/js/follow.js`), and pages fly out of the picture and back into it (`src/js/papers.js`). A sheet is five strips that hang on each other, so it bends like paper, and it leaves the film at the very moment, place and speed at which the one in the film reaches the edge.
 - Three themes: day, night, and one all in blue.
-- The first screen is alive: by day a car drives along the bay in slow motion (`src/js/scene.js`), by night the sky is the one over the southern ice, with stars that dim and glow in their own colours.
+- The first screen is alive: by day a car drives along the bay in slow motion (`src/js/scene.js`), by night the sky is the one over the southern ice, with stars that dim and glow in their own colours. Southern lights rise from behind the ice up to the bar (`src/js/sky.js`): curtains of light by night, engraved strokes in the blue print. Each column is worked out once on the graphics chip, so they cost next to nothing.
+- The ice in front of the penguins is made of blocks of the drawing itself, cut out along their edges and set one before the other, with shade in strokes as an engraver would set it (`src/ice.py`). The words below stand on the same ground.
 - What I think about a problem is written letter by letter, on two small canvases, so that a slow phone keeps up.
 - By night the drawings lie in moonlight: `src/scenes.py` maps their tones from ink and cream to midnight and pale blue, and turns the wide ones into panoramas.
 - The scroll itself moves things: the sun goes down, and 49 loose pages sort themselves (scroll-driven animations, with a simpler version for browsers without them). From the home page to the page of a project its film travels along (view transitions).
